@@ -1,0 +1,6 @@
+# mini-swe-agent overrides for quick smoke tests: hard cap on steps, so a run cannot burn budget.
+agent:
+  step_limit: 5
+model:
+  # litellm may not know GPT-6-luna's price; don't crash on unknown cost
+  cost_tracking: ignore_errors

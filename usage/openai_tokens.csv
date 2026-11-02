@@ -1,0 +1,5 @@
+date,source,job,trial,task,model,input_tokens,cached_tokens,output_tokens,total_tokens,note
+2026-11-02,test_openai_key,,,,openai/gpt-6-luna,11,0,5,16,first key check
+2026-11-02,test_openai_key,,,,openai/gpt-6-luna,11,0,16,27,"key check, status incomplete (max 16 out); split estimated from total 27"
+2026-11-02,test_openai_key,,,,openai/gpt-6-luna,11,0,17,28,key check after raising max to 64; split estimated from total 28
+2026-11-02T13:03:03,pier,smoke-mini-luna-flask-5014,pallets__flask-5014__osN6ot2,swe-bench/pallets__flask-5014,openai/gpt-6-luna,22834,12294,755,23589,reward=0.0

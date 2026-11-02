@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+*.env
+
+# Downloaded benchmarks (re-fetch with scripts/fetch_benchmarks.sh)
+data/raw/
+
+# Pier / Harbor job outputs (large; archive separately)
+jobs/
+
+.DS_Store

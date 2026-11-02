@@ -1,0 +1,15 @@
+#!/bin/zsh
+# Wrapper around `pier run` with the settings every run needs:
+#  - task images are linux/amd64 only (needed on Apple Silicon, harmless on x86)
+#  - API keys come from ~/.nca.env, never from the repo
+#  - tokens spent by OpenAI runs are appended to usage/openai_tokens.csv afterwards
+# Usage: scripts/pier.sh -p <task-or-dataset> --agent oracle --job-name <name> [pier run flags...]
+# NOTE: any run with an openai/* model spends course budget; check with the team first.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PATH="$HOME/.local/bin:$PATH"
+export DOCKER_DEFAULT_PLATFORM=linux/amd64
+rc=0
+pier run --env docker --env-file ~/.nca.env "$@" || rc=$?
+python3 scripts/log_usage.py
+exit $rc
