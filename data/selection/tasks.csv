@@ -1,0 +1,61 @@
+benchmark,task_id,repo,base_commit,category,source_files,n_patch_files
+swe-bench-verified,astropy__astropy-14365,astropy/astropy,7269fa3e33e8d02485a647da91a5a2a60a06af61,15 min - 1 hour,astropy/io/ascii/qdp.py,1
+swe-bench-verified,astropy__astropy-7606,astropy/astropy,3cedd79e6c121910220f8e6df77c54a0b344ea94,15 min - 1 hour,astropy/units/core.py,1
+swe-bench-verified,astropy__astropy-7671,astropy/astropy,a7141cd90019b62688d507ae056298507678c058,15 min - 1 hour,astropy/utils/introspection.py,1
+swe-bench-verified,astropy__astropy-8872,astropy/astropy,b750a0e6ee76fb6b8a099a4d16ec51977be46bf6,15 min - 1 hour,astropy/units/quantity.py,1
+swe-bench-verified,django__django-11087,django/django,8180ffba21bf10f4be905cb0d4890dc2bcff2788,15 min - 1 hour,django/db/models/deletion.py,1
+swe-bench-verified,django__django-13820,django/django,98ad327864aed8df245fd19ea9d2743279e11643,15 min - 1 hour,django/db/migrations/loader.py,1
+swe-bench-verified,django__django-14539,django/django,6a5ef557f80a8eb6a758ebe99c8bb477ca47459e,<15 min fix,django/utils/html.py,1
+swe-bench-verified,django__django-14792,django/django,d89f976bddb49fb168334960acc8979c3de991fa,<15 min fix,django/utils/timezone.py,1
+swe-bench-verified,django__django-15037,django/django,dab48b7482295956973879d15bfd4d3bb0718772,15 min - 1 hour,django/core/management/commands/inspectdb.py,1
+swe-bench-verified,django__django-15278,django/django,0ab58c120939093fea90822f376e1866fc714d1f,15 min - 1 hour,django/db/backends/sqlite3/schema.py,1
+swe-bench-verified,django__django-15554,django/django,59ab3fd0e9e606d7f0f7ca26609c06ee679ece97,15 min - 1 hour,django/db/models/sql/query.py,1
+swe-bench-verified,django__django-15957,django/django,f387d024fc75569d2a4a338bfda76cc2f328f627,1-4 hours,django/db/models/fields/related_descriptors.py,1
+swe-bench-verified,django__django-16429,django/django,6c86495bcee22eac19d7fb040b2988b830707cbd,<15 min fix,django/utils/timesince.py,1
+swe-bench-verified,django__django-16662,django/django,0eb3e9bd754e4c9fac8b616b705178727fc8031e,15 min - 1 hour,django/db/migrations/writer.py,1
+swe-bench-verified,matplotlib__matplotlib-24627,matplotlib/matplotlib,9d22ab09d52d279b125d8770967569de070913b2,15 min - 1 hour,lib/matplotlib/axes/_base.py,1
+swe-bench-verified,pallets__flask-5014,pallets/flask,7ee9ceb71e868944a46e1ff00b506772a53a4f1d,<15 min fix,src/flask/blueprints.py,1
+swe-bench-verified,pydata__xarray-4966,pydata/xarray,37522e991a32ee3c0ad1a5ff8afe8e3eb1885550,15 min - 1 hour,xarray/coding/variables.py,1
+swe-bench-verified,pydata__xarray-6992,pydata/xarray,45c0a114e2b7b27b83c9618bc05b36afac82183c,>4 hours,xarray/core/dataset.py;xarray/core/indexes.py,2
+swe-bench-verified,pylint-dev__pylint-6528,pylint-dev/pylint,273a8b25620467c1e5686aa8d2a1dbb8c02c78d0,15 min - 1 hour,pylint/lint/expand_modules.py;pylint/lint/pylinter.py,2
+swe-bench-verified,scikit-learn__scikit-learn-25973,scikit-learn/scikit-learn,10dbc142bd17ccf7bd38eec2ac04b52ce0d1009e,<15 min fix,sklearn/feature_selection/_sequential.py,1
+swe-bench-verified,sphinx-doc__sphinx-10323,sphinx-doc/sphinx,31eba1a76dd485dc633cae48227b46879eda5df4,<15 min fix,sphinx/directives/code.py,1
+swe-bench-verified,sphinx-doc__sphinx-10466,sphinx-doc/sphinx,cab2d93076d0cca7c53fac885f927dde3e2a5fec,15 min - 1 hour,sphinx/builders/gettext.py,1
+swe-bench-verified,sphinx-doc__sphinx-7985,sphinx-doc/sphinx,f30284ef926ebaf04b176f21b421e2dffc679792,15 min - 1 hour,sphinx/builders/linkcheck.py,1
+swe-bench-verified,sphinx-doc__sphinx-8721,sphinx-doc/sphinx,82ef497a8c88f0f6e50d84520e7276bfbf65025d,<15 min fix,sphinx/ext/viewcode.py,1
+swe-bench-verified,sympy__sympy-12489,sympy/sympy,aa9780761ad8c3c0f68beeef3a0ce5caac9e100b,1-4 hours,sympy/combinatorics/permutations.py,1
+swe-bench-verified,sympy__sympy-13615,sympy/sympy,50d8a102f0735da8e165a0369bbb994c7d0592a6,15 min - 1 hour,sympy/sets/sets.py,1
+swe-bench-verified,sympy__sympy-15017,sympy/sympy,6810dee426943c1a2fe85b5002dd0d4cf2246a05,<15 min fix,sympy/tensor/array/dense_ndim_array.py,1
+swe-bench-verified,sympy__sympy-16450,sympy/sympy,aefdd023dc4f73c441953ed51f5f05a076f0862f,<15 min fix,sympy/simplify/simplify.py,1
+swe-bench-verified,sympy__sympy-16792,sympy/sympy,09786a173e7a0a488f46dd6000177c23e5d24eed,15 min - 1 hour,sympy/utilities/codegen.py,1
+swe-bench-verified,sympy__sympy-19783,sympy/sympy,586a43201d0357e92e8c93548d69a9f42bf548f4,15 min - 1 hour,sympy/physics/quantum/dagger.py;sympy/physics/quantum/operator.py,2
+deep-swe,adaptix-name-mapping-aliases,reagento/adaptix,a691069fcadf9131e5f7a5a130a022dc678f3e1d,feature_request,src/adaptix/_internal/morphing/facade/provider.py;src/adaptix/_internal/morphing/facade/retort.py;src/adaptix/_internal/morphing/model/crown_definitions.py;src/adaptix/_internal/morphing/model/loader_gen.py;src/adaptix/_internal/morphing/model/loader_provider.py;src/adaptix/_internal/morphing/name_layout/base.py;src/adaptix/_internal/morphing/name_layout/component.py;src/adaptix/_internal/morphing/name_layout/provider.py,8
+deep-swe,aiomonitor-task-snapshots-diff,aio-libs/aiomonitor,b73fea2e0682803bda7531c93cd1dfb360839175,feature_request,aiomonitor/monitor.py;aiomonitor/termui/commands.py;aiomonitor/types.py;aiomonitor/webui/app.py,4
+deep-swe,bandit-incremental-cache-control,PyCQA/bandit,765f00d3f202f83f61d03f882f80a2d5142d81f8,feature_request,bandit/cli/main.py;bandit/core/issue.py;bandit/core/manager.py;bandit/core/metrics.py;bandit/formatters/json.py,5
+deep-swe,bandit-interprocedural-taint-checks,PyCQA/bandit,b46fa3a2723635aa29cc012538df4867ac2ac006,feature_request,bandit/core/issue.py;bandit/core/node_visitor.py,3
+deep-swe,bandit-structured-nosec-directives,PyCQA/bandit,b46fa3a2723635aa29cc012538df4867ac2ac006,feature_request,bandit/core/manager.py;bandit/core/tester.py;bandit/core/utils.py,4
+deep-swe,dateutil-rfc5545-timezone-interop,dateutil/dateutil,c981f9c7aa91b83cc9bd33a09ecee9e751b06e8d,enhancement,src/dateutil/rrule.py,1
+deep-swe,fastapi-deprecation-response-headers,fastapi/fastapi,11614be9021aa4ac078d4d0693a8b5250a1010d8,feature_request,fastapi/applications.py;fastapi/openapi/utils.py;fastapi/routing.py,3
+deep-swe,fastapi-implicit-head-options,fastapi/fastapi,11614be9021aa4ac078d4d0693a8b5250a1010d8,feature_request,fastapi/applications.py;fastapi/middleware/__init__.py;fastapi/routing.py,3
+deep-swe,gql-incremental-graphql-delivery,graphql-python/gql,f07c89f8f065010a36b4263eded209b2b1d37063,feature_request,gql/__init__.py;gql/client.py;gql/dsl.py;gql/transport/aiohttp.py;gql/transport/common/base.py;gql/transport/websockets_protocol.py,6
+deep-swe,httpx-multipart-response-parsing,encode/httpx,b5addb64f0161ff6bfe94c124ef76f6a1fba5254,feature_request,httpx/__init__.py;httpx/_content.py;httpx/_models.py;httpx/_multipart.py,4
+deep-swe,httpx-streaming-json-iteration,encode/httpx,b5addb64f0161ff6bfe94c124ef76f6a1fba5254,feature_request,httpx/_models.py;httpx/_types.py,2
+deep-swe,igel-persist-feature-schema,nidhaloff/igel,bf4544d6c86ab4ace21254cb38a011ce3e845700,feature_request,igel/configs.py;igel/constants.py;igel/igel.py;igel/preprocessing.py;igel/servers/fastapi_server.py,5
+deep-swe,ipython-session-bundle-replay,ipython/ipython,0bb317d10fdcb3aa13beb1031d5f10e5b821203b,feature_request,IPython/core/interactiveshell.py;IPython/core/magics/execution.py,2
+deep-swe,kombu-single-active-consumer-priority,celery/kombu,3c5c1bd86376ee73d52a4cc770bdaeab15bbc2f3,feature_request,kombu/entity.py;kombu/messaging.py;kombu/transport/filesystem.py;kombu/transport/memory.py;kombu/transport/pyro.py;kombu/transport/virtual/base.py,6
+deep-swe,kombu-virtual-queue-dead-lettering,celery/kombu,3c5c1bd86376ee73d52a4cc770bdaeab15bbc2f3,feature_request,kombu/entity.py;kombu/transport/base.py;kombu/transport/filesystem.py;kombu/transport/memory.py;kombu/transport/virtual/base.py;kombu/transport/virtual/exchange.py,6
+deep-swe,mashumaro-flattened-dataclass-fields,Fatal1ty/mashumaro,de139fd51c4d347666d109a8aea9d25451d908f6,feature_request,mashumaro/core/meta/code/builder.py;mashumaro/exceptions.py,2
+deep-swe,mnamer-daemon-watch-lifecycle,jkwill87/mnamer,73f5b537c8cad998e8e6d6bc40ad60e2e23bf268,feature_request,mnamer/__main__.py;mnamer/setting_store.py,2
+deep-swe,mobly-grouped-test-barriers,google/mobly,ec052921917ef201e73cc8e275dc91c5706b345f,feature_request,mobly/controller_manager.py;mobly/expects.py,3
+deep-swe,narwhals-rolling-window-suite,narwhals-dev/narwhals,061c97f8a01bf9e721835978b039303c5051501c,feature_request,narwhals/_arrow/series.py;narwhals/_compliant/column.py;narwhals/_compliant/expr.py;narwhals/_dask/expr.py;narwhals/_pandas_like/expr.py;narwhals/_pandas_like/series.py;narwhals/_polars/expr.py;narwhals/_polars/series.py;narwhals/_sql/expr.py;narwhals/expr.py;narwhals/series.py,11
+deep-swe,numba-stencil-boundary-modes,numba/numba,5781334aa654972fdc749003e7c1e93e6d277110,feature_request,numba/stencils/stencil.py;numba/stencils/stencilparfor.py,2
+deep-swe,psd-tools-blend-range-api,psd-tools/psd-tools,c5e03189188daa3c5589326a9d74506d7dc48bc9,feature_request,src/psd_tools/api/layers.py;src/psd_tools/composite/composite.py;src/psd_tools/psd/layer_and_mask.py,3
+deep-swe,pwntools-tube-multiplexing,Gallopsled/pwntools,76894a5404a65d2800b6d0adaf3485ecba275caa,feature_request,pwnlib/tubes/__init__.py;pwnlib/tubes/buffer.py;pwnlib/tubes/tube.py,3
+deep-swe,python-statemachine-state-data-scoping,fgmacedo/python-statemachine,8d17ba9f6ba8420cf05fddb94013bc221ed9a222,feature_request,statemachine/__init__.py;statemachine/callbacks.py;statemachine/contrib/diagram/extract.py;statemachine/contrib/diagram/model.py;statemachine/contrib/diagram/renderers/dot.py;statemachine/contrib/diagram/renderers/mermaid.py;statemachine/engines/async_.py;statemachine/engines/base.py;statemachine/event_data.py;statemachine/factory.py;statemachine/io/__init__.py;statemachine/io/scxml/parser.py;statemachine/io/scxml/processor.py;statemachine/io/scxml/schema.py;statemachine/state.py;statemachine/statemachine.py,16
+deep-swe,returns-validated-error-accumulation,dry-python/returns,41607fae1289de2787523c452d75212206b9c7c0,feature_request,returns/contrib/hypothesis/containers.py;returns/converters.py;returns/methods/cond.py;returns/pointfree/__init__.py,4
+deep-swe,skrub-duration-encoding,skrub-data/skrub,24c4466fea94f551fb73d21eba54038dc5b346d3,feature_request,skrub/__init__.py;skrub/_dataframe/_common.py;skrub/_table_vectorizer.py;skrub/_to_float.py;skrub/_to_str.py;skrub/selectors/_selectors.py,6
+deep-swe,sqlfmt-create-table-ddl-formatting,tconbeer/sqlfmt,da140993a4547170ef85dc5ce7ce1c270f4322b3,feature_request,src/sqlfmt/actions.py;src/sqlfmt/line.py;src/sqlfmt/merger.py;src/sqlfmt/node.py;src/sqlfmt/node_manager.py;src/sqlfmt/rules/__init__.py;src/sqlfmt/splitter.py;src/sqlfmt/tokens.py,8
+deep-swe,sqlite-utils-safe-import-checkpoints,simonw/sqlite-utils,8d74ffc93292c604d5827e2b44fffedca0c28c19,feature_request,sqlite_utils/__init__.py;sqlite_utils/cli.py;sqlite_utils/db.py,5
+deep-swe,textual-kitty-key-phases,Textualize/textual,9737a5ab723f79e59f0a83eb036a3d15fad6b054,feature_request,src/textual/_keyboard_protocol.py;src/textual/_xterm_parser.py;src/textual/drivers/linux_driver.py;src/textual/drivers/windows_driver.py;src/textual/events.py,6
+deep-swe,tomlkit-toml-table-converters,python-poetry/tomlkit,dd05eebc8ed9e30fc6c223088a5a450cb54c1cab,feature_request,tomlkit/__init__.py;tomlkit/api.py;tomlkit/exceptions.py,3
+deep-swe,vulture-persistent-analysis-cache,jendrikseipp/vulture,1eb212f0a0707ad6f4c720bb2010c2b7517cf0f9,feature_request,vulture/config.py;vulture/core.py,2
