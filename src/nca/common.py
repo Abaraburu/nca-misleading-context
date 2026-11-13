@@ -34,6 +34,14 @@ def is_test_path(path):
     return False
 
 
+def task_folder(task):
+    """Folder of the original task (Harbor format) in data/raw/."""
+    if task["benchmark"] == "swe-bench-verified":
+        return RAW / "swe-bench-verified" / task["task_id"]
+    else:
+        return RAW / "deep-swe" / "tasks" / task["task_id"]
+
+
 def reference_patch(task):
     """The reference solution (a git diff) of a task."""
     if task["benchmark"] == "swe-bench-verified":

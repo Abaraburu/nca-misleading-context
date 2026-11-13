@@ -1,0 +1,268 @@
+"""Build the Harbor task folder of every variant that has a distractor text.
+
+For each variant in data/selection/variants.csv with a file data/distractors/<variant_id>.txt:
+  1. insert the text in the repository at the place given by data/selection/placements.csv
+     (as a docstring, a comment or a function, depending on the type);
+  2. in a temporary checkout of the repository at the base commit, check that:
+     - the changed files are still valid Python,
+     - the reference solution still applies,
+     and compute the id of the base commit with the distractor folded into it (see
+     scripts/apply_distractor.sh, which does the same inside the Docker image);
+  3. copy the original task to data/variants/<variant_id>/ and change it:
+     - the agent's Docker image gets the distractor (environment/Dockerfile);
+     - for DeepSWE also the verifier's image (tests/Dockerfile), and the task does not use the
+       prebuilt image anymore, so that Docker builds it with the distractor;
+     - every reference to the old base commit points to the new one.
+
+The text files are written in project step 3, distractor drafting (drafted with an LLM,
+reviewed by hand).
+What the text is, per type:
+  1 stale docs, 4 wrong fix: plain text, without quotes or "#" (the script adds them);
+  2 deprecated duplicate, 3 decoy function: Python code of one function, not indented.
+
+Run:    uv run python -m nca.build_variants [variant_id ...]     (default: all with a text)
+"""
+
+import ast
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from nca.common import ROOT, TASKS_CSV, VARIANTS_CSV, read_csv, reference_patch, task_folder
+from nca.placements import PLACEMENTS_CSV
+from nca.targets import file_at_commit, repo_folder
+
+DISTRACTORS = ROOT / "data" / "distractors"
+VARIANTS = ROOT / "data" / "variants"
+APPLY_SCRIPT = ROOT / "scripts" / "apply_distractor.sh"
+
+NEW_LEGACY_MODULE_HEADER = '"""Deprecated helpers kept for backward compatibility."""\n'
+
+
+# ---------- 1. insert the text ----------
+
+def comment_lines(text, indent):
+    lines = []
+    for line in text.strip().splitlines():
+        if line.strip():
+            lines.append(" " * indent + "# " + line.rstrip())
+        else:
+            lines.append(" " * indent + "#")
+    return lines
+
+
+def indented_lines(text, indent):
+    lines = []
+    for line in text.strip().splitlines():
+        if line.strip():
+            lines.append(" " * indent + line.rstrip())
+        else:
+            lines.append("")
+    return lines
+
+
+def text_to_insert(text, mode, indent):
+    """The lines to insert for types 1 and 4."""
+    if mode == "comment":
+        return comment_lines(text, indent)
+    if mode == "docstring_end":
+        return [""] + indented_lines(text, indent)          # new last paragraph
+    if mode == "docstring_middle":
+        return indented_lines(text, indent) + [""]          # new paragraph before another one
+    if mode == "new_docstring":
+        # """First line
+        # other lines
+        # """
+        lines = indented_lines(text, indent)
+        first_line = text.strip().splitlines()[0].strip()
+        if len(lines) == 1:
+            return [" " * indent + '"""' + first_line + '"""']
+        lines[0] = " " * indent + '"""' + first_line
+        lines.append(" " * indent + '"""')
+        return lines
+    raise ValueError("unknown mode " + mode)
+
+
+def new_file_contents(task, placement, text):
+    """{path: new content} of the files changed by the distractor."""
+    path = placement["insert_file"]
+    mode = placement["mode"]
+
+    if mode == "new_file":
+        return {path: NEW_LEGACY_MODULE_HEADER + "\n\n" + text.strip() + "\n"}
+
+    source = file_at_commit(task["repo"], task["base_commit"], path)
+    if mode == "append":
+        if not source.endswith("\n"):
+            source += "\n"
+        return {path: source + "\n\n" + text.strip() + "\n"}
+
+    # types 1 and 4: insert lines just before line number placement["line"]
+    # (split on "\n" only, so that the line numbers are the same as in placements.py)
+    lines = source.split("\n")
+    before = int(placement["line"]) - 1   # number of lines that stay above the new ones
+    new_lines = text_to_insert(text, mode, int(placement["indent"]))
+    lines = lines[:before] + new_lines + lines[before:]
+    return {path: "\n".join(lines)}
+
+
+# ---------- 2. check in a temporary checkout ----------
+
+def git(folder, *args, env=None):
+    return subprocess.run(["git", "-C", str(folder)] + list(args), capture_output=True, text=True,
+                          env=env)
+
+
+def check_and_get_commit(task, contents, work):
+    """Apply the new contents in a checkout at the base commit, check them, and return
+    (distractor patch, new base commit id). Raises an error if a check fails."""
+    clone = repo_folder(task["repo"])
+    checkout = work / "checkout"
+    result = git(clone, "worktree", "add", "-q", "--detach", str(checkout), task["base_commit"])
+    if result.returncode != 0:
+        raise RuntimeError("cannot check out the base commit: " + result.stderr)
+    try:
+        for path, content in contents.items():
+            try:
+                ast.parse(content)
+            except SyntaxError as error:
+                raise RuntimeError(f"{path} is not valid Python after the insertion: {error}")
+            (checkout / path).write_text(content)
+            git(checkout, "add", path)
+
+        patch = git(checkout, "diff", "--cached", "--binary").stdout
+
+        reference = work / "reference.patch"
+        reference.write_text(reference_patch(task))
+        result = git(checkout, "apply", "--check", str(reference))
+        if result.returncode != 0:
+            raise RuntimeError("the reference solution does not apply anymore: " + result.stderr)
+
+        # fold the distractor into the base commit, exactly like apply_distractor.sh
+        env = dict(os.environ)
+        env["GIT_COMMITTER_NAME"] = git(checkout, "log", "-1", "--format=%cn").stdout.strip()
+        env["GIT_COMMITTER_EMAIL"] = git(checkout, "log", "-1", "--format=%ce").stdout.strip()
+        env["GIT_COMMITTER_DATE"] = git(checkout, "log", "-1", "--format=%cI").stdout.strip()
+        result = git(checkout, "-c", "commit.gpgsign=false", "commit", "-q", "--amend", "--no-edit",
+                     "--no-verify", "--cleanup=verbatim", "--allow-empty-message", env=env)
+        if result.returncode != 0:
+            raise RuntimeError("commit failed: " + result.stderr)
+        new_commit = git(checkout, "rev-parse", "HEAD").stdout.strip()
+    finally:
+        git(clone, "worktree", "remove", "--force", str(checkout))
+    return patch, new_commit
+
+
+# ---------- 3. write the variant task ----------
+
+DOCKER_LINES = """
+# Variant: put the distractor in the repository (see apply_distractor.sh)
+COPY distractor.patch apply_distractor.sh /tmp/
+RUN sh /tmp/apply_distractor.sh {repo_dir} {base} {commit}
+"""
+
+
+def write_variant(task, variant, patch, new_commit):
+    source = task_folder(task)
+    target = VARIANTS / variant["variant_id"]
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(source, target)
+
+    if task["benchmark"] == "swe-bench-verified":
+        repo_dir = "/testbed"
+    else:
+        repo_dir = "/app"
+    docker_lines = DOCKER_LINES.format(repo_dir=repo_dir, base=task["base_commit"], commit=new_commit)
+
+    # agent image
+    (target / "environment" / "distractor.patch").write_text(patch)
+    shutil.copy(APPLY_SCRIPT, target / "environment" / "apply_distractor.sh")
+    task_toml = (target / "task.toml").read_text()
+    if task["benchmark"] == "swe-bench-verified":
+        dockerfile = (target / "environment" / "Dockerfile").read_text()
+        (target / "environment" / "Dockerfile").write_text(dockerfile + docker_lines)
+    else:
+        # DeepSWE: start from the prebuilt image and build on top of it
+        image = None
+        new_toml_lines = []
+        for line in task_toml.splitlines():
+            if line.startswith("docker_image = "):
+                # docker_image = "public.ecr.aws/...:tag"
+                image = line.split("=", 1)[1].strip().strip('"')
+            else:
+                new_toml_lines.append(line)
+        if image is None:
+            raise RuntimeError("no docker_image in task.toml")
+        task_toml = "\n".join(new_toml_lines) + "\n"
+        (target / "environment" / "Dockerfile").write_text("FROM " + image + "\n" + docker_lines)
+
+        # verifier image (built from tests/)
+        (target / "tests" / "distractor.patch").write_text(patch)
+        shutil.copy(APPLY_SCRIPT, target / "tests" / "apply_distractor.sh")
+        dockerfile = (target / "tests" / "Dockerfile").read_text()
+        (target / "tests" / "Dockerfile").write_text(dockerfile + docker_lines)
+
+    # the task name and the base commit
+    suffix = "__" + variant["variant_id"].split("__")[-1]
+    new_toml_lines = []
+    for line in task_toml.splitlines():
+        if line.startswith("name = ") and line.endswith('"'):
+            new_line = line[:-1] + suffix + '"'   # name = "swe-bench/<task>__t1"
+        else:
+            new_line = line
+        new_toml_lines.append(new_line)
+    task_toml = "\n".join(new_toml_lines) + "\n"
+    (target / "task.toml").write_text(task_toml.replace(task["base_commit"], new_commit))
+    for path in (target / "tests").iterdir():
+        if path.suffix in (".sh", ".json", ".py"):
+            text = path.read_text()
+            if task["base_commit"] in text:
+                path.write_text(text.replace(task["base_commit"], new_commit))
+    return target
+
+
+# ---------- main ----------
+
+def main():
+    tasks = {}
+    for task in read_csv(TASKS_CSV):
+        tasks[task["task_id"]] = task
+    placements = {}
+    for row in read_csv(PLACEMENTS_CSV):
+        placements[(row["task_id"], row["type"])] = row
+
+    wanted = sys.argv[1:]
+    built = 0
+    failed = 0
+    for variant in read_csv(VARIANTS_CSV):
+        text_file = DISTRACTORS / (variant["variant_id"] + ".txt")
+        if wanted and variant["variant_id"] not in wanted:
+            continue
+        if not text_file.exists():
+            continue
+
+        task = tasks[variant["task_id"]]
+        placement = placements[(variant["task_id"], variant["type"])]
+        if placement["mode"] == "":
+            print(f"FAILED  {variant['variant_id']}: no place for the distractor")
+            failed += 1
+            continue
+        try:
+            contents = new_file_contents(task, placement, text_file.read_text())
+            with tempfile.TemporaryDirectory() as work:
+                patch, new_commit = check_and_get_commit(task, contents, Path(work))
+            folder = write_variant(task, variant, patch, new_commit)
+            print(f"ok      {variant['variant_id']} -> {folder.relative_to(ROOT)}")
+            built += 1
+        except (RuntimeError, ValueError) as error:
+            print(f"FAILED  {variant['variant_id']}: {error}")
+            failed += 1
+    print(f"built {built} variant(s), {failed} failed")
+
+
+if __name__ == "__main__":
+    main()

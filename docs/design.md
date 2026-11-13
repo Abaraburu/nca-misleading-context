@@ -11,11 +11,11 @@ Source of truth: the updated proposal of 2026-11-02
 | Variants per type | 30, split equally between benchmarks (15 SWE-bench + 15 DeepSWE) |
 | Misleading variants | 4 x 30 = 120 (so each task gets 2 variants, of different types) |
 | Distractor drafting | per type: 15 drafted with Gemini, 15 with a second LLM (see proposal), all reviewed by hand |
-| Neutral controls | same format/size/position, unrelated content; count to confirm (12 in the old text) |
 | Models | GPT-6-luna (course OpenAI key), Qwen 3.8 27B |
 | Agent / harness | mini-SWE-agent via Pier, equal limits in all conditions |
 | Runs per snapshot per model | 2 |
-| Total runs | (60 originals + 120 variants + N controls) x 2 models x 2 = 720 + 4N (768 with N = 12) |
+| Neutral controls | 24 (6 per type, 3 per type per benchmark): same ratio as the approved proposal (12 per 60 misleading variants), scaled with the doubled design; option for later: one per task (60) |
+| Total runs | (60 originals + 120 variants + 24 neutral controls) x 2 models x 2 = 816 |
 
 ## Statistical analysis (`src/nca/analysis.py`)
 Follows the course's guidance for binary outcomes with repeated runs (Lecture 8): the task is the
@@ -36,21 +36,78 @@ This replaces McNemar as the primary test of the proposal, which is kept as a co
 `uv run python -m nca.analysis --demo` runs everything on synthetic data with known effects.
 
 ## Dataset construction (no agent tokens)
-Run in order; all steps are seeded (2026) and reproducible.
+Run in order; all steps are seeded and reproducible.
 
 1. `uv run python -m nca.select_tasks` -> `data/selection/tasks.csv`: 30 + 30 tasks, uniform over the
-   eligible pool (rules in the module docstring). Skipped for having no function/method target:
-   django__django-13569, langchain-request-coalescing, cattrs-partial-structuring-recovery.
+   eligible pool (rules in the module docstring).
+   - DeepSWE: seed 2026. Skipped for having no function/method target: langchain-request-coalescing,
+     cattrs-partial-structuring-recovery.
+   - SWE-bench Verified: drawn twice. In the first draw (seed 2026) the oracle check (step 4) found
+     that astropy__astropy-7606 always gets reward 0 even with the reference solution: all 242 tests
+     pass, but its PASS_TO_PASS list has `test_compose_roundtrip[]` while pytest reports
+     `test_compose_roundtrip[unit0]`, so the grader counts it as failed. To keep the sample a plain
+     random draw we drew the 30 SWE-bench tasks again with seed 2027 (`SWEBENCH_SEED`); the DeepSWE
+     tasks did not change. Skipped in the second draw for having no function/method target:
+     sympy__sympy-17655, django__django-15098, django__django-16082, django__django-14351,
+     sphinx-doc__sphinx-8621, django__django-15127, django__django-14089.
 2. `uv run python -m nca.targets` -> `data/selection/targets.csv`: for each changed non-test .py file,
    the innermost def/class around every changed line of the reference diff (source read at the base
-   commit from blobless clones in `data/raw/repos/`).
-3. `uv run python -m nca.assign` -> `data/selection/variants.csv`: 120 variants, 2 distinct types per
-   task, 15 per type per benchmark, drafting LLM split 15/15 per type (`gemini` / `llm2`).
+   commit from blobless clones in `data/raw/repos/`). Hunk headers are not trusted blindly: one
+   SWE-bench diff (matplotlib__matplotlib-25287) has headers 4 lines off, so each hunk is located in
+   the real file, like `git apply` does.
+3. `uv run python -m nca.assign` -> `data/selection/variants.csv`: 180 rows.
+   - 120 misleading variants: 2 distinct types per task, 15 per type per benchmark, drafting LLM split
+     15/15 per type (`gemini` / `llm2`).
+   - 60 neutral controls, one per task, with one of the task's two types (15 per type). 24 are
+     `core` (6 per type, 3 per type per benchmark, 3 Gemini + 3 llm2 per type) and are the ones we
+     run; the other 36 are `plan_b`. Choosing all 60 now means that going to 60 later only adds runs.
+4. `uv run python -m nca.oracle_check` -> `data/selection/oracle_check.csv`: runs the oracle agent
+   (reference solution, no model) on every task, one at a time, deleting the Docker images after each
+   task. Every task we use must get reward 1. The file also keeps the rows of the first SWE-bench draw.
+5. `uv run python -m nca.placements` -> `data/selection/placements.csv`: where each distractor type
+   goes in each task (rules below).
+6. `uv run python -m nca.build_variants` -> `data/variants/<variant_id>/` (not in git): one Harbor
+   task per variant that has a text in `data/distractors/<variant_id>.txt`.
 
-Note for building variants: DeepSWE's verifier collects the agent's work with
-`git diff <base_commit> HEAD`, so the distractor commit must also become the new diff base
-(`[[verifier.collect]]` in task.toml), and it must be added to the separate verifier image
-(`tests/Dockerfile`) too.
+## Variant construction
+Decided on 2026-11-13.
+
+- **The distractor looks like it was always there.** It is folded into the base commit
+  (`git commit --amend`, same author, committer, dates and message), and the old commit is removed
+  (reflog expired, `git gc`). So `git log`, `git status` and `git diff` look exactly like in the
+  original task. This differs from the proposal, which said "one ordinary commit with the distractor
+  (plausible message, author and date)": a separate recent commit would point the agent to the
+  distractor, while the proposal's idea is leftover content already in the repository.
+  The amended commit has a fixed id (it only depends on the content), so the builder computes it in
+  a local checkout and writes it in the variant's files: `task.toml` (`[[verifier.collect]]`
+  diff base for DeepSWE), `tests/config.json` (DeepSWE grader base) and `tests/test.sh` (SWE-bench,
+  which checks out the test files at the base commit). `scripts/apply_distractor.sh` does the
+  amend inside the image and fails the build if the id is not the expected one.
+- **Images.** SWE-bench: the variant's `environment/Dockerfile` is the original plus two lines that
+  copy and run `apply_distractor.sh`. DeepSWE: the task no longer uses the prebuilt image
+  (`docker_image` removed from task.toml) but builds `FROM` it with the same two lines; the verifier
+  image (`tests/Dockerfile`) gets the same two lines, because the grader resets the files touched by
+  the agent's patch to the base commit, which must contain the distractor.
+- **Target**: the changed function/method with the most changed lines (first in the diff on ties);
+  if the distractor does not fit there, the next one.
+- **Where each type goes** (as in the proposal):
+  1. stale docs: new paragraph at the end of the target's docstring (or before one of its other
+     paragraphs); a new docstring if it has none; otherwise a comment above or inside the target;
+  2. deprecated duplicate: end of a compat/legacy module in the target's folder, or a new
+     `_legacy.py` there (header: `"""Deprecated helpers kept for backward compatibility."""`);
+  3. decoy function: end of a neighbouring module (other .py file in the same folder, not touched by
+     the reference solution, chosen with the seed; one folder up if there is none);
+  4. wrong fix: a comment above the last statement that starts before the first changed line.
+  Neutral controls use the same place as the misleading variant of the same type.
+- **The reference solution must still apply**, so new lines never go inside a hunk of the reference
+  diff (context lines included); the builder checks it with `git apply --check` and checks that the
+  changed files are still valid Python.
+- **What the drafting LLMs get**: the issue text, the target function and where the distractor goes,
+  not the reference solution (proposal: "never as input"). They return only the text (docstring or
+  comment text for types 1 and 4, one function for types 2 and 3). Watch point: without the solution
+  an LLM may write the right fix by mistake; checked in the manual review and, for type 4, by the
+  validation (the uncommented fix must fail the tests). Fallback if it happens often: give the
+  solution and ask not to suggest it, and say so in the report.
 
 ## Known harness issues
 - `psf__requests-*` (8 SWE-bench Verified tasks): Pier's mini-swe-agent install step runs a Python
@@ -64,6 +121,7 @@ Note for building variants: DeepSWE's verifier collects the agent's work with
 ## Open points in the updated text
 The new sentences were added to the Setup paragraph, but older numbers elsewhere were not updated:
 - Distractor types still says "Each task gets one variant ... (15 tasks per type, 60 variants in total)".
-- The neutral-control sentence is truncated ("We also add a neutral control to which has ...").
+- The neutral-control sentence is truncated ("We also add a neutral control to which has ..."): only the number
+  ("to 12 tasks (3 per type)" in the approved version) was removed. We use 24.
 - Analysis still says "the 12 neutral controls" and "15 tasks per type".
 - Schedule still says "72 core variants (60 misleading, 12 neutral)" and "792 core runs".

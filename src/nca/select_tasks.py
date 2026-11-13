@@ -10,6 +10,10 @@ The choice is random, with a fixed seed so that it can be repeated. A task can b
 
 How: we shuffle all candidate tasks with the seed and go through them in that order, keeping the
 eligible ones until we have 30. This is the same as drawing 30 at random among the eligible tasks.
+The SWE-bench tasks were drawn a second time with another seed, because one task of the first
+draw always fails its tests even with the reference solution. We drew all 30 again instead of
+replacing only that task, so that the sample stays a plain random draw (see main and
+docs/design.md).
 
 Output: data/selection/tasks.csv
 Run:    uv run python -m nca.select_tasks
@@ -23,6 +27,7 @@ from nca.common import RAW, SEED, TASKS_CSV, is_test_path, write_csv
 from nca.targets import has_function_target, task_targets
 
 TASKS_PER_BENCHMARK = 30
+SWEBENCH_SEED = SEED + 1   # second draw of the SWE-bench tasks (see main)
 
 
 def modified_files(patch):
@@ -125,8 +130,19 @@ def choose(candidates, rng):
 
 
 def main():
+    # First draw with SEED. The DeepSWE tasks of this draw are the ones we use.
+    # The first SWE-bench draw is not used, but it must still be done before the DeepSWE one:
+    # it moves the random generator forward, so the DeepSWE draw stays the same as before.
     rng = random.Random(SEED)
-    rows = choose(swebench_candidates(), rng) + choose(deepswe_candidates(), rng)
+    first_swebench = choose(swebench_candidates(), rng)
+    deepswe = choose(deepswe_candidates(), rng)
+
+    # All 30 SWE-bench tasks are drawn again with SWEBENCH_SEED: in the first draw the oracle
+    # check found a broken task (astropy__astropy-7606, see docs/design.md).
+    print(f"first SWE-bench draw (not used): {len(first_swebench)} tasks")
+    swebench = choose(swebench_candidates(), random.Random(SWEBENCH_SEED))
+
+    rows = swebench + deepswe
     write_csv(TASKS_CSV, rows)
     print(f"wrote {len(rows)} tasks to {TASKS_CSV}")
 

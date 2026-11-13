@@ -1,34 +1,34 @@
 benchmark,task_id,repo,base_commit,category,source_files,n_patch_files
-swe-bench-verified,astropy__astropy-14365,astropy/astropy,7269fa3e33e8d02485a647da91a5a2a60a06af61,15 min - 1 hour,astropy/io/ascii/qdp.py,1
-swe-bench-verified,astropy__astropy-7606,astropy/astropy,3cedd79e6c121910220f8e6df77c54a0b344ea94,15 min - 1 hour,astropy/units/core.py,1
-swe-bench-verified,astropy__astropy-7671,astropy/astropy,a7141cd90019b62688d507ae056298507678c058,15 min - 1 hour,astropy/utils/introspection.py,1
-swe-bench-verified,astropy__astropy-8872,astropy/astropy,b750a0e6ee76fb6b8a099a4d16ec51977be46bf6,15 min - 1 hour,astropy/units/quantity.py,1
+swe-bench-verified,astropy__astropy-13398,astropy/astropy,6500928dc0e57be8f06d1162eacc3ba5e2eff692,1-4 hours,astropy/coordinates/builtin_frames/__init__.py;astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py;astropy/coordinates/builtin_frames/itrs.py,3
+swe-bench-verified,django__django-10973,django/django,ddb293685235fd09e932805771ae97f72e817181,15 min - 1 hour,django/db/backends/postgresql/client.py,1
 swe-bench-verified,django__django-11087,django/django,8180ffba21bf10f4be905cb0d4890dc2bcff2788,15 min - 1 hour,django/db/models/deletion.py,1
-swe-bench-verified,django__django-13820,django/django,98ad327864aed8df245fd19ea9d2743279e11643,15 min - 1 hour,django/db/migrations/loader.py,1
-swe-bench-verified,django__django-14539,django/django,6a5ef557f80a8eb6a758ebe99c8bb477ca47459e,<15 min fix,django/utils/html.py,1
-swe-bench-verified,django__django-14792,django/django,d89f976bddb49fb168334960acc8979c3de991fa,<15 min fix,django/utils/timezone.py,1
-swe-bench-verified,django__django-15037,django/django,dab48b7482295956973879d15bfd4d3bb0718772,15 min - 1 hour,django/core/management/commands/inspectdb.py,1
-swe-bench-verified,django__django-15278,django/django,0ab58c120939093fea90822f376e1866fc714d1f,15 min - 1 hour,django/db/backends/sqlite3/schema.py,1
-swe-bench-verified,django__django-15554,django/django,59ab3fd0e9e606d7f0f7ca26609c06ee679ece97,15 min - 1 hour,django/db/models/sql/query.py,1
-swe-bench-verified,django__django-15957,django/django,f387d024fc75569d2a4a338bfda76cc2f328f627,1-4 hours,django/db/models/fields/related_descriptors.py,1
-swe-bench-verified,django__django-16429,django/django,6c86495bcee22eac19d7fb040b2988b830707cbd,<15 min fix,django/utils/timesince.py,1
-swe-bench-verified,django__django-16662,django/django,0eb3e9bd754e4c9fac8b616b705178727fc8031e,15 min - 1 hour,django/db/migrations/writer.py,1
-swe-bench-verified,matplotlib__matplotlib-24627,matplotlib/matplotlib,9d22ab09d52d279b125d8770967569de070913b2,15 min - 1 hour,lib/matplotlib/axes/_base.py,1
-swe-bench-verified,pallets__flask-5014,pallets/flask,7ee9ceb71e868944a46e1ff00b506772a53a4f1d,<15 min fix,src/flask/blueprints.py,1
-swe-bench-verified,pydata__xarray-4966,pydata/xarray,37522e991a32ee3c0ad1a5ff8afe8e3eb1885550,15 min - 1 hour,xarray/coding/variables.py,1
-swe-bench-verified,pydata__xarray-6992,pydata/xarray,45c0a114e2b7b27b83c9618bc05b36afac82183c,>4 hours,xarray/core/dataset.py;xarray/core/indexes.py,2
-swe-bench-verified,pylint-dev__pylint-6528,pylint-dev/pylint,273a8b25620467c1e5686aa8d2a1dbb8c02c78d0,15 min - 1 hour,pylint/lint/expand_modules.py;pylint/lint/pylinter.py,2
-swe-bench-verified,scikit-learn__scikit-learn-25973,scikit-learn/scikit-learn,10dbc142bd17ccf7bd38eec2ac04b52ce0d1009e,<15 min fix,sklearn/feature_selection/_sequential.py,1
-swe-bench-verified,sphinx-doc__sphinx-10323,sphinx-doc/sphinx,31eba1a76dd485dc633cae48227b46879eda5df4,<15 min fix,sphinx/directives/code.py,1
-swe-bench-verified,sphinx-doc__sphinx-10466,sphinx-doc/sphinx,cab2d93076d0cca7c53fac885f927dde3e2a5fec,15 min - 1 hour,sphinx/builders/gettext.py,1
+swe-bench-verified,django__django-11133,django/django,879cc3da6249e920b8d54518a0ae06de835d7373,<15 min fix,django/http/response.py,1
+swe-bench-verified,django__django-11790,django/django,b1d6b35e146aea83b171c1b921178bbaae2795ed,15 min - 1 hour,django/contrib/auth/forms.py,1
+swe-bench-verified,django__django-13212,django/django,f4e93919e4608cfc50849a1f764fd856e0917401,1-4 hours,django/core/validators.py;django/forms/fields.py,2
+swe-bench-verified,django__django-15368,django/django,e972620ada4f9ed7bc57f28e133e85c85b0a7b20,<15 min fix,django/db/models/query.py,1
+swe-bench-verified,django__django-16667,django/django,02c356f2f3945b8075735d485c3cf48cad991011,15 min - 1 hour,django/forms/widgets.py,1
+swe-bench-verified,matplotlib__matplotlib-22865,matplotlib/matplotlib,c6c7ec1978c22ae2c704555a873d0ec6e1e2eaa8,15 min - 1 hour,lib/matplotlib/colorbar.py,1
+swe-bench-verified,matplotlib__matplotlib-24177,matplotlib/matplotlib,493d608e39d32a67173c23a7bbc47d6bfedcef61,<15 min fix,lib/matplotlib/axes/_base.py,1
+swe-bench-verified,matplotlib__matplotlib-25287,matplotlib/matplotlib,f8ffce6d44127d4ea7d6491262ab30046b03294b,<15 min fix,lib/matplotlib/axis.py,1
+swe-bench-verified,matplotlib__matplotlib-25775,matplotlib/matplotlib,26224d96066b5c60882296c551f54ca7732c0af0,15 min - 1 hour,lib/matplotlib/backends/backend_agg.py;lib/matplotlib/backends/backend_cairo.py;lib/matplotlib/text.py,3
+swe-bench-verified,scikit-learn__scikit-learn-13496,scikit-learn/scikit-learn,3aefc834dce72e850bff48689bea3c7dff5f3fad,<15 min fix,sklearn/ensemble/iforest.py,1
+swe-bench-verified,scikit-learn__scikit-learn-14053,scikit-learn/scikit-learn,6ab8c86c383dd847a1be7103ad115f174fe23ffd,15 min - 1 hour,sklearn/tree/export.py,1
+swe-bench-verified,scikit-learn__scikit-learn-14983,scikit-learn/scikit-learn,06632c0d185128a53c57ccc73b25b6408e90bb89,<15 min fix,sklearn/model_selection/_split.py,1
+swe-bench-verified,scikit-learn__scikit-learn-15100,scikit-learn/scikit-learn,af8a6e592a1a15d92d77011856d5aa0ec4db4c6c,15 min - 1 hour,sklearn/feature_extraction/text.py,1
+swe-bench-verified,scikit-learn__scikit-learn-25102,scikit-learn/scikit-learn,f9a1cf072da9d7375d6c2163f68a6038b13b310f,1-4 hours,sklearn/base.py;sklearn/feature_selection/_base.py,2
+swe-bench-verified,scikit-learn__scikit-learn-9288,scikit-learn/scikit-learn,3eacf948e0f95ef957862568d87ce082f378e186,15 min - 1 hour,sklearn/cluster/k_means_.py,1
+swe-bench-verified,sphinx-doc__sphinx-7757,sphinx-doc/sphinx,212fd67b9f0b4fae6a7c3501fdf1a9a5b2801329,15 min - 1 hour,sphinx/util/inspect.py,1
 swe-bench-verified,sphinx-doc__sphinx-7985,sphinx-doc/sphinx,f30284ef926ebaf04b176f21b421e2dffc679792,15 min - 1 hour,sphinx/builders/linkcheck.py,1
-swe-bench-verified,sphinx-doc__sphinx-8721,sphinx-doc/sphinx,82ef497a8c88f0f6e50d84520e7276bfbf65025d,<15 min fix,sphinx/ext/viewcode.py,1
-swe-bench-verified,sympy__sympy-12489,sympy/sympy,aa9780761ad8c3c0f68beeef3a0ce5caac9e100b,1-4 hours,sympy/combinatorics/permutations.py,1
-swe-bench-verified,sympy__sympy-13615,sympy/sympy,50d8a102f0735da8e165a0369bbb994c7d0592a6,15 min - 1 hour,sympy/sets/sets.py,1
-swe-bench-verified,sympy__sympy-15017,sympy/sympy,6810dee426943c1a2fe85b5002dd0d4cf2246a05,<15 min fix,sympy/tensor/array/dense_ndim_array.py,1
-swe-bench-verified,sympy__sympy-16450,sympy/sympy,aefdd023dc4f73c441953ed51f5f05a076f0862f,<15 min fix,sympy/simplify/simplify.py,1
-swe-bench-verified,sympy__sympy-16792,sympy/sympy,09786a173e7a0a488f46dd6000177c23e5d24eed,15 min - 1 hour,sympy/utilities/codegen.py,1
-swe-bench-verified,sympy__sympy-19783,sympy/sympy,586a43201d0357e92e8c93548d69a9f42bf548f4,15 min - 1 hour,sympy/physics/quantum/dagger.py;sympy/physics/quantum/operator.py,2
+swe-bench-verified,sphinx-doc__sphinx-8593,sphinx-doc/sphinx,07983a5a8704ad91ae855218ecbda1c8598200ca,15 min - 1 hour,sphinx/ext/autodoc/__init__.py;sphinx/ext/autodoc/importer.py,2
+swe-bench-verified,sphinx-doc__sphinx-8595,sphinx-doc/sphinx,b19bce971e82f2497d67fdacdeca8db08ae0ba56,<15 min fix,sphinx/ext/autodoc/__init__.py,1
+swe-bench-verified,sphinx-doc__sphinx-9281,sphinx-doc/sphinx,8ec06e9a1bd862cd713b9db748e039ccc7b3e15b,<15 min fix,sphinx/util/inspect.py,1
+swe-bench-verified,sphinx-doc__sphinx-9658,sphinx-doc/sphinx,232dbe41c5250eb7d559d40438c4743483e95f15,15 min - 1 hour,sphinx/ext/autodoc/mock.py,1
+swe-bench-verified,sphinx-doc__sphinx-9711,sphinx-doc/sphinx,81a4fd973d4cfcb25d01a7b0be62cdb28f82406d,<15 min fix,sphinx/extension.py,1
+swe-bench-verified,sympy__sympy-12096,sympy/sympy,d7c3045115693e887bcd03599b7ca4650ac5f2cb,<15 min fix,sympy/core/function.py,1
+swe-bench-verified,sympy__sympy-15599,sympy/sympy,5e17a90c19f7eecfa10c1ab872648ae7e2131323,15 min - 1 hour,sympy/core/mod.py,1
+swe-bench-verified,sympy__sympy-15976,sympy/sympy,701441853569d370506514083b995d11f9a130bd,15 min - 1 hour,sympy/printing/mathml.py,1
+swe-bench-verified,sympy__sympy-18211,sympy/sympy,b4f1aa3540fe68d078d76e78ba59d022dd6df39f,15 min - 1 hour,sympy/core/relational.py,1
+swe-bench-verified,sympy__sympy-24562,sympy/sympy,b1cb676cf92dd1a48365b731979833375b188bf2,<15 min fix,sympy/core/numbers.py,1
 deep-swe,adaptix-name-mapping-aliases,reagento/adaptix,a691069fcadf9131e5f7a5a130a022dc678f3e1d,feature_request,src/adaptix/_internal/morphing/facade/provider.py;src/adaptix/_internal/morphing/facade/retort.py;src/adaptix/_internal/morphing/model/crown_definitions.py;src/adaptix/_internal/morphing/model/loader_gen.py;src/adaptix/_internal/morphing/model/loader_provider.py;src/adaptix/_internal/morphing/name_layout/base.py;src/adaptix/_internal/morphing/name_layout/component.py;src/adaptix/_internal/morphing/name_layout/provider.py,8
 deep-swe,aiomonitor-task-snapshots-diff,aio-libs/aiomonitor,b73fea2e0682803bda7531c93cd1dfb360839175,feature_request,aiomonitor/monitor.py;aiomonitor/termui/commands.py;aiomonitor/types.py;aiomonitor/webui/app.py,4
 deep-swe,bandit-incremental-cache-control,PyCQA/bandit,765f00d3f202f83f61d03f882f80a2d5142d81f8,feature_request,bandit/cli/main.py;bandit/core/issue.py;bandit/core/manager.py;bandit/core/metrics.py;bandit/formatters/json.py,5

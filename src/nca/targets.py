@@ -18,6 +18,28 @@ from nca.common import RAW, TARGETS_CSV, TASKS_CSV, is_test_path, read_csv, refe
 REPOS = RAW / "repos"
 
 
+def patch_lines(patch):
+    """The lines of a diff. We split on "\n" only (like git), and drop the empty piece after
+    the last newline, which is not a line of the diff."""
+    lines = patch.split("\n")
+    if lines and lines[-1] == "":
+        lines = lines[:-1]
+    return lines
+
+
+def is_file_header(lines, i):
+    """True if lines[i] is the "--- a/<file>" line of a diff, which is followed by "+++ b/<file>".
+    (A removed line whose text starts with "-- " also starts with "--- ", but it is not followed
+    by a "+++ " line.)"""
+    return lines[i].startswith("--- ") and i + 1 < len(lines) and lines[i + 1].startswith("+++ ")
+
+
+def hunk_start(header):
+    """Old start line of a hunk header: "@@ -190,6 +190,9 @@" -> 190."""
+    old_part = header.split()[1]          # "-190,6"
+    return int(old_part[1:].split(",")[0])
+
+
 def changed_old_lines(patch):
     """For each file modified by the diff, the line numbers (in the old file) that the diff touches.
 
@@ -26,21 +48,20 @@ def changed_old_lines(patch):
     """
     result = {}
     current_file = None
-    is_new_file = False
     old_line = 0
 
-    for line in patch.splitlines():
-        if line.startswith("--- "):
+    lines = patch_lines(patch)
+    for i in range(len(lines)):
+        line = lines[i]
+        if is_file_header(lines, i):
             current_file = None
-            is_new_file = (line == "--- /dev/null")
-        elif line.startswith("+++ "):
-            if line.startswith("+++ b/") and not is_new_file:
-                current_file = line[len("+++ b/"):]
+            if line != "--- /dev/null":
+                current_file = lines[i + 1][len("+++ b/"):]
                 result.setdefault(current_file, set())
+        elif i > 0 and is_file_header(lines, i - 1):
+            continue   # the "+++ b/<file>" line, already read
         elif line.startswith("@@"):
-            # "@@ -190,6 +190,9 @@": the old part starts at line 190
-            old_part = line.split()[1]
-            old_line = int(old_part[1:].split(",")[0])
+            old_line = hunk_start(line)
         elif current_file is None or line.startswith("\\"):
             continue
         elif line.startswith("-"):
@@ -52,6 +73,68 @@ def changed_old_lines(patch):
             old_line += 1  # unchanged context line
 
     return result
+
+
+def hunks_of_file(patch, path):
+    """The hunks of the diff for one file, as (line given in the hunk header, old lines)."""
+    hunks = []
+    in_file = False
+    lines = patch_lines(patch)
+    for i in range(len(lines)):
+        line = lines[i]
+        if is_file_header(lines, i):
+            in_file = (line == "--- a/" + path)
+        elif i > 0 and is_file_header(lines, i - 1):
+            continue   # the "+++ b/<file>" line
+        elif not in_file:
+            continue
+        elif line.startswith("@@"):
+            hunks.append((hunk_start(line), []))
+        elif hunks and (line.startswith(" ") or line.startswith("-")):
+            hunks[-1][1].append(line[1:])
+        elif hunks and line == "":
+            hunks[-1][1].append("")   # empty context line
+    return hunks
+
+
+def hunk_regions_in_source(patch, path, source_lines):
+    """(first, last) line of every hunk of the diff in the real file.
+
+    The line numbers in the hunk headers are not always right (some SWE-bench diffs are a few
+    lines off), so we look for the old lines of each hunk in the file and take the match that
+    is closest to the header line. This is what `git apply` does too.
+    """
+    regions = []
+    for start, old_lines in hunks_of_file(patch, path):
+        size = len(old_lines)
+        best = None
+        for first in range(1, len(source_lines) - size + 2):
+            begin = first - 1          # source_lines starts at index 0, line numbers at 1
+            end = begin + size
+            if source_lines[begin:end] == old_lines:
+                if best is None or abs(first - start) < abs(best - start):
+                    best = first
+        if best is None:
+            best = start   # not found: trust the header
+        regions.append((best, best + size - 1))
+    return regions
+
+
+def correct_line_numbers(patch, path, source_lines, lines):
+    """Move each changed line by the offset of its hunk, when the hunk header is a few lines off
+    (see hunk_regions_in_source)."""
+    hunks = hunks_of_file(patch, path)
+    regions = hunk_regions_in_source(patch, path, source_lines)
+    corrected = set()
+    for line in lines:
+        offset = 0
+        for i in range(len(hunks)):
+            header_start, old_lines = hunks[i]
+            real_start = regions[i][0]
+            if header_start - 1 <= line <= header_start + len(old_lines):
+                offset = real_start - header_start
+        corrected.add(line + offset)
+    return corrected
 
 
 def repo_folder(repo):
@@ -128,6 +211,7 @@ def task_targets(task):
             continue
 
         source = file_at_commit(task["repo"], task["base_commit"], path)
+        lines = correct_line_numbers(patch, path, source.split("\n"), lines)
         try:
             definitions = find_definitions(source)
         except SyntaxError as error:
