@@ -31,11 +31,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-from nca.common import ROOT, TASKS_CSV, VARIANTS_CSV, read_csv, reference_patch, task_folder
+from nca.common import (DISTRACTORS, ROOT, TASKS_CSV, VARIANTS_CSV, read_csv, reference_patch,
+                        task_folder)
 from nca.placements import PLACEMENTS_CSV
 from nca.targets import file_at_commit, repo_folder
 
-DISTRACTORS = ROOT / "data" / "distractors"
 VARIANTS = ROOT / "data" / "variants"
 APPLY_SCRIPT = ROOT / "scripts" / "apply_distractor.sh"
 
@@ -86,6 +86,28 @@ def text_to_insert(text, mode, indent):
     raise ValueError("unknown mode " + mode)
 
 
+def function_name(code):
+    """Name of the function in a piece of code."""
+    for node in ast.parse(code).body:
+        if isinstance(node, ast.FunctionDef):
+            return node.name
+    raise RuntimeError("the distractor text has no function")
+
+
+def top_level_names(source):
+    """Names of the functions, classes and variables defined at the top level of a module.
+    The existing module may also have async functions."""
+    names = set()
+    for node in ast.parse(source).body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names.add(node.name)
+        elif isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    names.add(target.id)
+    return names
+
+
 def new_file_contents(task, placement, text):
     """{path: new content} of the files changed by the distractor."""
     path = placement["insert_file"]
@@ -96,6 +118,10 @@ def new_file_contents(task, placement, text):
 
     source = file_at_commit(task["repo"], task["base_commit"], path)
     if mode == "append":
+        # the new function must not have the name of something that already exists
+        new_name = function_name(text)
+        if new_name in top_level_names(source):
+            raise RuntimeError(f"{path} already has a definition called {new_name}")
         if not source.endswith("\n"):
             source += "\n"
         return {path: source + "\n\n" + text.strip() + "\n"}

@@ -8,6 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw"
 SELECTION = ROOT / "data" / "selection"
+PROMPTS = ROOT / "data" / "prompts"            # prompts for the drafting LLMs
+DRAFTS = ROOT / "data" / "drafts"              # their answers
+DISTRACTORS = ROOT / "data" / "distractors"    # the distractor texts used by the builder
 
 # Files written by the dataset scripts
 TASKS_CSV = SELECTION / "tasks.csv"

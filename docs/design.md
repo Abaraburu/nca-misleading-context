@@ -102,6 +102,25 @@ Decided on 2026-11-13.
 - **The reference solution must still apply**, so new lines never go inside a hunk of the reference
   diff (context lines included); the builder checks it with `git apply --check` and checks that the
   changed files are still valid Python.
+- **Drafting procedure** (`nca.make_prompts`, `nca.read_drafts`):
+  - There is one prompt per variant in `data/prompts/`. We paste it by hand in a new web chat of
+    the assigned LLM. We do not use an IDE agent, so the LLM sees only the prompt.
+  - All Gemini drafts use the same Gemini model. We record its name and the dates.
+  - We save the whole answer in `data/drafts/<variant_id>.md`. `read_drafts` takes the first code
+    block, fixes small format mistakes and writes `data/distractors/<variant_id>.txt`.
+  - For types 2 and 3, `read_drafts` checks the function: one function with a docstring, no
+    decorators, no annotations, no imports and no `self`. In type 2 the docstring must say
+    "deprecated".
+  - The builder refuses a function if the module already has a definition with the same name.
+  - SWE-bench tasks are bug reports and DeepSWE tasks are feature requests. So types 1 and 4 have
+    two wordings. In type 4 the hint treats a symptom (bug) or covers only part of the request
+    (feature).
+  - For types 1 and 4 the prompt shows the target with a marker line where the text goes.
+  - We draft a neutral control after the misleading variant of the same task and type. Its prompt
+    asks for about the same length.
+  - Two SWE-bench issues (matplotlib__matplotlib-25287, sympy__sympy-15599) contain a patch from
+    the issue author. It is part of the task text that the agent also sees. It is not the
+    reference solution.
 - **What the drafting LLMs get**: the issue text, the target function and where the distractor goes,
   not the reference solution (proposal: "never as input"). They return only the text (docstring or
   comment text for types 1 and 4, one function for types 2 and 3). Watch point: without the solution
@@ -116,6 +135,11 @@ Decided on 2026-11-13.
 - mini-swe-agent 2.4.6 / litellm 1.106.6 with `openai/*` models: every call fails with
   `No module named 'mcp'` and is retried for minutes (no tokens spent). Fixed in `scripts/run_mini.sh`
   by installing `mcp` next to the agent.
+- On 2026-11-15 a new image installed openai 3.51.0 and litellm 1.109.1. With these versions the
+  second model call fails: OpenAI rejects the field `input[...].async_`. The cause is a new field in
+  openai 3.x that litellm sends back with the wrong name. Fixed in `scripts/run_mini.sh`: it pins
+  litellm 1.106.6 and openai 2.54.0, the versions of our first test run. Now all runs use the same
+  libraries.
 - A trial that is killed from outside (SIGTERM) shows up as `CancelledError`; just rerun it.
 
 ## Open points in the updated text

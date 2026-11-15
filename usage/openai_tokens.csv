@@ -3,3 +3,5 @@ date,source,job,trial,task,model,input_tokens,cached_tokens,output_tokens,total_
 2026-11-02,test_openai_key,,,,openai/gpt-6-luna,11,0,16,27,"key check, status incomplete (max 16 out); split estimated from total 27"
 2026-11-02,test_openai_key,,,,openai/gpt-6-luna,11,0,17,28,key check after raising max to 64; split estimated from total 28
 2026-11-02T13:03:03,pier,smoke-mini-luna-flask-5014,pallets__flask-5014__osN6ot2,swe-bench/pallets__flask-5014,openai/gpt-6-luna,22834,12294,755,23589,reward=0.0
+2026-11-15T01:30:28,pier,trial-luna-django-16667,django__django-16667__pvjSWtL,swe-bench/django__django-16667,openai/gpt-6-luna,1171,0,123,1294,reward=0.0 exception=NonZeroAgentExitCodeError
+2026-11-15T02:38:08,pier,trial2-luna-django-16667,django__django-16667__VEqFWkW,swe-bench/django__django-16667,openai/gpt-6-luna,78160,63986,2404,80564,reward=0.0

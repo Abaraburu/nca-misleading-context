@@ -1,0 +1,8 @@
+# Settings of mini-swe-agent for the real runs (baselines and variants).
+# They are the same in all conditions.
+agent:
+  # at most 100 steps (model calls) per run, to limit the cost
+  step_limit: 100
+model:
+  # litellm may not know the price of GPT-6-luna. Do not stop if the cost is unknown.
+  cost_tracking: ignore_errors
