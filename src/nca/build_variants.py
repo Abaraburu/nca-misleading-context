@@ -89,7 +89,7 @@ def text_to_insert(text, mode, indent):
 def function_name(code):
     """Name of the function in a piece of code."""
     for node in ast.parse(code).body:
-        if isinstance(node, ast.FunctionDef):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             return node.name
     raise RuntimeError("the distractor text has no function")
 

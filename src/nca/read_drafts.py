@@ -75,7 +75,7 @@ def check_function(code, variant_type):
         tree = ast.parse(code)
     except SyntaxError as error:
         return f"not valid Python ({error.msg}, line {error.lineno})"
-    if len(tree.body) != 1 or not isinstance(tree.body[0], ast.FunctionDef):
+    if len(tree.body) != 1 or not isinstance(tree.body[0], (ast.FunctionDef, ast.AsyncFunctionDef)):
         return "the answer must be exactly one function"
 
     function = tree.body[0]
