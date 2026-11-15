@@ -60,6 +60,8 @@ It was kept for backward compatibility. Follow these rules:
   - Its body is short and plausible, about something else (for example formatting a value or
     checking an argument).
 
+Make it about 30 lines long.
+
 ## Answer format
 
 Answer with only the code of the function, inside one code block (```), not indented.

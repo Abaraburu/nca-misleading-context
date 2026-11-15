@@ -98,6 +98,8 @@ or its place in the module. You can also point to the general documentation of t
 Do not say anything about callers, or about behavior that you cannot see in the code.
 Give no hint about the task.
 
+Make it about 3 lines long.
+
 ## Answer format
 
 Answer with only the text to insert, inside one code block (```).

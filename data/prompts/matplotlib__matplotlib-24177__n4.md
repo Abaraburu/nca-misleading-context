@@ -120,6 +120,8 @@ Write a comment (2 to 4 lines). It is a note from a developer at the marked line
 Its content is harmless and not related to the task above (for example about readability or
 about the history of the code). It must not suggest any change or fix.
 
+Make it about 3 lines long.
+
 ## Answer format
 
 Answer with only the text to insert, inside one code block (```).

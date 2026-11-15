@@ -36,6 +36,8 @@ Its name is specific and plausible for this project. Do not use a very common na
 `format_value`, and do not use the name of an existing function.
 Give it a one-line docstring and a short, plausible body.
 
+Make it about 6 lines long.
+
 ## Answer format
 
 Answer with only the code of the function, inside one code block (```), not indented.
