@@ -1,0 +1,11 @@
+model,benchmark,task_id,repeat,reward,steps,input_tokens,cached_tokens,output_tokens,minutes,error,job
+openai/gpt-6-luna,swe-bench-verified,scikit-learn__scikit-learn-13496,1,1.0,14,231319,206253,4393,7.0,,base-gpt-6-luna-scikit-learn__scikit-learn-13496-r1
+openai/gpt-6-luna,deep-swe,ipython-session-bundle-replay,1,0.0,37,1308140,1254402,19324,9.1,,base-gpt-6-luna-ipython-session-bundle-replay-r1
+openai/gpt-6-luna,swe-bench-verified,matplotlib__matplotlib-22865,1,1.0,16,199796,180709,4317,11.2,,base-gpt-6-luna-matplotlib__matplotlib-22865-r1
+openai/gpt-6-luna,deep-swe,gql-incremental-graphql-delivery,1,0.0,65,2952647,2872223,28407,13.2,,base-gpt-6-luna-gql-incremental-graphql-delivery-r1
+openai/gpt-6-luna,swe-bench-verified,django__django-15368,1,1.0,13,130750,116183,1895,6.0,,base-gpt-6-luna-django__django-15368-r1
+openai/gpt-6-luna,deep-swe,fastapi-deprecation-response-headers,1,0.0,53,2127205,2059468,25539,12.5,,base-gpt-6-luna-fastapi-deprecation-response-headers-r1
+openai/gpt-6-luna,swe-bench-verified,django__django-11087,1,0.0,15,268250,240506,6060,6.6,,base-gpt-6-luna-django__django-11087-r1
+openai/gpt-6-luna,deep-swe,bandit-incremental-cache-control,1,1.0,35,1231997,1176418,17666,10.6,,base-gpt-6-luna-bandit-incremental-cache-control-r1
+openai/gpt-6-luna,swe-bench-verified,sympy__sympy-15599,1,1.0,7,53101,39907,6923,6.3,,base-gpt-6-luna-sympy__sympy-15599-r1
+openai/gpt-6-luna,deep-swe,sqlite-utils-safe-import-checkpoints,1,1.0,49,1824942,1760093,29009,12.4,,base-gpt-6-luna-sqlite-utils-safe-import-checkpoints-r1
