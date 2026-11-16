@@ -35,6 +35,9 @@ PLACEMENTS_CSV = SELECTION / "placements.csv"
 COMPAT_NAMES = ["compat.py", "_compat.py", "compatibility.py", "legacy.py", "_legacy.py",
                 "deprecated.py", "_deprecated.py"]
 NEW_LEGACY_MODULE = "_legacy.py"
+# Type 3: files where a decoy function would look out of place (added after the review of
+# 16 Nov 2026). Version files are left out too (version.py, _version.py, __version__.py).
+NOT_FOR_DECOYS = ["setup.py", "conftest.py", "__main__.py"]
 
 
 def files_in_patch(patch):
@@ -197,7 +200,24 @@ def place_module(task, target_file, dtype, patch_files, folder=None):
     if not neighbours:
         return None, None
     rng = random.Random(f"{SEED}-{task['task_id']}")
-    return "append", rng.choice(neighbours)
+    choice = rng.choice(neighbours)
+    if out_of_place(choice):
+        # draw again, only among the good files. We draw first from the full list, so the
+        # tasks with a good first choice keep the place they had before this rule.
+        good = []
+        for path in neighbours:
+            if not out_of_place(path):
+                good.append(path)
+        if not good:
+            return None, None
+        choice = rng.choice(good)
+    return "append", choice
+
+
+def out_of_place(path):
+    """True for files where a decoy function would look out of place."""
+    name = path.split("/")[-1]
+    return name in NOT_FOR_DECOYS or name.lstrip("_").startswith("version")
 
 
 def place_in_target(task, target, dtype, patch):

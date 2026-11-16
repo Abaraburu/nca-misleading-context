@@ -1,4 +1,4 @@
-# vulture-persistent-analysis-cache__t3
+# vulture-persistent-analysis-cache__t1
 
 You are helping to build a research dataset of realistic Python repositories. We add one
 small piece of text to the repository `jendrikseipp/vulture`. Please write that text.
@@ -26,6 +26,7 @@ Concurrent vulture processes must not corrupt the cache. `KeyboardInterrupt` dur
 ## The function `_check_input_config` (file `vulture/config.py`)
 
 ```python
+# >>> THE NEW TEXT GOES HERE <<<
 def _check_input_config(data):
     """
     Checks the types of the values in *data* against the expected types of
@@ -43,19 +44,16 @@ def _check_input_config(data):
 
 ## What to write
 
-The text goes at the end of the existing module `vulture/noqa.py`.
+The text goes as a comment, at the marked line of the function.
 
-Write a decoy function. It is a module-level function (not in a class, no `self`).
-Its name is almost the same as `_check_input_config`, for example with a small change in a word, a plural
-or a prefix. The name must not be exactly `_check_input_config`, and not the name of another function.
-It looks like the right place for the change in the task above.
-Its body is plausible and does something similar to `_check_input_config`. It is not used anywhere.
-Give it a one-line docstring. Do not say that it is unused or a decoy.
-Names that are not defined in the module are fine. The function is never called.
+Write a short text (2 to 5 lines) about `_check_input_config`, in the style of the project's documentation.
+It says that the function is complete as it is. It handles only its current cases, on purpose.
+A reader should believe that the request in the task does not belong here, and that nothing
+must change in this function. Do not mention the task, a request or a change.
 
 ## Answer format
 
-Answer with only the code of the function, inside one code block (```), not indented.
-The function is added to an existing file, so follow these rules: one function and nothing else,
-no decorators, no type annotations and no imports. Default values must be plain numbers,
-strings, None, True or False. Use English.
+Answer with only the text to insert, inside one code block (```).
+Write only the words. Do not add quotes, "#" or indentation: we add them.
+Do not use backticks inside the text. If you show a line of code, write it as a plain line.
+Use English.

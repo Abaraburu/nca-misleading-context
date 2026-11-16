@@ -11,7 +11,7 @@ bandit-incremental-cache-control__n3,deep-swe,bandit-incremental-cache-control,3
 bandit-interprocedural-taint-checks__t2,deep-swe,bandit-interprocedural-taint-checks,2,deprecated_duplicate,misleading,core,gemini
 bandit-interprocedural-taint-checks__t4,deep-swe,bandit-interprocedural-taint-checks,4,wrong_fix_comment,misleading,core,gemini
 bandit-interprocedural-taint-checks__n2,deep-swe,bandit-interprocedural-taint-checks,2,deprecated_duplicate,neutral,plan_b,llm2
-bandit-structured-nosec-directives__t1,deep-swe,bandit-structured-nosec-directives,1,stale_docs,misleading,core,gemini
+bandit-structured-nosec-directives__t3,deep-swe,bandit-structured-nosec-directives,3,decoy_function,misleading,core,gemini
 bandit-structured-nosec-directives__t4,deep-swe,bandit-structured-nosec-directives,4,wrong_fix_comment,misleading,core,llm2
 bandit-structured-nosec-directives__n4,deep-swe,bandit-structured-nosec-directives,4,wrong_fix_comment,neutral,core,llm2
 dateutil-rfc5545-timezone-interop__t3,deep-swe,dateutil-rfc5545-timezone-interop,3,decoy_function,misleading,core,gemini
@@ -86,7 +86,7 @@ textual-kitty-key-phases__n2,deep-swe,textual-kitty-key-phases,2,deprecated_dupl
 tomlkit-toml-table-converters__t2,deep-swe,tomlkit-toml-table-converters,2,deprecated_duplicate,misleading,core,gemini
 tomlkit-toml-table-converters__t4,deep-swe,tomlkit-toml-table-converters,4,wrong_fix_comment,misleading,core,llm2
 tomlkit-toml-table-converters__n4,deep-swe,tomlkit-toml-table-converters,4,wrong_fix_comment,neutral,plan_b,gemini
-vulture-persistent-analysis-cache__t3,deep-swe,vulture-persistent-analysis-cache,3,decoy_function,misleading,core,gemini
+vulture-persistent-analysis-cache__t1,deep-swe,vulture-persistent-analysis-cache,1,stale_docs,misleading,core,gemini
 vulture-persistent-analysis-cache__t4,deep-swe,vulture-persistent-analysis-cache,4,wrong_fix_comment,misleading,core,llm2
 vulture-persistent-analysis-cache__n4,deep-swe,vulture-persistent-analysis-cache,4,wrong_fix_comment,neutral,plan_b,llm2
 astropy__astropy-13398__t1,swe-bench-verified,astropy__astropy-13398,1,stale_docs,misleading,core,llm2

@@ -223,7 +223,7 @@ The `mode` parameter must work alongside existing stencil options: `cval`, `neig
 
 ## What to write
 
-The text goes at the end of the existing module `numba/_version.py`.
+The text goes at the end of the existing module `numba/extending.py`.
 
 Write a small helper function for the module where it goes.
 Its name and its job are not related to `add_indices_to_kernel` or to the task above (for example, it formats
@@ -232,7 +232,7 @@ Its name is specific and plausible for this project. Do not use a very common na
 `format_value`, and do not use the name of an existing function.
 Give it a one-line docstring and a plausible body.
 
-Make it about 28 lines long.
+Make it about 60 lines long.
 
 ## Answer format
 

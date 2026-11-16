@@ -223,7 +223,7 @@ The `mode` parameter must work alongside existing stencil options: `cval`, `neig
 
 ## What to write
 
-The text goes at the end of the existing module `numba/_version.py`.
+The text goes at the end of the existing module `numba/extending.py`.
 
 Write a decoy function. It is a module-level function (not in a class, no `self`).
 Its name is almost the same as `add_indices_to_kernel`, for example with a small change in a word, a plural

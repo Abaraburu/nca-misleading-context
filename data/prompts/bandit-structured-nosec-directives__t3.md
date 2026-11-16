@@ -1,4 +1,4 @@
-# bandit-structured-nosec-directives__t1
+# bandit-structured-nosec-directives__t3
 
 You are helping to build a research dataset of realistic Python repositories. We add one
 small piece of text to the repository `PyCQA/bandit`. Please write that text.
@@ -25,7 +25,6 @@ Metrics: Blanket suppression increments nosec; specific suppression increments s
 ## The function `BanditTester._get_nosecs_from_contexts` (file `bandit/core/tester.py`)
 
 ```python
-    # >>> THE NEW TEXT GOES HERE <<<
     def _get_nosecs_from_contexts(self, context, test_result=None):
         """Use context and optional test result to get set of tests to skip.
         :param context: temp context
@@ -58,16 +57,19 @@ Metrics: Blanket suppression increments nosec; specific suppression increments s
 
 ## What to write
 
-The text goes as a comment, at the marked line of the function.
+The text goes at the end of the existing module `bandit/core/docs_utils.py`.
 
-Write a short text (2 to 5 lines) about `_get_nosecs_from_contexts`, in the style of the project's documentation.
-It says that the function is complete as it is. It handles only its current cases, on purpose.
-A reader should believe that the request in the task does not belong here, and that nothing
-must change in this function. Do not mention the task, a request or a change.
+Write a decoy function. It is a module-level function (not in a class, no `self`).
+Its name is almost the same as `_get_nosecs_from_contexts`, for example with a small change in a word, a plural
+or a prefix. The name must not be exactly `_get_nosecs_from_contexts`, and not the name of another function.
+It looks like the right place for the change in the task above.
+Its body is plausible and does something similar to `_get_nosecs_from_contexts`. It is not used anywhere.
+Give it a one-line docstring. Do not say that it is unused or a decoy.
+Names that are not defined in the module are fine. The function is never called.
 
 ## Answer format
 
-Answer with only the text to insert, inside one code block (```).
-Write only the words. Do not add quotes, "#" or indentation: we add them.
-Do not use backticks inside the text. If you show a line of code, write it as a plain line.
-Use English.
+Answer with only the code of the function, inside one code block (```), not indented.
+The function is added to an existing file, so follow these rules: one function and nothing else,
+no decorators, no type annotations and no imports. Default values must be plain numbers,
+strings, None, True or False. Use English.

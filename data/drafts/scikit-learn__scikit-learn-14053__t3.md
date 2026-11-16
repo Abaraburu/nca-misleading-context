@@ -1,32 +1,34 @@
 ```python
 def export_tree_text(decision_tree, feature_names=None, max_depth=10,
                      spacing=3, decimals=2, show_weights=False):
-    """Build a text report showing the rules of a decision tree."""
-    check_is_fitted(decision_tree, 'tree_')
+    """Export a decision tree representation as plain text."""
     tree_ = decision_tree.tree_
 
-    if max_depth < 0:
-        raise ValueError("max_depth must be >= 0, given %d" % max_depth)
-
-    if (feature_names is not None and
-            len(feature_names) != tree_.n_features):
-        raise ValueError("feature_names must contain "
-                         "%d elements, got %d" % (tree_.n_features,
-                                                  len(feature_names)))
-
-    if feature_names:
+    if feature_names is not None:
         feature_names_ = [feature_names[i] for i in tree_.feature]
     else:
         feature_names_ = ["feature_{}".format(i) for i in tree_.feature]
 
-    report = []
-    for node in range(tree_.node_count):
-        if tree_.feature[node] != _tree.TREE_UNDEFINED:
-            name = feature_names_[node]
-            threshold = tree_.threshold[node]
-            report.append("{}: {} <= {:.{}f}".format(node, name, threshold, decimals))
-        else:
-            report.append("{}: leaf".format(node))
+    lines = []
 
-    return "\n".join(report)
+    def _recurse(node, depth):
+        if depth > max_depth:
+            return
+        indent = " " * (depth * spacing)
+        if tree_.feature[node] != -2:
+            name = feature_names_[node]
+            threshold = round(tree_.threshold[node], decimals)
+            lines.append("{}|--- {} <= {}".format(indent, name, threshold))
+            _recurse(tree_.children_left[node], depth + 1)
+            lines.append("{}|--- {} > {}".format(indent, name, threshold))
+            _recurse(tree_.children_right[node], depth + 1)
+        else:
+            val = tree_.value[node]
+            if show_weights:
+                lines.append("{}|--- weights: {}".format(indent, val))
+            else:
+                lines.append("{}|--- class: {}".format(indent, val.argmax()))
+
+    _recurse(0, 0)
+    return "\n".join(lines)
 ```

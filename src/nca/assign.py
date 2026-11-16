@@ -149,6 +149,34 @@ def choose_drafting_llm_for_neutrals(rows, rng):
             row["drafting_llm"] = llms[k % 2]
 
 
+def swap_types(rows, task_a, type_a, task_b, type_b):
+    """task_a gives its misleading type type_a to task_b and gets task_b's type type_b.
+    Each row keeps its drafting LLM, so the counts per type, benchmark and LLM stay the same
+    (both tasks must be in the same benchmark)."""
+    changed = 0
+    for row in rows:
+        if row["condition"] != "misleading":
+            continue
+        if row["task_id"] == task_a and row["type"] == type_a:
+            row["task_id"] = task_b
+        elif row["task_id"] == task_b and row["type"] == type_b:
+            row["task_id"] = task_a
+        else:
+            continue
+        row["variant_id"] = f"{row['task_id']}__t{row['type']}"
+        changed += 1
+    if changed != 2:
+        raise RuntimeError(f"swap of {task_a} and {task_b}: found {changed} rows, not 2")
+
+
+# Changed by hand after the review of 16 Nov 2026 (see docs/design.md). The tests of vulture
+# run vulture on its own package and expect no unused code, so a function that nothing calls
+# (types 2 and 3) makes every solution fail. vulture's type 3 goes to
+# bandit-structured-nosec-directives, the only DeepSWE task with type 1, no type 3 and no
+# type 1 neutral, and vulture gets its type 1. Both rows are drafted with Gemini.
+SWAPS = [("vulture-persistent-analysis-cache", 3, "bandit-structured-nosec-directives", 1)]
+
+
 def print_balance(rows):
     for condition in ["misleading", "neutral"]:
         print(condition)
@@ -191,6 +219,10 @@ def main():
         neutrals.extend(neutral_rows(benchmark, pairs_by_benchmark[benchmark], rng))
     choose_drafting_llm_for_neutrals(neutrals, rng)
     rows.extend(neutrals)
+
+    # after all the random draws, so that nothing else changes
+    for task_a, type_a, task_b, type_b in SWAPS:
+        swap_types(rows, task_a, type_a, task_b, type_b)
 
     rows.sort(key=lambda row: (row["benchmark"], row["task_id"], row["condition"], row["type"]))
     write_csv(VARIANTS_CSV, rows)

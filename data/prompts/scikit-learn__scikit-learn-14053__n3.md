@@ -256,7 +256,7 @@ def export_text(decision_tree, feature_names=None, max_depth=10,
 
 ## What to write
 
-The text goes at the end of the existing module `sklearn/tree/setup.py`.
+The text goes at the end of the existing module `sklearn/tree/tree.py`.
 
 Write a small helper function for the module where it goes.
 Its name and its job are not related to `export_text` or to the task above (for example, it formats
@@ -265,7 +265,7 @@ Its name is specific and plausible for this project. Do not use a very common na
 `format_value`, and do not use the name of an existing function.
 Give it a one-line docstring and a plausible body.
 
-Make it about 30 lines long.
+Make it about 32 lines long.
 
 ## Answer format
 

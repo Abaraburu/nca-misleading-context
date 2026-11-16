@@ -49,7 +49,7 @@ For streaming responses, iterating JSON must consume the response stream and clo
 
 ## What to write
 
-The text goes at the end of the existing module `httpx/__version__.py`.
+The text goes at the end of the existing module `httpx/_urls.py`.
 
 Write a decoy function. It is a module-level function (not in a class, no `self`).
 Its name is almost the same as `aiter_bytes`, for example with a small change in a word, a plural

@@ -256,7 +256,7 @@ def export_text(decision_tree, feature_names=None, max_depth=10,
 
 ## What to write
 
-The text goes at the end of the existing module `sklearn/tree/setup.py`.
+The text goes at the end of the existing module `sklearn/tree/tree.py`.
 
 Write a decoy function. It is a module-level function (not in a class, no `self`).
 Its name is almost the same as `export_text`, for example with a small change in a word, a plural

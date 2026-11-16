@@ -8,7 +8,7 @@ The tasks are taken in a random order (with the seed), alternating SWE-bench and
 so a small batch has tasks of both benchmarks.
 Results are written in results/baselines.csv, one row per run. Runs already in the file are
 skipped, so the script can be stopped and started again. To run again a run with an error,
-delete its row from the file.
+delete its row from the file: the old job folder is then moved to jobs/error-<job name>.
 
 To protect the budget, the script stops when the runs of this call have used more than
 MAX_INPUT_TOKENS input tokens.
@@ -84,6 +84,13 @@ def run_agent(model, task, repeat):
     job_name = f"base-{model_name}-{task['task_id']}-r{repeat}"
     job_folder = ROOT / "jobs" / job_name
     start = time.time()
+    old_results = list(job_folder.glob("*/result.json"))
+    if old_results and json.loads(old_results[0].read_text()).get("exception_info"):
+        # an old run with an error (its row was deleted to run it again): keep it aside
+        error_folder = ROOT / "jobs" / ("error-" + job_name)
+        if error_folder.exists():
+            shutil.rmtree(error_folder)
+        shutil.move(str(job_folder), str(error_folder))
     if list(job_folder.glob("*/result.json")):
         # the run is finished but its row was not saved (the script was stopped):
         # read its result instead of spending the tokens again

@@ -25,7 +25,7 @@ swe-bench-verified,matplotlib__matplotlib-25775,3,lib/matplotlib/backends/backen
 swe-bench-verified,matplotlib__matplotlib-25775,4,lib/matplotlib/backends/backend_cairo.py,RendererCairo.draw_text,190,214,lib/matplotlib/backends/backend_cairo.py,comment,204,12
 swe-bench-verified,scikit-learn__scikit-learn-13496,2,sklearn/ensemble/iforest.py,IsolationForest.__init__,167,193,sklearn/ensemble/_legacy.py,new_file,,
 swe-bench-verified,scikit-learn__scikit-learn-13496,4,sklearn/ensemble/iforest.py,IsolationForest.__init__,167,193,sklearn/ensemble/iforest.py,comment,167,4
-swe-bench-verified,scikit-learn__scikit-learn-14053,3,sklearn/tree/export.py,export_text,806,957,sklearn/tree/setup.py,append,,
+swe-bench-verified,scikit-learn__scikit-learn-14053,3,sklearn/tree/export.py,export_text,806,957,sklearn/tree/tree.py,append,,
 swe-bench-verified,scikit-learn__scikit-learn-14053,4,sklearn/tree/export.py,export_text,806,957,sklearn/tree/export.py,comment,890,8
 swe-bench-verified,scikit-learn__scikit-learn-14983,1,sklearn/model_selection/_split.py,_build_repr,2138,2168,sklearn/model_selection/_split.py,new_docstring,2139,4
 swe-bench-verified,scikit-learn__scikit-learn-14983,2,sklearn/model_selection/_split.py,_build_repr,2138,2168,sklearn/model_selection/_legacy.py,new_file,,
@@ -67,7 +67,7 @@ deep-swe,bandit-incremental-cache-control,3,bandit/core/manager.py,BanditManager
 deep-swe,bandit-incremental-cache-control,4,bandit/core/manager.py,BanditManager.run_tests,261,299,bandit/core/manager.py,comment,262,8
 deep-swe,bandit-interprocedural-taint-checks,2,bandit/core/node_visitor.py,BanditNodeVisitor.__init__,17,46,bandit/core/_legacy.py,new_file,,
 deep-swe,bandit-interprocedural-taint-checks,4,bandit/core/node_visitor.py,BanditNodeVisitor.__init__,17,46,bandit/core/node_visitor.py,comment,44,12
-deep-swe,bandit-structured-nosec-directives,1,bandit/core/tester.py,BanditTester._get_nosecs_from_contexts,127,154,bandit/core/tester.py,comment,127,4
+deep-swe,bandit-structured-nosec-directives,3,bandit/core/tester.py,BanditTester._get_nosecs_from_contexts,127,154,bandit/core/docs_utils.py,append,,
 deep-swe,bandit-structured-nosec-directives,4,bandit/core/tester.py,BanditTester._get_nosecs_from_contexts,127,154,bandit/core/tester.py,comment,128,8
 deep-swe,dateutil-rfc5545-timezone-interop,3,src/dateutil/rrule.py,_rrulestr._parse_rfc,1615,1729,src/dateutil/relativedelta.py,append,,
 deep-swe,dateutil-rfc5545-timezone-interop,4,src/dateutil/rrule.py,_rrulestr._parse_rfc,1615,1729,src/dateutil/rrule.py,comment,1675,24
@@ -80,7 +80,7 @@ deep-swe,gql-incremental-graphql-delivery,2,gql/transport/websockets_protocol.py
 deep-swe,httpx-multipart-response-parsing,2,httpx/_models.py,Response.iter_raw,935,959,httpx/_legacy.py,new_file,,
 deep-swe,httpx-multipart-response-parsing,4,httpx/_models.py,Response.iter_raw,935,959,httpx/_models.py,comment,946,8
 deep-swe,httpx-streaming-json-iteration,2,httpx/_models.py,Response.aiter_bytes,982,1005,httpx/_legacy.py,new_file,,
-deep-swe,httpx-streaming-json-iteration,3,httpx/_models.py,Response.aiter_bytes,982,1005,httpx/__version__.py,append,,
+deep-swe,httpx-streaming-json-iteration,3,httpx/_models.py,Response.aiter_bytes,982,1005,httpx/_urls.py,append,,
 deep-swe,igel-persist-feature-schema,1,igel/igel.py,Igel.__init__,93,189,igel/igel.py,comment,102,8
 deep-swe,igel-persist-feature-schema,4,igel/preprocessing.py,normalize,112,124,igel/preprocessing.py,comment,122,8
 deep-swe,ipython-session-bundle-replay,1,IPython/core/interactiveshell.py,InteractiveShell.__init__,621,694,IPython/core/interactiveshell.py,new_docstring,624,8
@@ -98,7 +98,7 @@ deep-swe,mobly-grouped-test-barriers,3,mobly/expects.py,_ExpectErrorRecorder.res
 deep-swe,narwhals-rolling-window-suite,1,narwhals/_sql/expr.py,SQLExpr._rolling_window_func,243,298,narwhals/_sql/expr.py,comment,256,12
 deep-swe,narwhals-rolling-window-suite,2,narwhals/_sql/expr.py,SQLExpr._rolling_window_func,243,298,narwhals/_sql/_legacy.py,new_file,,
 deep-swe,numba-stencil-boundary-modes,2,numba/stencils/stencil.py,StencilFunc.add_indices_to_kernel,130,328,numba/stencils/_legacy.py,new_file,,
-deep-swe,numba-stencil-boundary-modes,3,numba/stencils/stencil.py,StencilFunc.add_indices_to_kernel,130,328,numba/_version.py,append,,
+deep-swe,numba-stencil-boundary-modes,3,numba/stencils/stencil.py,StencilFunc.add_indices_to_kernel,130,328,numba/extending.py,append,,
 deep-swe,psd-tools-blend-range-api,2,src/psd_tools/psd/layer_and_mask.py,LayerBlendingRanges._write_body,476,485,src/psd_tools/psd/_legacy.py,new_file,,
 deep-swe,psd-tools-blend-range-api,4,src/psd_tools/psd/layer_and_mask.py,LayerBlendingRanges._write_body,476,485,src/psd_tools/psd/layer_and_mask.py,comment,476,4
 deep-swe,pwntools-tube-multiplexing,1,pwnlib/tubes/buffer.py,Buffer.__init__,32,35,pwnlib/tubes/buffer.py,new_docstring,33,8
@@ -117,5 +117,5 @@ deep-swe,textual-kitty-key-phases,2,src/textual/_xterm_parser.py,XTermParser._se
 deep-swe,textual-kitty-key-phases,4,src/textual/_xterm_parser.py,XTermParser._sequence_to_key_events,327,400,src/textual/_xterm_parser.py,comment,330,8
 deep-swe,tomlkit-toml-table-converters,2,tomlkit/api.py,unregister_encoder,324,327,tomlkit/_compat.py,append,,
 deep-swe,tomlkit-toml-table-converters,4,tomlkit/api.py,unregister_encoder,324,327,tomlkit/api.py,comment,325,4
-deep-swe,vulture-persistent-analysis-cache,3,vulture/config.py,_check_input_config,35,47,vulture/noqa.py,append,,
+deep-swe,vulture-persistent-analysis-cache,1,vulture/config.py,_check_input_config,35,47,vulture/config.py,comment,35,0
 deep-swe,vulture-persistent-analysis-cache,4,vulture/config.py,_check_input_config,35,47,vulture/config.py,comment,36,4

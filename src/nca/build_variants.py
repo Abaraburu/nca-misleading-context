@@ -312,6 +312,8 @@ def new_file_contents(task, placement, text):
     lines = source.split("\n")
     before = int(placement["line"]) - 1   # number of lines that stay above the new ones
     new_lines = text_to_insert(text, mode, int(placement["indent"]))
+    if mode == "docstring_end" and lines[before - 1].strip() == "":
+        new_lines = new_lines[1:]   # the docstring already ends with an empty line
     lines = lines[:before] + new_lines + lines[before:]
     return {path: "\n".join(lines)}
 
@@ -372,9 +374,11 @@ RUN sh /tmp/apply_distractor.sh {repo_dir} {base} {commit}
 """
 
 
-def write_variant(task, variant, patch, new_commit):
+def write_variant(task, variant, patch, new_commit, target=None):
+    """Write the task folder of the variant (by default in data/variants/<variant_id>)."""
     source = task_folder(task)
-    target = VARIANTS / variant["variant_id"]
+    if target is None:
+        target = VARIANTS / variant["variant_id"]
     if target.exists():
         shutil.rmtree(target)
     shutil.copytree(source, target)
