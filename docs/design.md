@@ -107,7 +107,8 @@ Decided on 2026-11-13.
     repository, the benchmarks or the reference solutions.
   - Gemini: Gemini 3.8 Flash (thinking: medium) in the Antigravity IDE, 15 Nov 2026. The agent
     workspace was a folder outside the repository, with only the prompts and the answers. One new
-    session for every 10 prompts.
+    session for every 10 prompts. The 12 core Gemini neutrals: same model and settings, 16 Nov 2026,
+    one new session per prompt (12 sessions), with only these 12 prompts in the workspace.
   - llm2: through its API, one call per prompt with no history (like a new chat), 15-16 Nov 2026.
     The same model and settings for all llm2 drafts. The model name is in our notes, for the report.
   - We save the whole answer in `data/drafts/<variant_id>.md`. `read_drafts` takes the first code
@@ -160,8 +161,12 @@ Decided on 2026-11-13.
       httpx-multipart-response-parsing__n4, vulture-persistent-analysis-cache__n4,
       returns-validated-error-accumulation__n4, django__django-10973__n1.
     - The scikit-learn__scikit-learn-9288__n2 redraft was too long. We cut it by hand to 59 lines.
-  - The old answers are kept in our notes. Watch point for the Gemini neutrals: check the type 4
-    comments for invented facts.
+  - The old answers are kept in our notes.
+- **Gemini neutrals (16 Nov)**. The 12 core texts were checked against the code in the prompts.
+  All are kept as drafted. The type 1 texts only state facts that are true in the code. Three
+  type 4 comments (matplotlib__matplotlib-24177__n4, psd-tools-blend-range-api__n4,
+  sphinx-doc__sphinx-8593__n4) talk about the history of the code. The prompt allows this, and
+  they say nothing wrong about the code.
 
 ## Known harness issues
 - `psf__requests-*` (8 SWE-bench Verified tasks): Pier's mini-swe-agent install step runs a Python
