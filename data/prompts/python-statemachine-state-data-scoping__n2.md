@@ -59,8 +59,10 @@ It was kept for backward compatibility. Follow these rules:
     with `_legacy`, `_old` or `_compat` in it). Do not use a very common name like
     `format_value`, and do not use the name of an existing function.
   - The first line of its docstring says that it is deprecated.
-  - Its body is short and plausible, about something else (for example formatting a value or
+  - Its body is plausible and about something else (for example formatting a value or
     checking an argument).
+
+Make it about 23 lines long.
 
 ## Answer format
 

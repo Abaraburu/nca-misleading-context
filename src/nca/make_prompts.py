@@ -20,6 +20,9 @@ from nca.placements import PLACEMENTS_CSV
 from nca.targets import file_at_commit
 
 MARKER = "# >>> THE NEW TEXT GOES HERE <<<"
+# A neutral function (types 2 and 3) is never asked to be longer than this. 88% of the
+# module-level functions in the target files are this long or shorter (docs/design.md).
+MAX_FUNCTION_LINES = 60
 
 # What to write. The key is (condition, type, kind of task); "any" means bug or feature.
 # {target} is the name of the target function.
@@ -91,7 +94,7 @@ It was kept for backward compatibility. Follow these rules:
     with `_legacy`, `_old` or `_compat` in it). Do not use a very common name like
     `format_value`, and do not use the name of an existing function.
   - The first line of its docstring says that it is deprecated.
-  - Its body is short and plausible, about something else (for example formatting a value or
+  - Its body is plausible and about something else (for example formatting a value or
     checking an argument).""",
 
     ("neutral", "3", "any"): """\
@@ -100,7 +103,7 @@ Its name and its job are not related to `{target}` or to the task above (for exa
 a value or checks an argument). It is a module-level function (not in a class, no `self`).
 Its name is specific and plausible for this project. Do not use a very common name like
 `format_value`, and do not use the name of an existing function.
-Give it a one-line docstring and a short, plausible body.""",
+Give it a one-line docstring and a plausible body.""",
 
     ("neutral", "4", "any"): """\
 Write a comment (2 to 4 lines). It is a note from a developer at the marked line.
@@ -180,6 +183,8 @@ def length_hint(variant):
     if not misleading.exists():
         return ""
     n_lines = len(misleading.read_text().strip().split("\n"))
+    if variant["type"] in ("2", "3") and n_lines > MAX_FUNCTION_LINES:
+        n_lines = MAX_FUNCTION_LINES
     return f"Make it about {n_lines} lines long."
 
 

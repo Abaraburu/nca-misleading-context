@@ -79,7 +79,9 @@ Its name and its job are not related to `__init__` or to the task above (for exa
 a value or checks an argument). It is a module-level function (not in a class, no `self`).
 Its name is specific and plausible for this project. Do not use a very common name like
 `format_value`, and do not use the name of an existing function.
-Give it a one-line docstring and a short, plausible body.
+Give it a one-line docstring and a plausible body.
+
+Make it about 52 lines long.
 
 ## Answer format
 

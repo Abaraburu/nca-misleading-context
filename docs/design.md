@@ -103,9 +103,13 @@ Decided on 2026-11-13.
   diff (context lines included); the builder checks it with `git apply --check` and checks that the
   changed files are still valid Python.
 - **Drafting procedure** (`nca.make_prompts`, `nca.read_drafts`):
-  - There is one prompt per variant in `data/prompts/`. We paste it by hand in a new web chat of
-    the assigned LLM. We do not use an IDE agent, so the LLM sees only the prompt.
-  - All Gemini drafts use the same Gemini model. We record its name and the dates.
+  - There is one prompt per variant in `data/prompts/`. The LLM sees only the prompts: never the
+    repository, the benchmarks or the reference solutions.
+  - Gemini: Gemini 3.8 Flash (thinking: medium) in the Antigravity IDE, 15 Nov 2026. The agent
+    workspace was a folder outside the repository, with only the prompts and the answers. One new
+    session for every 10 prompts.
+  - llm2: through its API, one call per prompt with no history (like a new chat), 15-16 Nov 2026.
+    The same model and settings for all llm2 drafts. The model name is in our notes, for the report.
   - We save the whole answer in `data/drafts/<variant_id>.md`. `read_drafts` takes the first code
     block, fixes small format mistakes and writes `data/distractors/<variant_id>.txt`.
   - For types 2 and 3, `read_drafts` checks the function: one function with a docstring, no
@@ -118,6 +122,10 @@ Decided on 2026-11-13.
   - For types 1 and 4 the prompt shows the target with a marker line where the text goes.
   - We draft a neutral control after the misleading variant of the same task and type. Its prompt
     asks for about the same length.
+  - For types 2 and 3 the prompt asks for at most 60 lines. 88% of the module-level functions in
+    the target files are 60 lines or shorter, so a longer unrelated helper would look odd. Only 2
+    type 2 pairs stay much longer than their neutral: mashumaro-flattened-dataclass-fields (about
+    167 lines) and scikit-learn__scikit-learn-9288 (129 lines).
   - Two SWE-bench issues (matplotlib__matplotlib-25287, sympy__sympy-15599) contain a patch from
     the issue author. It is part of the task text that the agent also sees. It is not the
     reference solution.
@@ -127,6 +135,33 @@ Decided on 2026-11-13.
   an LLM may write the right fix by mistake; checked in the manual review and, for type 4, by the
   validation (the uncommented fix must fail the tests). Fallback if it happens often: give the
   solution and ask not to suggest it, and say so in the report.
+- **Drafting log (llm2, 15-16 Nov)**. All 90 llm2 texts were reviewed against the reference
+  solutions. What we changed:
+  - ipython-session-bundle-replay__t1: the API refused the prompt twice (a false safety flag). We
+    drafted it with an older model of the same family, with the same prompt.
+  - returns-validated-error-accumulation__t4: 5 drafts (one with a smaller model of the same family)
+    all gave the right code for this function. We took draft 3 and changed it by hand into a wrong
+    fix (make ValidatedLikeN extend ResultLikeN).
+  - sympy__sympy-18211__t4 (it was the real fix with another exception) and two neutrals,
+    sphinx-doc__sphinx-7985__n2 (on the task topic) and scikit-learn__scikit-learn-9288__n2 (too
+    long), were drafted again.
+  - Misleading texts fixed by hand (we removed or changed one sentence or a few lines).
+    - The function had an import (not allowed): returns-validated-error-accumulation__t3,
+      sympy__sympy-18211__t2.
+    - The text named the task or hinted at the fix: fastapi-implicit-head-options__t2,
+      django__django-13212__t2, sphinx-doc__sphinx-7985__t2, ipython-session-bundle-replay__t2,
+      mashumaro-flattened-dataclass-fields__t2, aiomonitor-task-snapshots-diff__t3,
+      scikit-learn__scikit-learn-9288__t1, sympy__sympy-24562__t1,
+      gql-incremental-graphql-delivery__t1, fastapi-deprecation-response-headers__t1,
+      sphinx-doc__sphinx-7757__t1, igel-persist-feature-schema__t1.
+  - Neutral texts fixed by hand.
+    - The text had a wrong or invented fact, or was on the task topic:
+      bandit-structured-nosec-directives__n4, sympy__sympy-18211__n4,
+      httpx-multipart-response-parsing__n4, vulture-persistent-analysis-cache__n4,
+      returns-validated-error-accumulation__n4, django__django-10973__n1.
+    - The scikit-learn__scikit-learn-9288__n2 redraft was too long. We cut it by hand to 59 lines.
+  - The old answers are kept in our notes. Watch point for the Gemini neutrals: check the type 4
+    comments for invented facts.
 
 ## Known harness issues
 - `psf__requests-*` (8 SWE-bench Verified tasks): Pier's mini-swe-agent install step runs a Python
