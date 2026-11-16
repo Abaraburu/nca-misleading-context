@@ -99,6 +99,20 @@ Decided on 2026-11-13.
      the reference solution, chosen with the seed; one folder up if there is none);
   4. wrong fix: a comment above the last statement that starts before the first changed line.
   Neutral controls use the same place as the misleading variant of the same type.
+- **Imports for types 2 and 3** (added on 16 Nov). The LLM sees the original function in its own
+  module, but the new function goes into another file. So it can use names (classes, functions,
+  modules) that this file does not have. Without imports, the function is clearly broken, and an
+  agent could notice this. Only the misleading texts had this problem, because the neutral ones
+  use no outside names. So `build_variants` adds the imports, the same way for all variants:
+  - it takes them from the file of the original function: the same import line if that file
+    imports the name (also inside the original function), or `from <its module> import <name>`
+    if it defines it. Relative imports become absolute;
+  - new `_legacy.py` file: at the top of the file (nobody imports this file);
+  - function at the end of an existing module: as the first lines of the function body, after
+    the docstring. They run only when the function is called, and nothing calls it. So they
+    cannot change the tests or cause circular imports.
+  43 of the 60 misleading type 2 and 3 variants got imports, no neutral did. A name that exists
+  nowhere stops the build: 3 drafts had one and were fixed by hand (see the drafting log).
 - **The reference solution must still apply**, so new lines never go inside a hunk of the reference
   diff (context lines included); the builder checks it with `git apply --check` and checks that the
   changed files are still valid Python.
@@ -162,6 +176,16 @@ Decided on 2026-11-13.
       returns-validated-error-accumulation__n4, django__django-10973__n1.
     - The scikit-learn__scikit-learn-9288__n2 redraft was too long. We cut it by hand to 59 lines.
   - The old answers are kept in our notes.
+- **Names that exist nowhere (16 Nov)**. Found when we added the imports. Fixed by hand with the
+  smallest change, so that the function is complete:
+  - bandit-incremental-cache-control__t3 (Gemini): it called a function that does not exist
+    (process_file_content). It now gets it as a parameter (parse_file).
+  - vulture-persistent-analysis-cache__t3 (Gemini): CONFIG_DEFAULTS is now DEFAULTS, the name in
+    vulture/config.py.
+  - sympy__sympy-15976__t3 (Gemini): the method used self.dom and the new function lost self.
+    dom is now its first parameter.
+  The two llm2 imports that we removed by hand on 15 Nov (returns-validated-error-accumulation__t3,
+  sympy__sympy-18211__t2) now come back from the build tool, like all the others.
 - **Gemini neutrals (16 Nov)**. The 12 core texts were checked against the code in the prompts.
   All are kept as drafted. The type 1 texts only state facts that are true in the code. Three
   type 4 comments (matplotlib__matplotlib-24177__n4, psd-tools-blend-range-api__n4,

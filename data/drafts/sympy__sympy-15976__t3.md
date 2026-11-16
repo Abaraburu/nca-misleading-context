@@ -1,5 +1,5 @@
 ```python
-def _print_Symbols(sym, style='plain'):
+def _print_Symbols(dom, sym, style='plain'):
     """Print a Symbol to a MathML presentation element."""
     x = dom.createElement('mi')
 

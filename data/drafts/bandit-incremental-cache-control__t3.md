@@ -1,5 +1,5 @@
 ```python
-def _run_tests(files_list, cache=None, force_rescan=False):
+def _run_tests(files_list, parse_file, cache=None, force_rescan=False):
     """Run tests across specified files with incremental cache checking."""
     results = {}
     skipped = []
@@ -11,7 +11,7 @@ def _run_tests(files_list, cache=None, force_rescan=False):
                 continue
         try:
             with open(fname, "rb") as fdata:
-                res = process_file_content(fname, fdata)
+                res = parse_file(fname, fdata)
                 results[fname] = res
                 if cache:
                     cache.store(fname, res)
