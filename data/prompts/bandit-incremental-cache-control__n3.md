@@ -72,7 +72,7 @@ Its name is specific and plausible for this project. Do not use a very common na
 `format_value`, and do not use the name of an existing function.
 Give it a one-line docstring and a plausible body.
 
-Make it about 19 lines long.
+Make it about 12 lines long.
 
 ## Answer format
 

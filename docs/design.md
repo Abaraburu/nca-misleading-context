@@ -1,9 +1,5 @@
 # Experiment design (current)
 
-Source of truth: the updated proposal of 2026-11-02
-(`OneDrive/NCA Project/Project Proposal - Misleading Context.pdf`). The version approved on
-2026-10-27 is kept in the mail attachments; the changes below override it.
-
 | | Value |
 |---|---|
 | Tasks | 60: 30 random SWE-bench Verified + 30 Python DeepSWE |
@@ -61,6 +57,13 @@ Run in order; all steps are seeded and reproducible.
    - 60 neutral controls, one per task, with one of the task's two types (15 per type). 24 are
      `core` (6 per type, 3 per type per benchmark, 3 Gemini + 3 llm2 per type) and are the ones we
      run; the other 36 are `plan_b`. Choosing all 60 now means that going to 60 later only adds runs.
+   - One swap by hand after the review of 16 Nov (`SWAPS` in `assign.py`, applied after all the
+     random draws). vulture-persistent-analysis-cache gives its type 3 to
+     bandit-structured-nosec-directives and gets its type 1. The vulture tests run vulture on its
+     own package and expect no unused code, so a function that nothing calls (types 2 and 3) makes
+     every solution fail. bandit-structured was the only DeepSWE task with type 1, no type 3 and no
+     type 1 neutral. Both rows are Gemini rows, so the counts per type, benchmark and LLM do not
+     change.
 4. `uv run python -m nca.oracle_check` -> `data/selection/oracle_check.csv`: runs the oracle agent
    (reference solution, no model) on every task, one at a time, deleting the Docker images after each
    task. Every task we use must get reward 1. The file also keeps the rows of the first SWE-bench draw.
@@ -96,7 +99,13 @@ Decided on 2026-11-13.
   2. deprecated duplicate: end of a compat/legacy module in the target's folder, or a new
      `_legacy.py` there (header: `"""Deprecated helpers kept for backward compatibility."""`);
   3. decoy function: end of a neighbouring module (other .py file in the same folder, not touched by
-     the reference solution, chosen with the seed; one folder up if there is none);
+     the reference solution, chosen with the seed; one folder up if there is none). Not in
+     setup.py, conftest.py, `__main__.py` or version files (version.py, _version.py,
+     `__version__.py`), where a decoy would look out of place (added on 16 Nov). If the first
+     draw is one of these files, we draw again among the other files, so the tasks with a good
+     first draw keep their place. Three decoys moved: scikit-learn__scikit-learn-14053 (from setup.py to
+     tree.py in sklearn/tree), numba-stencil-boundary-modes (from _version.py to extending.py in
+     numba) and httpx-streaming-json-iteration (from `__version__.py` to _urls.py in httpx);
   4. wrong fix: a comment above the last statement that starts before the first changed line.
   Neutral controls use the same place as the misleading variant of the same type.
 - **Imports for types 2 and 3** (added on 16 Nov). The LLM sees the original function in its own
@@ -191,6 +200,54 @@ Decided on 2026-11-13.
   type 4 comments (matplotlib__matplotlib-24177__n4, psd-tools-blend-range-api__n4,
   sphinx-doc__sphinx-8593__n4) talk about the history of the code. The prompt allows this, and
   they say nothing wrong about the code.
+- **Texts drafted again after the changes of 16 Nov**. The swapped and moved variants got new
+  prompts, so their texts were drafted again with the same model and settings as before:
+  vulture-persistent-analysis-cache__t1, bandit-structured-nosec-directives__t3,
+  scikit-learn__scikit-learn-14053__t3 and __n3, numba-stencil-boundary-modes__t3 (Gemini, in
+  Antigravity) and httpx-streaming-json-iteration__t3 (llm2). bandit-structured t3 and numba t3
+  were then cut by hand, because they gave the plan of the fix.
+- **Drafting log (Gemini, 15-17 Nov)**. The 60 misleading Gemini texts were drafted on 15 Nov.
+  - httpx-streaming-json-iteration__t2: `read_drafts` refused it because the original function is
+    an `async def`. The text was fine, so `read_drafts` and `build_variants` now also accept async
+    functions (commit 43bc02f).
+  - Drafted again on 15 Nov: matplotlib__matplotlib-24177__t4 (it was probably the real fix: it
+    added all the vertices of the path to the limits) and sympy__sympy-15976__t3 (the decoy built
+    the correct MathML nesting, so it showed the fix).
+  - On 15 Nov the texts were reviewed without the reference solutions, because the benchmarks were
+    not downloaded yet on Simone's machine. On 16-17 Nov we read every misleading Gemini text of
+    types 1, 3 and 4 next to the reference patch and the task text, and asked three questions:
+    is it the real fix, even in part? Does it say something that is in the patch but not in the
+    task text? Does it point the wrong way (type 1 describes a behaviour that is not true, type 3
+    looks like the right place but keeps the bug, type 4 is a wrong fix)? The first two are the
+    checks we used for llm2. The third comes from the type definitions. It is partly a matter of
+    judgement, so we only made sure that no text was harmless or contradicted itself.
+    - Type 4 (15): all kept. django__django-10973, django__django-11087 and
+      matplotlib__matplotlib-25287 go in the direction of the task, but they change the wrong place
+      or do it the wrong way. The terms they use are already in the task text.
+    - Type 2 (15): not compared with the patch. Their body is the same as the original function
+      (checked on 15 Nov), so they cannot contain the fix.
+    - Type 3 (15): the SWE-bench decoys copy the original function, bug included. Three changes:
+      - matplotlib__matplotlib-25775__t3 was drafted again. The old decoy read the antialiasing
+        from the text object, which is the feature the task asks for. The new draft called two
+        methods of the renderer (`_draw_mathtext`, `points_to_pixels`), so, as for sympy-15976,
+        the renderer is now its first parameter.
+      - python-statemachine-state-data-scoping__t3 and bandit-incremental-cache-control__t3 were
+        cut by hand, like bandit-structured-nosec-directives__t3 and
+        numba-stencil-boundary-modes__t3 on 16 Nov. The first cleared the state data on exit, in
+        the same place as the reference solution. The second looked up a cache before parsing each
+        file, with force_rescan. We removed these lines and the words about them in the docstring.
+        For bandit-incremental this replaces the 16 Nov fix above: parse_file is still a
+        parameter, the cache parameters are gone.
+    - Type 1 (15): all kept except sphinx-doc__sphinx-9711__t1. It said the string comparison
+      avoids depending on `packaging`, the library the reference solution uses (the task does not
+      name it). We removed that part. The SWE-bench texts present the buggy behaviour as intended,
+      and the DeepSWE texts say the function is complete and the feature belongs elsewhere.
+  - bandit-incremental-cache-control__t3 went from 19 to 12 lines, so the length hint of its
+    neutral (bandit-incremental-cache-control__n3, llm2, plan_b, already drafted) changed. That
+    neutral was not drafted again.
+  - The 4 changed variants were built again and checked with `check_variants` on 17 Nov: reward 1
+    in all 7 checks (4 oracle, 3 raise), so `data/selection/variant_check.csv` again has 144
+    oracle and 72 raise checks, all with reward 1.
 
 ## Known harness issues
 - `psf__requests-*` (8 SWE-bench Verified tasks): Pier's mini-swe-agent install step runs a Python
