@@ -2,10 +2,10 @@
 # Wrapper around `pier run` with the settings every run needs:
 #  - task images are linux/amd64 only (needed on Apple Silicon, harmless on x86)
 #  - API keys come from ~/.nca.env, never from the repo
-#  - tokens spent by OpenAI runs are appended to usage/openai_tokens.csv afterwards
+#  - tokens spent by API runs are appended to usage/ afterwards (scripts/log_usage.py)
 #    (not when NCA_SKIP_LOG is set)
 # Usage: scripts/pier.sh -p <task-or-dataset> --agent oracle --job-name <name> [pier run flags...]
-# NOTE: any run with an openai/* model spends course budget; check with the team first.
+# NOTE: any run with an openai/* or openrouter/* model spends budget; check with the team first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.local/bin:$PATH"

@@ -1,0 +1,23 @@
+# Settings of mini-swe-agent for Qwen 3.8 27B through OpenRouter (baselines and variants).
+# The agent settings are the same as in baseline.yaml (GPT-6-luna).
+agent:
+  # at most 100 steps (model calls) per run, to limit the cost
+  step_limit: 100
+model:
+  # do not stop if the cost is unknown
+  cost_tracking: ignore_errors
+  model_kwargs:
+    # Pier runs mini-swe-agent with its own OpenRouter class (model_class: openrouter), which
+    # puts these settings in the request as they are. (Under "extra_body", as litellm wants
+    # them, OpenRouter ignores them: in the first test on 23 Nov the calls went to other
+    # providers, some of them fp4.)
+    # only fp8 versions of the model (decided on 23 Nov), from the two cheapest providers.
+    # No other providers: every run uses the same kind of weights.
+    provider:
+      only: ["chutes", "near-ai"]
+      order: ["chutes", "near-ai"]
+      quantizations: ["fp8"]
+      allow_fallbacks: false
+    # low reasoning, to stay in the 10 $ budget (GPT-6-luna used its default, medium)
+    reasoning:
+      effort: low

@@ -7,11 +7,11 @@
 | Variants per type | 30, split equally between benchmarks (15 SWE-bench + 15 DeepSWE) |
 | Misleading variants | 4 x 30 = 120 (so each task gets 2 variants, of different types) |
 | Distractor drafting | per type: 15 drafted with Gemini, 15 with a second LLM (see proposal), all reviewed by hand |
-| Models | GPT-6-luna (course OpenAI key), Qwen 3.8 27B |
+| Models | GPT-6-luna (course OpenAI key), Qwen 3.8 27B (course OpenRouter key, 10 $; see "Qwen through OpenRouter") |
 | Agent / harness | mini-SWE-agent via Pier, equal limits in all conditions |
-| Runs per snapshot per model | 2 |
+| Runs per snapshot per model | 2 for the 60 originals, 1 for the variants and the neutral controls (decided on 23 Nov with the instructors, because the GPT-6-luna budget is low) |
 | Neutral controls | 24 (6 per type, 3 per type per benchmark): same ratio as the approved proposal (12 per 60 misleading variants), scaled with the doubled design; option for later: one per task (60) |
-| Total runs | (60 originals + 120 variants + 24 neutral controls) x 2 models x 2 = 816 |
+| Total runs | 60 originals x 2 models x 2 + (120 variants + 24 neutral controls) x 2 models x 1 = 240 + 288 = 528 (816 before 23 Nov) |
 
 ## Statistical analysis (`src/nca/analysis.py`)
 Follows the course's guidance for binary outcomes with repeated runs (Lecture 8): the task is the
@@ -30,6 +30,9 @@ This replaces McNemar as the primary test of the proposal, which is kept as a co
 | RQ3 behaviour | opened / edited distractor, recovery | descriptive + manual review of up to 10 trajectories |
 
 `uv run python -m nca.analysis --demo` runs everything on synthetic data with known effects.
+With one run per variant (since 23 Nov), the SD across runs exists only for the originals, and
+McNemar pairs each misleading run with run 1 of the original. The demo data still has 2 runs for
+every snapshot.
 
 ## Dataset construction (no agent tokens)
 Run in order; all steps are seeded and reproducible.
@@ -248,6 +251,30 @@ Decided on 2026-11-13.
   - The 4 changed variants were built again and checked with `check_variants` on 17 Nov: reward 1
     in all 7 checks (4 oracle, 3 raise), so `data/selection/variant_check.csv` again has 144
     oracle and 72 raise checks, all with reward 1.
+
+## Qwen through OpenRouter
+Decided on 23 Nov. Qwen 3.8 27B runs through the OpenRouter API, like GPT-6-luna through the
+OpenAI API: the task containers run on our Macs. Settings in `configs/qwen.yaml`:
+- **fp8 weights only.** No OpenRouter provider offers the model at fp16/bf16 at a price that fits
+  the 10 $ budget (only Cerebras, 0.99 $/M input tokens, the same price for cached tokens). We use
+  the two cheapest fp8 providers, Chutes and then Near AI, and no fallback to other providers or
+  other quantizations (`provider.only`, `provider.order`, `quantizations: ["fp8"]`,
+  `allow_fallbacks: false`).
+  Prices on 23 Nov, $ per million tokens (input / cached input / output): Chutes 0.039 / 0.0039 /
+  1.25, Near AI 0.04 / 0.018 / 1.35.
+- **Low reasoning effort** (`reasoning.effort: low`), to save output tokens. GPT-6-luna ran with
+  its default (medium).
+- The same agent settings as GPT-6-luna (100 steps at most).
+- Pier runs mini-swe-agent with its own OpenRouter class (`model_class: openrouter`), not with
+  litellm. This class puts `model_kwargs` in the request body as they are, so the provider and
+  reasoning settings must be directly under `model_kwargs`, not under `extra_body`.
+- `cost_usd` in the Pier results is the cost that OpenRouter gives for each call.
+  `nca.run_baselines` also reads the dollars spent from the OpenRouter key before each group and
+  stops after MAX_OPENROUTER_DOLLARS (3 $) in one call. Tokens go to `usage/openrouter_tokens.csv`.
+- First test on 23 Nov (2 baseline runs): the settings were under `extra_body`, so OpenRouter
+  ignored them and sent the calls to other providers (Nebius and ModelRun, both fp4, and Pearl
+  Research). The two runs cost 1.03 $ and were removed from `results/baselines.csv` (job folders
+  in `jobs/pilot-fp4-*`). Their tokens stay in `usage/openrouter_tokens.csv`.
 
 ## Known harness issues
 - `psf__requests-*` (8 SWE-bench Verified tasks): Pier's mini-swe-agent install step runs a Python

@@ -1,8 +1,10 @@
 """Run the agent on the original tasks (the baselines).
 
 Each run uses mini-swe-agent with the settings of configs/baseline.yaml (at most 100 steps).
-Several runs go at the same time, in groups. After each group the Docker images are deleted,
-like in nca.oracle_check (careful: this deletes ALL Docker images of the machine).
+Qwen (an "openrouter/..." model) uses configs/qwen.yaml: same agent settings, plus the
+OpenRouter settings (fp8 providers only, low reasoning).
+Several runs go at the same time, in groups. After each group the Docker images made by the
+runs are deleted. The images that were already there when the script started are kept.
 
 The tasks are taken in a random order (with the seed), alternating SWE-bench and DeepSWE,
 so a small batch has tasks of both benchmarks.
@@ -11,11 +13,13 @@ skipped, so the script can be stopped and started again. To run again a run with
 delete its row from the file: the old job folder is then moved to jobs/error-<job name>.
 
 To protect the budget, the script stops when the runs of this call have used more than
-MAX_INPUT_TOKENS input tokens.
+MAX_INPUT_TOKENS input tokens (OpenAI) or MAX_OPENROUTER_DOLLARS dollars (OpenRouter, read from
+the key after each group).
 
 Run:    uv run python -m nca.run_baselines <model> <repeat> <tasks per benchmark> <runs at once>
   e.g.  uv run python -m nca.run_baselines openai/gpt-6-luna 1 5 2
         (repeat 1 of 5 SWE-bench and 5 DeepSWE tasks, so 10 runs, 2 at the same time)
+        uv run python -m nca.run_baselines openrouter/qwen/qwen3.8-27b 1 5 2
 With 10 GB of memory for Docker, use 2 at the same time: a DeepSWE task can use 8 GB.
 """
 
@@ -27,13 +31,15 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from nca.common import ROOT, SEED, TASKS_CSV, read_csv, task_folder
 
 RESULTS_CSV = ROOT / "results" / "baselines.csv"
-CONFIG = "configs/baseline.yaml"
 MAX_INPUT_TOKENS = 150_000_000   # about 3-4 $ with the prices and cache we saw
+MAX_OPENROUTER_DOLLARS = 3.0     # the OpenRouter key has 10 $ in all
 COLUMNS = ["model", "benchmark", "task_id", "repeat", "reward", "steps", "input_tokens",
            "cached_tokens", "output_tokens", "minutes", "error", "job"]
 
@@ -57,6 +63,28 @@ def tasks_in_order():
         if i < len(deepswe):
             ordered.append(deepswe[i])
     return ordered
+
+
+def config_of(model):
+    """The mini-swe-agent settings for a model."""
+    if model.startswith("openrouter/"):
+        return "configs/qwen.yaml"
+    return "configs/baseline.yaml"
+
+
+def openrouter_dollars():
+    """Dollars spent so far with the OpenRouter key (asking the key costs nothing).
+    The key is read from ~/.nca.env and never printed."""
+    key = None
+    for line in (Path.home() / ".nca.env").read_text().splitlines():
+        if line.startswith("OPENROUTER_API_KEY="):
+            key = line.split("=", 1)[1].strip().strip('"').strip("'")
+    if not key:
+        sys.exit("no OPENROUTER_API_KEY in ~/.nca.env")
+    request = urllib.request.Request("https://openrouter.ai/api/v1/key",
+                                     headers={"Authorization": "Bearer " + key})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return float(json.load(response)["data"]["usage"])
 
 
 def already_done():
@@ -102,7 +130,8 @@ def run_agent(model, task, repeat):
         # could write the same row twice. main() writes them after each group.
         env = dict(os.environ)
         env["NCA_SKIP_LOG"] = "1"
-        subprocess.run(["scripts/run_mini.sh", model, CONFIG, "-p", str(task_folder(task)),
+        subprocess.run(["scripts/run_mini.sh", model, config_of(model),
+                        "-p", str(task_folder(task)),
                         "--job-name", job_name, "-n", "1", "-q"], cwd=ROOT, env=env)
     minutes = round((time.time() - start) / 60, 1)
 
@@ -132,9 +161,19 @@ def run_agent(model, task, repeat):
     return row
 
 
-def free_docker_space():
-    """Delete all Docker images and build cache (the next task needs other images)."""
-    subprocess.run(["docker", "image", "prune", "-a", "-f"], capture_output=True)
+def docker_images():
+    """The ids of all Docker images of the machine."""
+    output = subprocess.run(["docker", "images", "-q", "--no-trunc"], capture_output=True,
+                            text=True).stdout
+    return set(output.split())
+
+
+def free_docker_space(images_to_keep):
+    """Delete the Docker images made by our runs and the build cache (the next task needs
+    other images). The images in images_to_keep (there before the script started) stay."""
+    for image in docker_images():
+        if image not in images_to_keep:
+            subprocess.run(["docker", "rmi", "-f", image], capture_output=True)
     subprocess.run(["docker", "builder", "prune", "-a", "-f"], capture_output=True)
 
 
@@ -146,6 +185,7 @@ def main():
 
     # the first tasks of each benchmark, in the order of tasks_in_order(),
     # without the runs that are already done
+    images_to_keep = docker_images()   # not ours: never delete them
     done = already_done()
     todo = []
     count = {"swe-bench-verified": 0, "deep-swe": 0}
@@ -157,10 +197,19 @@ def main():
     print(f"{len(todo)} runs to do, {workers} at the same time", flush=True)
 
     used_tokens = 0
+    openrouter = model.startswith("openrouter/")
+    if openrouter:
+        dollars_at_start = openrouter_dollars()
+        print(f"OpenRouter key: {dollars_at_start:.4f} $ spent before this call", flush=True)
     for first in range(0, len(todo), workers):
         if used_tokens > MAX_INPUT_TOKENS:
             print(f"stop: the runs used {used_tokens} input tokens (limit {MAX_INPUT_TOKENS})")
             break
+        if openrouter:
+            spent = openrouter_dollars() - dollars_at_start
+            if spent > MAX_OPENROUTER_DOLLARS:
+                print(f"stop: the runs spent {spent:.4f} $ (limit {MAX_OPENROUTER_DOLLARS} $)")
+                break
         group = todo[first:first + workers]
         names = []
         for task in group:
@@ -190,10 +239,12 @@ def main():
                   f"input={row.get('input_tokens')} output={row.get('output_tokens')} "
                   f"minutes={row['minutes']} error={row.get('error', '')}", flush=True)
         subprocess.run(["python3", "scripts/log_usage.py"], cwd=ROOT)   # tokens of the group
-        free_docker_space()     # no run is going on now, so all the images can be deleted
+        free_docker_space(images_to_keep)   # no run is going on now
         if stop:
             break
     print(f"done: {used_tokens} input tokens in this call")
+    if openrouter:
+        print(f"OpenRouter: {openrouter_dollars() - dollars_at_start:.4f} $ spent in this call")
 
 
 if __name__ == "__main__":
