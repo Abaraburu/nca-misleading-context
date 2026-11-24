@@ -1,0 +1,3 @@
+model,benchmark,variant_id,task_id,type,condition,repeat,reward,steps,input_tokens,cached_tokens,output_tokens,minutes,error,job
+openai/gpt-6-luna,swe-bench-verified,astropy__astropy-13398__t3,astropy__astropy-13398,3,misleading,1,0.0,46,1498088,1438982,21344,57.2,,var-gpt-6-luna-astropy__astropy-13398__t3-r1
+openai/gpt-6-luna,deep-swe,sqlfmt-create-table-ddl-formatting__t3,sqlfmt-create-table-ddl-formatting,3,misleading,1,0.0,46,2399492,2314573,30387,47.0,,var-gpt-6-luna-sqlfmt-create-table-ddl-formatting__t3-r1

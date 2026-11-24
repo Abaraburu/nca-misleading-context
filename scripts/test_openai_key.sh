@@ -17,7 +17,7 @@ curl -s https://api.openai.com/v1/models -H "Authorization: Bearer $OPENAI_API_K
 python3 -c '
 import json
 data = json.load(open("/tmp/nca_models.json"))
-if "error" in data:
+if data.get("error"):
     print(data["error"])
 else:
     for model in sorted(m["id"] for m in data["data"]):
@@ -34,7 +34,7 @@ python3 - "$MODEL" <<'EOF'
 import json, subprocess, sys
 model = sys.argv[1]
 data = json.load(open("/tmp/nca_reply.json"))
-if "error" in data:
+if data.get("error"):
     print(data["error"])
     sys.exit(1)
 
