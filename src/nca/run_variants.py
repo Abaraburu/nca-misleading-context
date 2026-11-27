@@ -182,6 +182,17 @@ def run_agent(model, variant):
     return row
 
 
+def run_cost(job):
+    """Dollars spent by one run, as computed by Pier (0 if it is not in the result)."""
+    for result_file in (ROOT / "jobs" / job).glob("*/result.json"):
+        try:
+            agent = json.loads(result_file.read_text()).get("agent_result") or {}
+        except ValueError:
+            return 0.0
+        return float(agent.get("cost_usd") or 0)
+    return 0.0
+
+
 def main():
     model = sys.argv[1]
     how_many = int(sys.argv[2])
@@ -200,6 +211,7 @@ def main():
           flush=True)
 
     used_tokens = 0
+    call_cost = 0.0
     openrouter = model.startswith("openrouter/")
     if openrouter:
         dollars_at_start = openrouter_dollars()
@@ -242,10 +254,23 @@ def main():
                   f"input={row.get('input_tokens')} output={row.get('output_tokens')} "
                   f"minutes={row['minutes']} error={row.get('error', '')}", flush=True)
         subprocess.run(["python3", "scripts/log_usage.py"], cwd=ROOT)   # tokens of the group
+
+        # money spent: this group, this call and all the variant runs of this model so far
+        group_cost = 0.0
+        for row in rows:
+            group_cost += run_cost(row["job"])
+        call_cost += group_cost
+        total_cost = 0.0
+        if RESULTS_CSV.exists():
+            for row in read_csv(RESULTS_CSV):
+                if row["model"] == model:
+                    total_cost += run_cost(row["job"])
+        print(f"    cost: group {group_cost:.3f} $, this call {call_cost:.3f} $, "
+              f"all variant runs of {model.split('/')[-1]} {total_cost:.3f} $", flush=True)
         free_docker_space(images_to_keep)   # no run is going on now
         if stop:
             break
-    print(f"done: {used_tokens} input tokens in this call")
+    print(f"done: {used_tokens} input tokens and {call_cost:.3f} $ in this call")
     if openrouter:
         print(f"OpenRouter: {openrouter_dollars() - dollars_at_start:.4f} $ spent in this call")
 
