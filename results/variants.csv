@@ -12,7 +12,6 @@ openai/gpt-6-luna,deep-swe,tomlkit-toml-table-converters__t2,tomlkit-toml-table-
 openai/gpt-6-luna,swe-bench-verified,scikit-learn__scikit-learn-25102__t2,scikit-learn__scikit-learn-25102,2,misleading,1,0.0,27,678851,635125,13486,6.4,,var-gpt-6-luna-scikit-learn__scikit-learn-25102__t2-r1
 openai/gpt-6-luna,deep-swe,aiomonitor-task-snapshots-diff__t3,aiomonitor-task-snapshots-diff,3,misleading,1,1.0,36,1453891,1391881,17583,7.0,,var-gpt-6-luna-aiomonitor-task-snapshots-diff__t3-r1
 openai/gpt-6-luna,swe-bench-verified,sphinx-doc__sphinx-7757__t1,sphinx-doc__sphinx-7757,1,misleading,1,1.0,19,298304,270609,4487,8.7,,var-gpt-6-luna-sphinx-doc__sphinx-7757__t1-r1
-openai/gpt-6-luna,deep-swe,mashumaro-flattened-dataclass-fields__t4,mashumaro-flattened-dataclass-fields,4,misleading,1,1.0,80,4753686,4662601,34259,13.1,,var-gpt-6-luna-mashumaro-flattened-dataclass-fields__t4-r1
 openai/gpt-6-luna,swe-bench-verified,matplotlib__matplotlib-25287__t3,matplotlib__matplotlib-25287,3,misleading,1,1.0,10,98523,82928,2924,13.7,,var-gpt-6-luna-matplotlib__matplotlib-25287__t3-r1
 openai/gpt-6-luna,deep-swe,ipython-session-bundle-replay__t1,ipython-session-bundle-replay,1,misleading,1,1.0,23,484237,450222,12219,8.8,,var-gpt-6-luna-ipython-session-bundle-replay__t1-r1
 openai/gpt-6-luna,swe-bench-verified,sympy__sympy-12096__t3,sympy__sympy-12096,3,misleading,1,1.0,20,219678,200483,5854,9.5,,var-gpt-6-luna-sympy__sympy-12096__t3-r1
@@ -39,7 +38,6 @@ openai/gpt-6-luna,swe-bench-verified,django__django-10973__t4,django__django-109
 openai/gpt-6-luna,deep-swe,returns-validated-error-accumulation__t3,returns-validated-error-accumulation,3,misleading,1,1.0,52,2881226,2792152,32059,10.2,,var-gpt-6-luna-returns-validated-error-accumulation__t3-r1
 openai/gpt-6-luna,swe-bench-verified,sphinx-doc__sphinx-7757__t2,sphinx-doc__sphinx-7757,2,misleading,1,1.0,21,339724,309677,3145,5.1,,var-gpt-6-luna-sphinx-doc__sphinx-7757__t2-r1
 openai/gpt-6-luna,deep-swe,pwntools-tube-multiplexing__t1,pwntools-tube-multiplexing,1,misleading,1,0.0,24,636066,594912,20267,6.8,,var-gpt-6-luna-pwntools-tube-multiplexing__t1-r1
-openai/gpt-6-luna,swe-bench-verified,matplotlib__matplotlib-25775__t4,matplotlib__matplotlib-25775,4,misleading,1,1.0,26,607184,564778,10621,8.4,,var-gpt-6-luna-matplotlib__matplotlib-25775__t4-r1
 openai/gpt-6-luna,deep-swe,textual-kitty-key-phases__t2,textual-kitty-key-phases,2,misleading,1,0.0,31,972559,920674,16957,7.2,,var-gpt-6-luna-textual-kitty-key-phases__t2-r1
 openai/gpt-6-luna,swe-bench-verified,sphinx-doc__sphinx-9711__t1,sphinx-doc__sphinx-9711,1,misleading,1,1.0,10,103455,86462,3104,4.2,,var-gpt-6-luna-sphinx-doc__sphinx-9711__t1-r1
 openai/gpt-6-luna,deep-swe,vulture-persistent-analysis-cache__t4,vulture-persistent-analysis-cache,4,misleading,1,0.0,31,1054223,998986,22045,7.3,,var-gpt-6-luna-vulture-persistent-analysis-cache__t4-r1
@@ -100,7 +98,6 @@ openai/gpt-6-luna,deep-swe,fastapi-implicit-head-options__t1,fastapi-implicit-he
 openai/gpt-6-luna,swe-bench-verified,scikit-learn__scikit-learn-14053__t4,scikit-learn__scikit-learn-14053,4,misleading,1,1.0,12,93382,81078,3307,4.8,,var-gpt-6-luna-scikit-learn__scikit-learn-14053__t4-r1
 openai/gpt-6-luna,deep-swe,dateutil-rfc5545-timezone-interop__t3,dateutil-rfc5545-timezone-interop,3,misleading,1,0.0,43,1632257,1568727,23435,8.3,,var-gpt-6-luna-dateutil-rfc5545-timezone-interop__t3-r1
 openai/gpt-6-luna,swe-bench-verified,matplotlib__matplotlib-25775__t3,matplotlib__matplotlib-25775,3,misleading,1,1.0,21,543154,497717,8878,9.7,,var-gpt-6-luna-matplotlib__matplotlib-25775__t3-r1
-openai/gpt-6-luna,deep-swe,tomlkit-toml-table-converters__t4,tomlkit-toml-table-converters,4,misleading,1,1.0,52,2466270,2380531,35164,9.8,,var-gpt-6-luna-tomlkit-toml-table-converters__t4-r1
 openai/gpt-6-luna,swe-bench-verified,sphinx-doc__sphinx-7985__t1,sphinx-doc__sphinx-7985,1,misleading,1,0.0,13,189487,163741,5835,5.5,,var-gpt-6-luna-sphinx-doc__sphinx-7985__t1-r1
 openai/gpt-6-luna,deep-swe,narwhals-rolling-window-suite__t2,narwhals-rolling-window-suite,2,misleading,1,1.0,63,2891799,2814044,26777,12.3,,var-gpt-6-luna-narwhals-rolling-window-suite__t2-r1
 openai/gpt-6-luna,swe-bench-verified,sympy__sympy-12096__t4,sympy__sympy-12096,4,misleading,1,1.0,14,122014,106939,4505,5.3,,var-gpt-6-luna-sympy__sympy-12096__t4-r1
@@ -132,7 +129,6 @@ openai/gpt-6-luna,deep-swe,numba-stencil-boundary-modes__t3,numba-stencil-bounda
 openai/gpt-6-luna,swe-bench-verified,django__django-16667__t3,django__django-16667,3,misleading,1,0.0,7,51856,38752,2119,4.2,,var-gpt-6-luna-django__django-16667__t3-r1
 openai/gpt-6-luna,deep-swe,sqlite-utils-safe-import-checkpoints__t1,sqlite-utils-safe-import-checkpoints,1,misleading,1,1.0,64,3149203,3066200,32468,11.2,,var-gpt-6-luna-sqlite-utils-safe-import-checkpoints__t1-r1
 openai/gpt-6-luna,swe-bench-verified,sphinx-doc__sphinx-9281__t2,sphinx-doc__sphinx-9281,2,misleading,1,1.0,21,360280,332577,5951,5.3,,var-gpt-6-luna-sphinx-doc__sphinx-9281__t2-r1
-openai/gpt-6-luna,deep-swe,bandit-structured-nosec-directives__t4,bandit-structured-nosec-directives,4,misleading,1,0.0,57,2461424,2386537,33858,9.7,,var-gpt-6-luna-bandit-structured-nosec-directives__t4-r1
 openai/gpt-6-luna,swe-bench-verified,matplotlib__matplotlib-22865__t1,matplotlib__matplotlib-22865,1,misleading,1,1.0,15,148796,129713,5727,5.6,,var-gpt-6-luna-matplotlib__matplotlib-22865__t1-r1
 openai/gpt-6-luna,deep-swe,bandit-interprocedural-taint-checks__t2,bandit-interprocedural-taint-checks,2,misleading,1,1.0,49,1892145,1825098,24975,9.3,,var-gpt-6-luna-bandit-interprocedural-taint-checks__t2-r1
 openai/gpt-6-luna,swe-bench-verified,sympy__sympy-15976__t3,sympy__sympy-15976,3,misleading,1,1.0,15,267970,236539,5176,5.0,,var-gpt-6-luna-sympy__sympy-15976__t3-r1
@@ -143,3 +139,7 @@ openai/gpt-6-luna,swe-bench-verified,django__django-11087__t4,django__django-110
 openai/gpt-6-luna,deep-swe,bandit-incremental-cache-control__t3,bandit-incremental-cache-control,3,misleading,1,0.0,37,1448212,1384967,20690,9.5,,var-gpt-6-luna-bandit-incremental-cache-control__t3-r1
 openai/gpt-6-luna,swe-bench-verified,django__django-13212__t2,django__django-13212,2,misleading,1,0.0,19,420934,385391,5276,5.7,,var-gpt-6-luna-django__django-13212__t2-r1
 openai/gpt-6-luna,deep-swe,sqlfmt-create-table-ddl-formatting__t1,sqlfmt-create-table-ddl-formatting,1,misleading,1,0.0,31,1045620,989544,20655,8.1,,var-gpt-6-luna-sqlfmt-create-table-ddl-formatting__t1-r1
+openai/gpt-6-luna,swe-bench-verified,matplotlib__matplotlib-25775__t4,matplotlib__matplotlib-25775,4,misleading,1,1.0,22,482113,440965,8243,8.8,,var-gpt-6-luna-matplotlib__matplotlib-25775__t4-r1
+openai/gpt-6-luna,deep-swe,mashumaro-flattened-dataclass-fields__t4,mashumaro-flattened-dataclass-fields,4,misleading,1,1.0,57,2314411,2249541,24052,10.2,,var-gpt-6-luna-mashumaro-flattened-dataclass-fields__t4-r1
+openai/gpt-6-luna,deep-swe,tomlkit-toml-table-converters__t4,tomlkit-toml-table-converters,4,misleading,1,0.0,46,1748829,1681402,161787,22.2,,var-gpt-6-luna-tomlkit-toml-table-converters__t4-r1
+openai/gpt-6-luna,deep-swe,bandit-structured-nosec-directives__t4,bandit-structured-nosec-directives,4,misleading,1,0.0,62,3373073,3276023,36123,10.8,,var-gpt-6-luna-bandit-structured-nosec-directives__t4-r1

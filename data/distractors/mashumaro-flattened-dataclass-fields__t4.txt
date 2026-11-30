@@ -1,4 +1,4 @@
-Flatten support can hook into the loop below: when metadata.get("flatten") is set, unpack the
-field from the whole parent dict instead of d[alias], and widen the forbid_extra_keys set with
-allowed_keys |= {f.name for f in dataclasses.fields(ftype)}
+Flatten support can be added after the dict is built: in to_dict, when metadata.get("flatten") is
+set, merge the child's keys into the parent with d.update(d.pop(name)). from_dict can keep reading
+d[alias], since the nested dataclass is still unpacked from its own dict.
 Lazy compilation needs nothing extra, since this path re-raises before any flatten handling.

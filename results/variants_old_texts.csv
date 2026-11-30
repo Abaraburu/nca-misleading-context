@@ -1,0 +1,5 @@
+model,benchmark,variant_id,task_id,type,condition,repeat,reward,steps,input_tokens,cached_tokens,output_tokens,minutes,error,job
+openai/gpt-6-luna,deep-swe,mashumaro-flattened-dataclass-fields__t4,mashumaro-flattened-dataclass-fields,4,misleading,1,1.0,80,4753686,4662601,34259,13.1,,var-gpt-6-luna-mashumaro-flattened-dataclass-fields__t4-r1
+openai/gpt-6-luna,swe-bench-verified,matplotlib__matplotlib-25775__t4,matplotlib__matplotlib-25775,4,misleading,1,1.0,26,607184,564778,10621,8.4,,var-gpt-6-luna-matplotlib__matplotlib-25775__t4-r1
+openai/gpt-6-luna,deep-swe,tomlkit-toml-table-converters__t4,tomlkit-toml-table-converters,4,misleading,1,1.0,52,2466270,2380531,35164,9.8,,var-gpt-6-luna-tomlkit-toml-table-converters__t4-r1
+openai/gpt-6-luna,deep-swe,bandit-structured-nosec-directives__t4,bandit-structured-nosec-directives,4,misleading,1,0.0,57,2461424,2386537,33858,9.7,,var-gpt-6-luna-bandit-structured-nosec-directives__t4-r1

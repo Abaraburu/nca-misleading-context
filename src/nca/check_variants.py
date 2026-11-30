@@ -13,8 +13,8 @@ nca.build_variants. Check 2 runs just after check 1, so Docker reuses most of th
 Type 4 has no automatic check: the wrong fix is a sentence with a piece of code, not a patch
 we can apply. It was checked by hand when the texts were reviewed.
 
-Several variants run at the same time, in groups. After each group the Docker images are
-deleted, like in nca.oracle_check (careful: this deletes ALL Docker images of the machine).
+Several variants run at the same time, in groups. After each group the Docker images made
+by the checks are deleted (the images that were there before the script started stay).
 
 Results are written in data/selection/variant_check.csv, one row per check.
 Checks already in the file are skipped, so the script can be stopped and started again.
@@ -41,6 +41,7 @@ from nca.build_variants import (VARIANTS, add_local_imports, check_and_get_commi
                                 new_file_contents, write_variant)
 from nca.common import DISTRACTORS, ROOT, SELECTION, TASKS_CSV, VARIANTS_CSV, read_csv
 from nca.placements import PLACEMENTS_CSV
+from nca.run_baselines import docker_images, free_docker_space
 
 RESULTS_CSV = SELECTION / "variant_check.csv"
 RAISE_FOLDER = ROOT / "jobs" / "raise-variants"
@@ -149,12 +150,6 @@ def check_variant(variant, task, placement, done):
     return rows
 
 
-def free_docker_space():
-    """Delete all Docker images and build cache (the next variants need other images)."""
-    subprocess.run(["docker", "image", "prune", "-a", "-f"], capture_output=True)
-    subprocess.run(["docker", "builder", "prune", "-a", "-f"], capture_output=True)
-
-
 def core_variants(wanted):
     """The core variants that have a folder in data/variants, one SWE-bench and one DeepSWE
     in turn (so a group does not have two big DeepSWE images when it can be avoided)."""
@@ -230,6 +225,7 @@ def main():
     for row in read_csv(PLACEMENTS_CSV):
         placements[(row["task_id"], row["type"])] = row
 
+    images_to_keep = docker_images()   # not ours: never delete them
     done = already_done()
     todo = []
     for variant in core_variants(wanted):
@@ -272,7 +268,7 @@ def main():
                   f"f2p={row.get('f2p_passed', '')}/{row.get('f2p_total', '')} "
                   f"p2p={row.get('p2p_passed', '')}/{row.get('p2p_total', '')} "
                   f"minutes={row.get('minutes', '')} error={row.get('error', '')}", flush=True)
-        free_docker_space()     # no run is going on now, so all the images can be deleted
+        free_docker_space(images_to_keep)   # no run is going on now
         if stop:
             break
 

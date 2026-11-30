@@ -203,6 +203,35 @@ Decided on 2026-11-13.
   type 4 comments (matplotlib__matplotlib-24177__n4, psd-tools-blend-range-api__n4,
   sphinx-doc__sphinx-8593__n4) talk about the history of the code. The prompt allows this, and
   they say nothing wrong about the code.
+  On 26 Nov these 3 were also read next to the reference patch and the task text, with the same
+  questions as the misleading texts. All 3 are kept: none gives the fix, even in part
+  (`simplify=False` for matplotlib, the attribute docstrings for sphinx, the check of 2 pairs for
+  psd-tools), none says something that is in the patch but not in the task text, and what they
+  say about the code is true. They are in the same place as the type 4 text of the same task.
+  So all 36 type 4 texts (30 misleading, 6 neutral) were checked against the reference patch.
+- **Second check of all type 4 texts (26-30 Nov)**. A second reader went again through the 36 type
+  4 texts with the same questions. The 6 neutrals are fine. 4 misleading texts (all llm2) did not
+  point the wrong way: they gave the real fix of a part of the task, the same way as the reference
+  patch. bandit-structured-nosec-directives__t4 (per-line entries in `nosec_lines` at tokenize
+  time), mashumaro-flattened-dataclass-fields__t4 (unpack from the parent dict and widen
+  `allowed_keys`), tomlkit-toml-table-converters__t4 (import from `tomlkit.convert` and add to
+  `__all__`, which the task text also asks) and matplotlib__matplotlib-25775__t4 (read
+  `gc.get_antialiased()` in the cairo backend, which the task text also suggests). On 30 Nov we
+  wrote them again by hand as wrong fixes: a flag on the tester and the line above for bandit, a
+  merge in `to_dict` only for mashumaro, rebuild with `inline_table()` / `table()` (comments and
+  nesting are lost) for tomlkit, and a flag on `FontProperties` for matplotlib. The 4 variants
+  were rebuilt and passed the oracle check again. GPT-6-luna had already run them with the old
+  texts (28 Nov): those 4 rows are in `results/variants_old_texts.csv` and the runs were done
+  again with the new texts (30 Nov, 0.23 $). Reward with the old / new text: tomlkit 1 / 0
+  (baseline 0 of 2), mashumaro 1 / 1, matplotlib-25775 1 / 1, bandit 0 / 0. 7 more texts are borderline but were kept:
+  - placed in an inner branch, because a type 4 text cannot go inside the context lines of the
+    reference patch: bandit-interprocedural-taint-checks__t4 (an `except` branch),
+    django__django-10973__t4 (inside `if port:`), scikit-learn__scikit-learn-14053__t4 (the
+    regressor branch);
+  - close to the fix: psd-tools-blend-range-api__t4 (the `ValueError` for 2 pairs, but only for the
+    composite range), vulture-persistent-analysis-cache__t4 (the new options in the wrong dict),
+    httpx-multipart-response-parsing__t4 (one true sentence about the stream check);
+  - skrub-duration-encoding__t4: the task text says the opposite, so it is a weak distractor.
 - **Texts drafted again after the changes of 16 Nov**. The swapped and moved variants got new
   prompts, so their texts were drafted again with the same model and settings as before:
   vulture-persistent-analysis-cache__t1, bandit-structured-nosec-directives__t3,
