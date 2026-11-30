@@ -1,3 +1,5 @@
 date,source,job,trial,task,model,input_tokens,cached_tokens,output_tokens,total_tokens,note
 2026-11-23T13:47:37,pier,base-qwen3.8-27b-ipython-session-bundle-replay-r1,ipython-session-bundle-replay__3hEWmuE,datacurve/ipython-session-bundle-replay,openrouter/qwen/qwen3.8-27b,6543991,6353856,75180,6619171,reward=0 not valid: first test, fp4 providers (see docs/design.md)
 2026-11-23T13:47:37,pier,base-qwen3.8-27b-scikit-learn__scikit-learn-13496-r1,scikit-learn__scikit-learn-13496__uVeEtRE,swe-bench/scikit-learn__scikit-learn-13496,openrouter/qwen/qwen3.8-27b,1135105,1112276,22148,1157253,reward=1.0 not valid: first test, fp4 providers (see docs/design.md)
+2026-11-25T09:05:01,pier,base-qwen3.8-27b-ipython-session-bundle-replay-r1,ipython-session-bundle-replay__nrmBpk6,datacurve/ipython-session-bundle-replay,openrouter/qwen/qwen3.8-27b,8809640,8274304,89205,8898845,reward=0 cost_usd=0.1646541396
+2026-11-25T09:05:01,pier,base-qwen3.8-27b-scikit-learn__scikit-learn-13496-r1,scikit-learn__scikit-learn-13496__Gzybu32,swe-bench/scikit-learn__scikit-learn-13496,openrouter/qwen/qwen3.8-27b,1046525,1016896,12452,1058977,reward=1.0 cost_usd=0.020686425399999996

@@ -119,3 +119,5 @@ openai/gpt-6-luna,deep-swe,httpx-streaming-json-iteration,2,1.0,27,816898,767313
 openai/gpt-6-luna,swe-bench-verified,django__django-11133,2,1.0,9,77022,62242,2517,3.1,,base-gpt-6-luna-django__django-11133-r2
 openai/gpt-6-luna,deep-swe,bandit-interprocedural-taint-checks,2,1.0,59,2876471,2785681,29846,9.4,,base-gpt-6-luna-bandit-interprocedural-taint-checks-r2
 openai/gpt-6-luna,deep-swe,mashumaro-flattened-dataclass-fields,1,0.0,58,3211179,3118422,37084,11.2,,base-gpt-6-luna-mashumaro-flattened-dataclass-fields-r1
+openrouter/qwen/qwen3.8-27b,swe-bench-verified,scikit-learn__scikit-learn-13496,1,1.0,47,1046525,1016896,12452,10.7,,base-qwen3.8-27b-scikit-learn__scikit-learn-13496-r1
+openrouter/qwen/qwen3.8-27b,deep-swe,ipython-session-bundle-replay,1,0.0,91,8809640,8274304,89205,54.4,,base-qwen3.8-27b-ipython-session-bundle-replay-r1
