@@ -16,9 +16,13 @@ skipped, so the script can be stopped and started again. To run again a run with
 delete its row from the file: the old job folder is then moved to jobs/error-<job name>.
 The budget limits are the ones of nca.run_baselines.
 
-Run:    uv run python -m nca.run_variants <model> <how many runs> <runs at once>
+Run:    uv run python -m nca.run_variants <model> <how many runs> [<runs at once>]
   e.g.  uv run python -m nca.run_variants openai/gpt-6-luna 2 2
         (the next 2 variants that are not done yet, 2 at the same time)
+Without <runs at once> the script looks at the memory of Docker (the Colima VM, not the
+whole Mac): 4 runs at once if Docker has at least 20 GB, else 2. With 4, each group has 2
+DeepSWE tasks (up to 8 GB each) and 2 SWE-bench tasks. For 4 runs start Colima with more
+memory, for example: colima start --cpu 8 --memory 24 --disk 100 --vm-type vz --vz-rosetta
 """
 
 import csv
@@ -100,6 +104,23 @@ def variants_in_order():
             swebench.append(variant)
     rng = random.Random(SEED)
     return alternate(spread(swebench, rng) + spread(deepswe, rng))
+
+
+def runs_at_once():
+    """4 runs at the same time if Docker has at least 20 GB of memory, else 2."""
+    result = subprocess.run(["docker", "info", "--format", "{{.MemTotal}}"],
+                            capture_output=True, text=True)
+    try:
+        gigabytes = int(result.stdout.strip()) / 1024 ** 3
+    except ValueError:
+        print("cannot read the memory of Docker: 2 runs at the same time", flush=True)
+        return 2
+    if gigabytes >= 20:
+        workers = 4
+    else:
+        workers = 2
+    print(f"Docker has {gigabytes:.1f} GB of memory: {workers} runs at the same time", flush=True)
+    return workers
 
 
 def already_done():
@@ -196,7 +217,10 @@ def run_cost(job):
 def main():
     model = sys.argv[1]
     how_many = int(sys.argv[2])
-    workers = int(sys.argv[3])
+    if len(sys.argv) > 3:
+        workers = int(sys.argv[3])
+    else:
+        workers = runs_at_once()
 
     images_to_keep = docker_images()   # not ours: never delete them
     done = already_done()
