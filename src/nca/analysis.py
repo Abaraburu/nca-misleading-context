@@ -1,12 +1,13 @@
 """Statistical analysis of the run results, following Lecture 8 (binary outcomes, repeated runs).
 
-Input: a CSV with one row per run (written by the trajectory parser), with columns
+Input: a CSV with one row per run (written by nca.merge_csv_result), with columns
   benchmark, repo, task_id, snapshot, condition, dtype, model, run, resolved, localization
   - condition: "original", "misleading" or "neutral"
   - dtype: distractor type for misleading runs (stale_docs, deprecated_duplicate, decoy_function,
     wrong_fix_comment), empty otherwise
   - resolved: 1 if the task's tests pass, 0 otherwise
   - localization: share (0-1) of the files/functions of the reference solution that the agent edited
+    (will be added by the trajectory parser; skipped while the column is missing)
 
 The task is the experimental unit: the original, the variants and the control of the same task are run
 several times by each model, so these results are not independent. That is why we use GEE with the
@@ -23,7 +24,7 @@ What is computed:
 
 Run:
   uv run python -m nca.analysis --demo          (fake data with known effects, to test the code)
-  uv run python -m nca.analysis results.csv
+  uv run python -m nca.analysis results/total_runs.csv   (after nca.merge_csv_result)
 """
 
 import sys
@@ -230,8 +231,9 @@ def main():
     print(rq1_mixed(df))
     print("\n== RQ2: GEE by distractor type, Holm correction")
     print(rq2(df))
-    print("\n== Localization: GEE (Gaussian)")
-    print(localization(df))
+    if "localization" in df.columns:
+        print("\n== Localization: GEE (Gaussian)")
+        print(localization(df))
     print("\n== McNemar (extra check)")
     print(mcnemar_check(df))
 

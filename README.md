@@ -12,10 +12,10 @@ Requirements: [uv](https://docs.astral.sh/uv/), git, Docker. Task images are **l
 about 800 MB each), so full runs need an x86 machine; on Apple Silicon they run under emulation.
 
 ```bash
-uv tool install datacurve-pier    # Pier 0.3.1, the DeepSWE harness (Harbor fork)
-uv tool install harbor            # Harbor 0.25.0, only used to download SWE-bench Verified
-uv sync                           # analysis environment
-./scripts/fetch_benchmarks.sh     # task definitions into data/raw/ (no images)
+uv tool install datacurve-pier==0.3.1   # Pier, the DeepSWE harness (Harbor fork)
+uv tool install harbor==0.25.0          # Harbor, only used to download SWE-bench Verified
+uv sync                                 # analysis environment
+./scripts/fetch_benchmarks.sh           # task definitions into data/raw/ (no images)
 ```
 
 API key: put `OPENAI_API_KEY=...` in `~/.nca.env` (outside the repo), then check it with
