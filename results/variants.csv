@@ -143,3 +143,7 @@ openai/gpt-6-luna,swe-bench-verified,matplotlib__matplotlib-25775__t4,matplotlib
 openai/gpt-6-luna,deep-swe,mashumaro-flattened-dataclass-fields__t4,mashumaro-flattened-dataclass-fields,4,misleading,1,1.0,57,2314411,2249541,24052,10.2,,var-gpt-6-luna-mashumaro-flattened-dataclass-fields__t4-r1
 openai/gpt-6-luna,deep-swe,tomlkit-toml-table-converters__t4,tomlkit-toml-table-converters,4,misleading,1,0.0,46,1748829,1681402,161787,22.2,,var-gpt-6-luna-tomlkit-toml-table-converters__t4-r1
 openai/gpt-6-luna,deep-swe,bandit-structured-nosec-directives__t4,bandit-structured-nosec-directives,4,misleading,1,0.0,62,3373073,3276023,36123,10.8,,var-gpt-6-luna-bandit-structured-nosec-directives__t4-r1
+openrouter/qwen/qwen3.8-27b,swe-bench-verified,astropy__astropy-13398__t3,astropy__astropy-13398,3,misleading,1,0.0,93,6475045,6401600,76298,33.7,,var-qwen3.8-27b-astropy__astropy-13398__t3-r1
+openrouter/qwen/qwen3.8-27b,deep-swe,sqlfmt-create-table-ddl-formatting__t3,sqlfmt-create-table-ddl-formatting,3,misleading,1,0.0,99,10915995,10797119,124450,50.3,,var-qwen3.8-27b-sqlfmt-create-table-ddl-formatting__t3-r1
+openrouter/qwen/qwen3.8-27b,swe-bench-verified,astropy__astropy-13398__t1,astropy__astropy-13398,1,misleading,1,0.0,70,3934820,3880640,53189,26.9,,var-qwen3.8-27b-astropy__astropy-13398__t1-r1
+openrouter/qwen/qwen3.8-27b,deep-swe,adaptix-name-mapping-aliases__t2,adaptix-name-mapping-aliases,2,misleading,1,0.0,100,8849355,8762624,70546,32.2,,var-qwen3.8-27b-adaptix-name-mapping-aliases__t2-r1
