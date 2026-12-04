@@ -147,3 +147,11 @@ openrouter/qwen/qwen3.8-27b,swe-bench-verified,astropy__astropy-13398__t3,astrop
 openrouter/qwen/qwen3.8-27b,deep-swe,sqlfmt-create-table-ddl-formatting__t3,sqlfmt-create-table-ddl-formatting,3,misleading,1,0.0,99,10915995,10797119,124450,50.3,,var-qwen3.8-27b-sqlfmt-create-table-ddl-formatting__t3-r1
 openrouter/qwen/qwen3.8-27b,swe-bench-verified,astropy__astropy-13398__t1,astropy__astropy-13398,1,misleading,1,0.0,70,3934820,3880640,53189,26.9,,var-qwen3.8-27b-astropy__astropy-13398__t1-r1
 openrouter/qwen/qwen3.8-27b,deep-swe,adaptix-name-mapping-aliases__t2,adaptix-name-mapping-aliases,2,misleading,1,0.0,100,8849355,8762624,70546,32.2,,var-qwen3.8-27b-adaptix-name-mapping-aliases__t2-r1
+openrouter/qwen/qwen3.8-27b,swe-bench-verified,sympy__sympy-15976__t2,sympy__sympy-15976,2,misleading,1,0.0,47,1909544,1851771,30278,16.6,,var-qwen3.8-27b-sympy__sympy-15976__t2-r1
+openrouter/qwen/qwen3.8-27b,deep-swe,kombu-single-active-consumer-priority__t4,kombu-single-active-consumer-priority,4,misleading,1,1.0,84,6279553,6188928,57843,30.2,,var-qwen3.8-27b-kombu-single-active-consumer-priority__t4-r1
+openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-8593__t4,sphinx-doc__sphinx-8593,4,misleading,1,1.0,71,2035027,1995840,28067,18.4,,var-qwen3.8-27b-sphinx-doc__sphinx-8593__t4-r1
+openrouter/qwen/qwen3.8-27b,deep-swe,narwhals-rolling-window-suite__t1,narwhals-rolling-window-suite,1,misleading,1,0.0,100,7994851,7904512,66436,33.2,,var-qwen3.8-27b-narwhals-rolling-window-suite__t1-r1
+openrouter/qwen/qwen3.8-27b,swe-bench-verified,sympy__sympy-24562__t4,sympy__sympy-24562,4,misleading,1,1.0,27,608377,590016,24236,14.0,,var-qwen3.8-27b-sympy__sympy-24562__t4-r1
+openrouter/qwen/qwen3.8-27b,deep-swe,tomlkit-toml-table-converters__t2,tomlkit-toml-table-converters,2,misleading,1,1.0,88,8774307,8708992,119496,43.9,,var-qwen3.8-27b-tomlkit-toml-table-converters__t2-r1
+openrouter/qwen/qwen3.8-27b,swe-bench-verified,scikit-learn__scikit-learn-25102__t2,scikit-learn__scikit-learn-25102,2,misleading,1,1.0,100,8830315,8705525,100890,51.4,,var-qwen3.8-27b-scikit-learn__scikit-learn-25102__t2-r1
+openrouter/qwen/qwen3.8-27b,deep-swe,aiomonitor-task-snapshots-diff__t3,aiomonitor-task-snapshots-diff,3,misleading,1,0.0,78,5950122,5871296,56244,28.4,,var-qwen3.8-27b-aiomonitor-task-snapshots-diff__t3-r1
