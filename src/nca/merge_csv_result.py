@@ -5,7 +5,9 @@ One row per run, with the columns that nca.analysis reads:
   - snapshot: the task for the original runs, the variant for the others
   - dtype: the distractor type (type_name in data/selection/variants.csv) for misleading runs,
     empty otherwise
-The localization column will come from the trajectory parser; until then nca.analysis skips it.
+  - localization: from results/trajectories.csv (written by nca.parse_trajectories), if it exists.
+    Every run must be in it (run the parser again after new runs); it is empty for a run with no
+    complete git check of the agent's changes (nca.analysis leaves those runs out).
 results/variants_old_texts.csv (the 4 type 4 runs with the old texts) is not used.
 
 Every row is checked against data/selection (task, benchmark, variant, type, condition).
@@ -17,6 +19,7 @@ Run:    uv run python -m nca.merge_csv_result [model ...]
   e.g.  uv run python -m nca.merge_csv_result openai/gpt-6-luna
         (only the runs of gpt-6-luna; with no model, all the runs)
 then:   uv run python -m nca.analysis results/total_runs.csv
+(run uv run python -m nca.parse_trajectories first, to have the localization column)
 """
 
 import sys
@@ -26,6 +29,7 @@ from nca.common import ROOT, TASKS_CSV, VARIANTS_CSV, read_csv, write_csv
 BASELINES_CSV = ROOT / "results" / "baselines.csv"
 VARIANT_RUNS_CSV = ROOT / "results" / "variants.csv"
 OUTPUT_CSV = ROOT / "results" / "total_runs.csv"
+TRAJECTORIES_CSV = ROOT / "results" / "trajectories.csv"
 CONDITIONS = ["original", "misleading", "neutral"]
 
 
@@ -102,6 +106,17 @@ def variant_rows(models, tasks, variants, problems):
     return rows
 
 
+def add_localization(rows, problems):
+    """Copy the localization of each run from results/trajectories.csv."""
+    parsed = {(r["model"], r["snapshot"], r["run"]): r["localization"] for r in read_csv(TRAJECTORIES_CSV)}
+    for row in rows:
+        key = (row["model"], row["snapshot"], row["run"])
+        if key not in parsed:
+            problems.append(f"{key} is not in trajectories.csv: run python -m nca.parse_trajectories again")
+        else:
+            row["localization"] = parsed[key]
+
+
 def print_coverage(rows, tasks, variants):
     """Runs and resolved runs for each model and condition, and how much of the plan is done."""
     planned = {"original": len(tasks), "misleading": 0, "neutral": 0}
@@ -140,6 +155,8 @@ def main():
                             "e.g. openai/gpt-6-luna)")
     if not rows:
         problems.append("no runs to write")
+    elif TRAJECTORIES_CSV.exists():
+        add_localization(rows, problems)
 
     if problems:
         print(f"{len(problems)} problem(s), {OUTPUT_CSV.name} not written:")
@@ -149,6 +166,10 @@ def main():
 
     write_csv(OUTPUT_CSV, rows)
     print(f"wrote {len(rows)} runs to {OUTPUT_CSV}")
+    if "localization" in rows[0]:
+        missing = sum(1 for row in rows if row["localization"] == "")
+        print(f"localization from {TRAJECTORIES_CSV.name}: {len(rows) - missing} runs, {missing} without "
+              "(no complete git check of the agent's changes)")
     print_coverage(rows, tasks, variants)
 
 
