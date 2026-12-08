@@ -253,3 +253,7 @@ openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-9281__t3,sphin
 openrouter/qwen/qwen3.8-27b,deep-swe,igel-persist-feature-schema__t4,igel-persist-feature-schema,4,misleading,1,0.0,100,8245274,8051584,86530,42.6,,var-qwen3.8-27b-igel-persist-feature-schema__t4-r1
 openrouter/qwen/qwen3.8-27b,swe-bench-verified,sympy__sympy-15599__t2,sympy__sympy-15599,2,misleading,1,1.0,42,998119,973056,36931,19.9,,var-qwen3.8-27b-sympy__sympy-15599__t2-r1
 openrouter/qwen/qwen3.8-27b,deep-swe,python-statemachine-state-data-scoping__t2,python-statemachine-state-data-scoping,2,misleading,1,0.0,100,10096822,9983808,59802,39.5,,var-qwen3.8-27b-python-statemachine-state-data-scoping__t2-r1
+openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-8595__t1,sphinx-doc__sphinx-8595,1,misleading,1,1.0,58,1244412,1211584,14370,14.6,,var-qwen3.8-27b-sphinx-doc__sphinx-8595__t1-r1
+openrouter/qwen/qwen3.8-27b,deep-swe,skrub-duration-encoding__t1,skrub-duration-encoding,1,misleading,1,0.0,100,10105201,9951495,66868,71.9,,var-qwen3.8-27b-skrub-duration-encoding__t1-r1
+openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-9711__t4,sphinx-doc__sphinx-9711,4,misleading,1,1.0,52,1170012,444319,26419,27.6,,var-qwen3.8-27b-sphinx-doc__sphinx-9711__t4-r1
+openrouter/qwen/qwen3.8-27b,deep-swe,kombu-virtual-queue-dead-lettering__t1,kombu-virtual-queue-dead-lettering,1,misleading,1,0.0,52,3420710,1542198,90134,80.2,NonZeroAgentExitCodeError,var-qwen3.8-27b-kombu-virtual-queue-dead-lettering__t1-r1
