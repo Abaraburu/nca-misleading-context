@@ -1,13 +1,15 @@
 """Statistical analysis of the run results, following Lecture 8 (binary outcomes, repeated runs).
 
 Input: a CSV with one row per run (written by nca.merge_csv_result), with columns
-  benchmark, repo, task_id, snapshot, condition, dtype, model, run, resolved, localization
+  benchmark, repo, task_id, snapshot, condition, dtype, model, run, resolved, localization,
+  function_localization
   - condition: "original", "misleading" or "neutral"
   - dtype: distractor type for misleading runs (stale_docs, deprecated_duplicate, decoy_function,
     wrong_fix_comment), empty otherwise
   - resolved: 1 if the task's tests pass, 0 otherwise
-  - localization: share (0-1) of the files/functions of the reference solution that the agent edited
-    (will be added by the trajectory parser; skipped while the column is missing)
+  - localization, function_localization: share (0-1) of the files / functions of the reference
+    solution that the agent's submitted patch changes (from nca.parse_trajectories; skipped if the
+    column is missing; runs where it is empty are left out)
 
 The task is the experimental unit: the original, the variants and the control of the same task are run
 several times by each model, so these results are not independent. That is why we use GEE with the
@@ -19,7 +21,7 @@ What is computed:
      odds ratios with 95% confidence intervals; also per model and per benchmark
   3. RQ1 (robustness): mixed-effects logistic regression, random effects for task and repository
   4. RQ2: logistic GEE with the distractor type (vs original), p-values corrected with Holm
-  5. Localization: GEE with a Gaussian family (continuous outcome)
+  5. Localization (files and functions): GEE with a Gaussian family (continuous outcome)
   6. McNemar test on (original, misleading) pairs, as a simple extra check
 
 Run:
@@ -131,9 +133,9 @@ def rq2(df):
     return table
 
 
-def localization(df):
-    """Difference in localization (0-1) compared to the original."""
-    fit = fit_gee(df, f"localization ~ {CONDITION} + C(model) + C(benchmark)", sm.families.Gaussian())
+def localization(df, column):
+    """Difference in localization (0-1, `column`) compared to the original."""
+    fit = fit_gee(df, f"{column} ~ {CONDITION} + C(model) + C(benchmark)", sm.families.Gaussian())
     ci = fit.conf_int()
     rows = []
     for name in fit.params.index:
@@ -207,7 +209,7 @@ def demo_data():
                     rows.append({"benchmark": benchmark, "repo": repo, "task_id": f"t{i}",
                                  "snapshot": f"t{i}:{condition}:{dtype}", "condition": condition,
                                  "dtype": dtype, "model": model_name, "run": run,
-                                 "resolved": resolved, "localization": loc})
+                                 "resolved": resolved, "localization": loc, "function_localization": loc})
     return pd.DataFrame(rows)
 
 
@@ -231,9 +233,10 @@ def main():
     print(rq1_mixed(df))
     print("\n== RQ2: GEE by distractor type, Holm correction")
     print(rq2(df))
-    if "localization" in df.columns:
-        print("\n== Localization: GEE (Gaussian)")
-        print(localization(df))
+    for column in ("localization", "function_localization"):
+        if column in df.columns:
+            print(f"\n== {column}: GEE (Gaussian), difference vs original")
+            print(localization(df, column))
     print("\n== McNemar (extra check)")
     print(mcnemar_check(df))
 

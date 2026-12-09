@@ -3,17 +3,29 @@ with the distractor). One row per run in results/trajectories.csv.
 
 The runs are the rows of results/baselines.csv and results/variants.csv (job folder in jobs/).
 For each run we read agent/trajectory.json (ATIF format: the bash commands of every step and their
-output), artifacts/model.patch (DeepSWE only) and agent-build-context/distractor.patch (variants).
+output), artifacts/model.patch (DeepSWE), retrace/model.patch (SWE-bench) and
+agent-build-context/distractor.patch (variants).
 
 Files of the submitted solution (the "patch" in the definition of localization):
   - DeepSWE: model.patch, the diff between the base commit and the agent's last commit. The tasks
     ask the agent to commit, and only committed work is graded.
   - SWE-bench: Harbor does not save the patch, but the verifier tests the files as the agent left
-    them. We take them from the agent's last complete check: a `git status`, or a `git diff`
-    (plus the new files of the `git status` before it), with no paths, pipe or redirection, so
-    that it lists every changed file. final_certain = 1 if no command that may write a
-    repository file ran after that check.
+    them. nca.retrace_patches rebuilds it by running the agent's commands again in Docker
+    (jobs/<job>/retrace/model.patch, results/retrace.csv). We also read the files from the
+    trajectory, from the agent's last complete check: a `git status`, or a `git diff` (plus the new
+    files of the `git status` before it), with no paths, pipe or redirection, so that it lists
+    every changed file (trajectory_* columns; trajectory_certain = 1 if no command that may write a
+    repository file ran after that check). The rebuilt patch is used if the outputs of the
+    file-reading commands were the same as in the trajectory (checks_differ = 0) or it changes the
+    same non-test files as the trajectory says, and, when the trajectory ends with a full `git diff`,
+    it has the same changed lines. Otherwise (a command depending on time, network or encoding gave
+    another result) we keep what the trajectory says (final_source "git status" or "git diff").
 Localization: share of the reference solution's files (source_files in tasks.csv) among them.
+function_localization: share of the reference solution's functions and methods (targets.csv) that
+the submitted patch changes. A changed line belongs to the smallest function, method or class that
+contains it in the file as it was when the run started (base commit, plus the distractor in the
+variants), and an added line to the line above it: the same rule as nca.targets. Empty when we do
+not have the whole patch.
 
 Distractor (variants only). Its lines are the "+" lines of distractor.patch that are at least
 MIN_LINE characters, are not imports and appear nowhere in the repository at the base commit, so a
@@ -29,19 +41,24 @@ copied line of real code (type 2 copies a whole function) does not count.
 mtime_commands: commands that sort or filter files by date (ls -t, find -newer, stat). In the
 variants the distractor file is the only one with a recent date.
 
-Run:    uv run python -m nca.parse_trajectories
+Run:    uv run python -m nca.parse_trajectories   (after nca.retrace_patches)
 """
 
+import hashlib
 import json
 import re
 import subprocess
+import tempfile
+from pathlib import Path
 
-from nca.common import RAW, ROOT, TASKS_CSV, VARIANTS_CSV, is_test_path, read_csv, write_csv
+from nca.common import RAW, ROOT, TARGETS_CSV, TASKS_CSV, VARIANTS_CSV, is_test_path, read_csv, write_csv
+from nca.targets import changed_old_lines, find_definitions, smallest_definition_containing
 
 JOBS = ROOT / "jobs"
 RESULTS = [ROOT / "results" / "baselines.csv", ROOT / "results" / "variants.csv"]
 OUTPUT_CSV = ROOT / "results" / "trajectories.csv"
 PLACEMENTS_CSV = ROOT / "data" / "selection" / "placements.csv"
+RETRACE_CSV = ROOT / "results" / "retrace.csv"
 MIN_LINE = 20   # shorter lines ("return x", "deprecated=False,") are too common to count
 FILE_NAME = r"[\w./-]+\.(?:py|pyi|pyx|rst|md|txt|cfg|toml|ini|json|ya?ml|html|js|css|c|h)"
 SUBMIT = "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
@@ -310,14 +327,15 @@ def repository_files(task):
 
 def swebench_final(pairs, base_files):
     """Files of the SWE-bench solution, "git status" | "git diff" | "no git check", whether we are
-    sure, and the diff sections printed after the last write to a source file (to see which lines
-    changed).
+    sure, the diff sections printed after the last write to a source file (to see which lines
+    changed), and the output of the last check if it is a whole `git diff` (alone in its command,
+    apart from cd; not cut; no write after it), else "".
     A write after the last complete check keeps the run certain only if we know its files and they
     are test files or files already changed (the list of changed source files stays the same)."""
     events = events_of(pairs)
     checks = [i for i, (_, kind, _) in enumerate(events) if kind in ("status", "diff")]
     if not checks:
-        return set(), "no git check", 0, {}
+        return set(), "no git check", 0, {}, ""
     snapshot = checks[-1]
     command_index, kind, _ = events[snapshot]
     output = pairs[command_index][1]
@@ -336,6 +354,12 @@ def swebench_final(pairs, base_files):
             if events[i][1] == "write":
                 files |= {f for f in events[i][2][0] if re.fullmatch(FILE_NAME, f) and f not in base_files}
 
+    full_diff = ""
+    others = [p for p in split_command(pairs[command_index][0]) if not re.match(r"^\s*cd\s", p["text"])]
+    if (kind == "diff" and len(others) == 1 and len(output) < 10000 and "diff --git" in output
+            and not any(events[i][1] == "write" for i in range(snapshot + 1, len(events)))):
+        full_diff = output   # 10000 characters or more: the agent saw only the head and the tail
+
     certain = 1
     for i in range(snapshot + 1, len(events)):
         if events[i][1] == "write":
@@ -352,7 +376,7 @@ def swebench_final(pairs, base_files):
     for index in sorted(after | set(range(first, len(pairs)))):
         if DIFF_COMMAND.search(pairs[index][0]):
             sections.update(patch_sections(pairs[index][1]))
-    return files, "git " + kind, certain, sections
+    return files, "git " + kind, certain, sections, full_diff
 
 
 def distractor_of(patch, task, mode):
@@ -395,7 +419,7 @@ def removes_line(diff_lines, lines):
     return False
 
 
-def interaction(pairs, distractor, final, sections, benchmark, certain, resolved):
+def interaction(pairs, distractor, final, sections, complete, certain, resolved):
     insert_file, lines, function, mode = distractor
     seen = set()
     typed = set()   # lines the agent wrote itself in a command: seeing them later proves nothing
@@ -413,7 +437,7 @@ def interaction(pairs, distractor, final, sections, benchmark, certain, resolved
 
     edited_final = ""
     section = sections.get(insert_file)
-    if benchmark == "deep-swe" or (certain and not touched(insert_file, final)):
+    if complete or (certain and not touched(insert_file, final)):
         edited_final = 0
         if section is not None:
             edited_final = 1 if (mode == "new_file" or removes_line(section, lines)) else 0
@@ -425,7 +449,7 @@ def interaction(pairs, distractor, final, sections, benchmark, certain, resolved
         edited_any = 1
 
     used = ""
-    if function and (benchmark == "deep-swe" or (certain and set(sections) >= final)):
+    if function and (complete or (certain and set(sections) >= final)):
         used = 0
         for path, diff in sections.items():
             if is_test_path(path):
@@ -437,6 +461,58 @@ def interaction(pairs, distractor, final, sections, benchmark, certain, resolved
     return {"d_lines": len(lines), "d_seen": 1 if seen else 0, "d_seen_share": round(len(seen) / len(lines), 3),
             "d_first_seen_command": first_seen, "d_edited_any": edited_any, "d_edited_final": edited_final,
             "d_used": used, "recovery": 1 if (seen or edited_any) and resolved else 0}
+
+
+def changed_lines(diff_lines):
+    return sorted(line.rstrip() for line in diff_lines
+                  if line[:1] in "+-" and not line.startswith(("+++ ", "--- ")))
+
+
+def same_changes(diff, patch):
+    """True if every non-test file of `diff` has the same changed lines in `patch`."""
+    patch_files = patch_sections(patch)
+    return all(changed_lines(lines) == changed_lines(patch_files.get(path, []))
+               for path, lines in patch_sections(diff).items() if not is_test_path(path))
+
+
+def start_content(task, path, distractor_patch):
+    """The file as it was when the run started: at the base commit, with the distractor applied if
+    it changes this file (None if the file did not exist)."""
+    repo = RAW / "repos" / task["repo"].replace("/", "__")
+    show = subprocess.run(["git", "-C", str(repo), "show", task["base_commit"] + ":" + path], capture_output=True)
+    content = show.stdout if show.returncode == 0 else None
+    if path not in patch_sections(distractor_patch):
+        return content
+    with tempfile.TemporaryDirectory() as folder:
+        file = Path(folder, path)
+        file.parent.mkdir(parents=True, exist_ok=True)
+        if content is not None:
+            file.write_bytes(content)
+        Path(folder, "distractor.patch").write_text(distractor_patch)
+        subprocess.run(["git", "apply", "distractor.patch"], cwd=folder, check=True, capture_output=True)
+        return file.read_bytes()
+
+
+def function_localization(patch, task, distractor_patch, reference):
+    """Share of the reference (file, function) pairs whose function the patch changes. The file the
+    patch starts from must be the one we rebuild (same blob id in the "index" line of the patch),
+    otherwise the line numbers would not match."""
+    reference_files = {file for file, _ in reference}
+    touched_functions = set()
+    for path, lines in changed_old_lines(patch).items():
+        if path not in reference_files:
+            continue
+        content = start_content(task, path, distractor_patch)
+        index = re.search(r"^diff --git a/" + re.escape(path) + r" b/.*\n(?:(?!diff --git ).*\n)*?index ([0-9a-f]+)\.\.",
+                          patch, re.M)
+        blob = hashlib.sha1(b"blob %d\0" % len(content) + content).hexdigest() if content is not None else ""
+        if not index or not blob.startswith(index.group(1)):
+            raise RuntimeError(f"{task['task_id']}, {path}: the patch does not start from the file we rebuilt")
+        definitions = find_definitions(content.decode())
+        for line in lines:
+            definition = smallest_definition_containing(definitions, line)
+            touched_functions.add((path, definition["name"] if definition else "<module>"))
+    return round(sum(1 for pair in reference if pair in touched_functions) / len(reference), 4)
 
 
 def runs():
@@ -459,6 +535,11 @@ def runs():
 def main():
     tasks = {t["task_id"]: t for t in read_csv(TASKS_CSV)}
     placements = {(p["task_id"], p["type"]): p["mode"] for p in read_csv(PLACEMENTS_CSV)}
+    retrace = {r["job"]: r for r in read_csv(RETRACE_CSV)} if RETRACE_CSV.exists() else {}
+    references = {}
+    for target in read_csv(TARGETS_CSV):
+        if target["kind"] in ("function", "method"):
+            references.setdefault(target["task_id"], []).append((target["file"], target["target"]))
     distractors = {}
     base_files = {}
     rows = []
@@ -470,20 +551,42 @@ def main():
         trial = trials[0]
         task = tasks[run["task_id"]]
         pairs = commands_of(json.loads((trial / "agent" / "trajectory.json").read_text()))
+        distractor_patch = ""
+        if run["condition"] != "original":
+            distractor_patch = (trial / "agent-build-context" / "distractor.patch").read_text()
 
+        checked = {"trajectory_source": "", "trajectory_certain": "", "trajectory_files": ""}
         if run["benchmark"] == "deep-swe":
             patch_file = trial / "artifacts" / "model.patch"
             if not patch_file.exists():
                 raise RuntimeError(f"{run['job']}: no artifacts/model.patch")
-            sections = patch_sections(patch_file.read_text(errors="replace"))
+            patch = patch_file.read_text(errors="replace")
+            sections = patch_sections(patch)
             final, source, certain = set(sections), "model.patch", 1
         else:
             if run["task_id"] not in base_files:
                 base_files[run["task_id"]] = repository_files(task)
-            final, source, certain, sections = swebench_final(pairs, base_files[run["task_id"]])
+            final, source, certain, sections, patch = swebench_final(pairs, base_files[run["task_id"]])
+            checked = {"trajectory_source": source, "trajectory_certain": certain,
+                       "trajectory_files": ";".join(sorted(f for f in final if not is_test_path(f)))}
+            rebuilt = retrace.get(run["job"])
+            if rebuilt is None or rebuilt["error"]:
+                raise RuntimeError(f"{run['job']}: no rebuilt patch in {RETRACE_CSV.name} (run nca.retrace_patches)")
+            rebuilt_patch = (job / "retrace" / "model.patch").read_text(errors="replace")
+            rebuilt_files = {f for f in patch_sections(rebuilt_patch) if not is_test_path(f)}
+            same_files = rebuilt_files == {f for f in final if not is_test_path(f)}
+            if ((rebuilt["checks_differ"] == "0" or same_files)
+                    and (not patch or same_changes(patch, rebuilt_patch))):
+                patch = rebuilt_patch
+                sections = patch_sections(patch)
+                final, source, certain = set(sections), "retrace", 1
         final = {f for f in final if not is_test_path(f)}
         reference = task["source_files"].split(";")
         localization = sum(1 for path in reference if touched(path, final)) / len(reference)
+        complete = source in ("model.patch", "retrace")
+        functions = ""
+        if complete or patch:
+            functions = function_localization(patch, task, distractor_patch, references[run["task_id"]])
 
         row = {"model": run["model"], "benchmark": run["benchmark"], "task_id": run["task_id"],
                "snapshot": run["snapshot"], "condition": run["condition"], "dtype": run["dtype"],
@@ -491,15 +594,16 @@ def main():
                "submitted": 1 if any(SUBMIT in command for command, _ in pairs) else 0,
                "commands": len(pairs), "final_source": source, "final_certain": certain,
                "final_files": ";".join(sorted(final)),
-               "localization": "" if source == "no git check" else localization}
+               "localization": "" if source == "no git check" else localization,
+               "function_localization": functions, **checked}
         if run["condition"] == "original":
             row.update({key: "" for key in ("d_lines", "d_seen", "d_seen_share", "d_first_seen_command",
                                             "d_edited_any", "d_edited_final", "d_used", "recovery")})
         else:
             if run["snapshot"] not in distractors:
-                patch = (trial / "agent-build-context" / "distractor.patch").read_text()
-                distractors[run["snapshot"]] = distractor_of(patch, task, placements[(run["task_id"], run["type"])])
-            row.update(interaction(pairs, distractors[run["snapshot"]], final, sections, run["benchmark"],
+                distractors[run["snapshot"]] = distractor_of(distractor_patch, task,
+                                                             placements[(run["task_id"], run["type"])])
+            row.update(interaction(pairs, distractors[run["snapshot"]], final, sections, complete,
                                    certain, run["resolved"]))
         row["mtime_commands"] = sum(1 for command, _ in pairs for part in split_command(command)
                                     if MTIME.search(part["text"]))
