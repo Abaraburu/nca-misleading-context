@@ -1,0 +1,61 @@
+image,digest,date,date_kind,unchanged_since_runs,recorded_on
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh70k6aj3y457hgtraar0rmgdn822qx8-v1.1,sha256:507c94460ec7003fe7c54f5ed9bae4a0e6b20f0b4ba925926a81a010e62b76fd,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7191qb52n5pfwh0a4yhahmt18343sn-v1.1,sha256:5830f3a1fca2aec058e5c0bd26c69d678f6faf9454f1051b70748b28305d888f,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh719np6e210pf8skawv132rw183pfyy-v1.1,sha256:06309d9ef75ee48bc5aa98258af57a6d102057983871513b5de91d6a9ead0f9a,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh71jf6d7mtqaw5z1h69krrarx820dys-v1.1,sha256:ca9060c7f9c2b86afdf58ea464a5eb9598f87fc21d1c6a99631d6a6e0eb03bd2,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh71t2fb7qvx4y0svvv77e5p3182hnvq-v1.1,sha256:f09016a93979391f413ea87a6dff4dc90b813c455282fd9d60d994eaa093e0a8,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh71vrtr4b1jj5vavv6aybnvjd83pcar-v1.1,sha256:e2e53b466f7d7d3b50e5969e5cff3c12fb43971bda870139e31960c750739152,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh72dq33t9djm894gqagmgpkhd82yvjv-v1.1,sha256:05d7f88b07f2420a6a5b0c2f0a3218047c2ffa07fe856358df2083958841f524,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh72pgvncj82fnbfq2bvmy1qs183jdc5-v1.1,sha256:5eb0511f22a9a89db4bdf19383d3a9e6c18793c17e28cbb1c4244756ff7bb483,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh73dq4n55jdxasppe6jjmth4183d47n-v1.1,sha256:528654670f3c591e6491fc6fa01a0b8905bc8dee1b0557c5e76231bcc206f8fe,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh73snc7v9x3psk69rg4eqvjgs836v5a-v1.1,sha256:47d0af14d988caa7d22b14312be2c3ee4e9ac799a5679bd83d19f298d346749d,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh73xpqyc0vqx9prf3m106nqe5821dcb-v1.1,sha256:c79a4c2e077dbd589317a74ac7a9fd40e6a668b87a4394158739b635b380cd0c,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh74b2m0tjfn59vq8btqrj774s821570-v1.1,sha256:e7f48723e4bf9244cbe5206fdcb204456383c31f43c5a16da98efadda057998f,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh74mb9dzz76a6zgdqmmf5mvk1833cnk-v1.1,sha256:8d726c8e36df1fbee86df7607a3c3b4b441841455b83d806cc2f40533f7976de,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh754n098chwgtm24jakheqsw5833ec6-v1.1,sha256:f1a88a58920be20192034003a6711a2dfd952bad72207b98e16f5f47f2377287,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh757d8ggvnfaszv8zcav3msy982ma7f-v1.1,sha256:2f6978cf88228baa0d3323e4f139ee222f5886218d86ca1d327bcae3711f4b6a,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh75azsnb5eqs3mf4xm0zkzha582rvcd-v1.1,sha256:b8c599ce29c14f9e729b3bab32ab7c1d3278b42f98308e74d299bb15e36758c6,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh75kn07w0t92m4xxd3dy0cgp982jz6m-v1.1,sha256:ba83b5e9940114642ce64dd3644b4740c6776cba16b964964703422d3cdec4e1,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh75rc2q0zhmsqwk7wewfwwtrx830v2n-v1.1,sha256:e0c8b4e4044d5831693b4f6a6da483b255a889b71376574fba9e3c93d36ceb7c,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh77y2107s6xkqyf61mj1dsm0983kmp1-v1.1,sha256:53c898620ea0fb580b17c4552f57f2eddf11e4fac7ca90189b75695cee3064a5,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh77yap0nc4zwm5bysc954xbr182tptg-v1.1,sha256:7207179b09db76a8a3864b9e69c5fdf10e0d41a5bba242854216f18aa90ac7b1,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7987m8hz4g19ngkk2zfe3v4n82y0e2-v1.1,sha256:a94da0d6a13d23612acec72b399ae93baf72b875a354f05d3613ed6b552be2c1,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7992s6336c7yhv34x198jqy182zpmt-v1.1,sha256:8834e8bc72c3e99dc09f4ccf205083d02678442feca66b45aea2708c43a2394b,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh79vjbp8dv1pyk7t09zdb9xx9821628-v1.1,sha256:ed624caaa47e2992730a75099e3da71aee7cbdaf33efbaef93ee0ef320f3394f,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7ag6w2nh5a47ta6bg7hj2mk1823qwj-v1.1,sha256:d30747d56f59cb61bb9a4e87ba8dc4df29ccbb471a1a1146f20d5d9d58fa90ac,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7b36e22me6fzbav0na7kt14h82wk1m-v1.1,sha256:3b7cbf5e05be13f403362e7eb6dd9c404d3b736a8e2b8b916abd6cfa7efde51e,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7brwh7cv23ggeshkz85ac5fx831x5k-v1.1,sha256:434ed4187abdb6948dec6434ab4a354d11a19955ebcc706a605ebc6e2470c140,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7czqrrmrm1vnwfx1nhtjh9as833esn-v1.1,sha256:ac1167c4badd5db3e8058572e4ae9f09c391a7a6c6801b46ce7f7b12d8c6b77f,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7drfg2vkvdvfh9xx0nfd5pz9821xr7-v1.1,sha256:f22b38f03dfbe2ca76f5019a1ef94953f700d51312fe47693ecba7d18f544d94,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7ezsk4ze1jyjta967ypwnxhh83etpm-v1.1,sha256:0785d2c9caa62130352713828a2a98f85b991f87fa853bad7252546df9ff0eec,2026-06-11,image created,yes,2026-12-10
+public.ecr.aws/d3j8x8q7/swe-bench-202605:kh7fr6f1yw1289ye5ttsfvaqen8319dq-v1.1,sha256:47d0af14d988caa7d22b14312be2c3ee4e9ac799a5679bd83d19f298d346749d,2026-06-11,image created,yes,2026-12-10
+swebench/sweb.eval.x86_64.astropy_1776_astropy-13398:latest,sha256:49cfb8e47c492fac9570ee66f8d5e4a7aa2a2516e18cf5663aa73e5b352b670a,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.django_1776_django-10973:latest,sha256:ed086eeedcb33feb3d298d97764c0413e078d1e6144f0a145c5defa34bb077c8,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.django_1776_django-11087:latest,sha256:978680ec9fef5526ee919404380e983928cbeaa4079731ff133e1a53daf5f6b5,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.django_1776_django-11133:latest,sha256:914093363dbe12def92c5d36e9bdc5270cce5ed0aa6f3daad8bc4ef0389c29bf,2026-08-16,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.django_1776_django-11790:latest,sha256:061b5e37b0dfc15512b9604c843618b47aece8e603d08d0926c3990e0e9b3ac4,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.django_1776_django-13212:latest,sha256:6d5203003bd83e110cc1dd5426a80da290a39d40717a94b51c9260b66fd79bcd,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.django_1776_django-15368:latest,sha256:f41ed3068a209a8372d6e78847c4be434c582ef63550c87b86c5d3acc3da0f43,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.django_1776_django-16667:latest,sha256:28e82e91c61e771774a7a72d6819efb7f994671077f636507a1e2f91889c451a,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-22865:latest,sha256:a57f77eb429bece1e7eef612143c5c1586cab2dd9da37f36faaccd9aec3062bd,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24177:latest,sha256:901249fde9753b8d559a93f6a279ef1371e06426300c1ea1aa64e1723c82099e,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-25287:latest,sha256:9dfad1567bf207c9c9c90397b40c947499f3f1aa23f0dbdf0f4f6239ad405862,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-25775:latest,sha256:485ab084e7e44881a7fc10c0356020603ac560371c8806bbcba8cffb307dfa8c,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13496:latest,sha256:adee9f4911a853e64f9ae4ebd7b1bf32615cbf52c3210873e9a752fb5fb975e6,2026-08-16,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-14053:latest,sha256:40cedc799d11ccfe146a36c217b112a3cf0836c87ea24656152b0dd46cbeccdd,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-14983:latest,sha256:96e1896b74d100457d8d82f3683ea4c6f807235755f89cc61862f0da7f5f5836,2026-08-16,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-15100:latest,sha256:2f1747f80b8b633cc886f0a0bb52f7fe557aa9c0d4eeadff7b0609e744a2e5f7,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-25102:latest,sha256:a867569ffda421d052245801f98064f13460291d06f439b2e6a05ab7c3135d57,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-9288:latest,sha256:97513fd4c20825270f446d586549bd594bfa0d56a5ea2bbe1418eefb2dc6db4b,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-7757:latest,sha256:afdd76c95a6cc039f5f2aa49ba8f66da3eddc72a0c11bbc32666b99496f237c0,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-7985:latest,sha256:c82a2b449cb7709d069a6bf6a623ca8063ebdbbce3ded5ce6a066d24ac3816c1,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest,sha256:815b32905af211560f2ccece18e672fb3660569d3f00b3b6c663fe55efe8e6a8,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8595:latest,sha256:d24f9894d781546578028592ad7630cb40973b69af4705582b5e274afc573628,2026-08-16,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9281:latest,sha256:08c9e293bbc73d548670319b2d37ef8eef6bf528b995959f361159c505355f2d,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9658:latest,sha256:f8847eb2c89ef395c61e91c1f00166b274b2742aee6f310e3a315a10999f1e93,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9711:latest,sha256:6cfd4c13fa562c54559d5d7cd9335cba16b21a4291f7f46bbaae997d6153ed35,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.sympy_1776_sympy-12096:latest,sha256:278dcceabbf7775dee7ee59434fd829e857d5476ac9e547fe9f9f204b2c3f4fe,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.sympy_1776_sympy-15599:latest,sha256:b7e6e69c4defe6eb7fe5c57ff3c946d94f7a2048523de41516d209a9b9d00016,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.sympy_1776_sympy-15976:latest,sha256:699f53232f0f802fc71c98162e9edbf1b072c335f6aa58f0f677c2d3c3ca70c6,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.sympy_1776_sympy-18211:latest,sha256:5b03a01d5871b1f8148add41dcd69240b064ed3df13b8347a6e2baa10b20da86,2026-08-13,tag last pushed,yes,2026-12-10
+swebench/sweb.eval.x86_64.sympy_1776_sympy-24562:latest,sha256:776086d668f184408eb410669894ed1721bd813aa01af4ffd2884e3312a843da,2026-08-13,tag last pushed,yes,2026-12-10

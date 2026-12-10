@@ -37,6 +37,25 @@ colima start --cpu 6 --memory 10 --disk 100 --vm-type vz --vz-rosetta
 `docker-compose` and `docker-buildx` are CLI plugins: `~/.docker/config.json` needs
 `"cliPluginsExtraDirs": ["/opt/homebrew/lib/docker/cli-plugins"]`.
 
+## Environment of our runs
+
+All runs (15 Nov - 11 Dec 2026) ran on two Apple Silicon Macs, with these versions:
+
+| | Version |
+|---|---|
+| macOS | 27.2.1 |
+| Colima | 0.10.3 (`--vm-type vz --vz-rosetta`) |
+| Docker | engine 29.5.2; client 29.9.2 (Mac 1) and 29.9.3 (Mac 2) |
+| Pier / Harbor | 0.3.1 / 0.25.0 |
+| mini-swe-agent | 2.4.6, with `mcp==2.3.0`, `litellm==1.106.6`, `openai==2.54.0` (`scripts/run_mini.sh`) |
+| Python (analysis) | 3.12 (`.python-version`), packages in `uv.lock` |
+| Benchmarks | SWE-bench Verified revision 2, DeepSWE v1.1 at commit `0b9fabb` (`scripts/fetch_benchmarks.sh`) |
+
+Colima and Docker were installed on 2 Nov and not updated during the runs.
+The task images are public and pulled by tag. Their digests, recorded on 10 Dec 2026, are in
+`results/image_digests.csv` (`python3 scripts/record_image_digests.py`): all 60 were pushed or built
+before the first run, so they are the images the runs used.
+
 ## Running
 
 Always go through `scripts/pier.sh`: it forces `DOCKER_DEFAULT_PLATFORM=linux/amd64` (without it the

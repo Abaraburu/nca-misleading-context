@@ -16,6 +16,6 @@ shift 2   # the other arguments are passed to pier as they are
 
 "$(dirname "$0")/pier.sh" --agent mini-swe-agent --model "$MODEL" \
   --ak version=2.4.6 \
-  --ak 'extra_python_packages=["mcp", "litellm==1.106.6", "openai==2.54.0"]' \
+  --ak 'extra_python_packages=["mcp==2.3.0", "litellm==1.106.6", "openai==2.54.0"]' \
   --ak "config_file=$CONFIG" \
   "$@"

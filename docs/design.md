@@ -9,9 +9,9 @@
 | Distractor drafting | per type: 15 drafted with Gemini, 15 with a second LLM (see proposal), all reviewed by hand |
 | Models | GPT-6-luna (course OpenAI key), Qwen 3.8 27B (course OpenRouter key, 10 $; see "Qwen through OpenRouter") |
 | Agent / harness | mini-SWE-agent via Pier, equal limits in all conditions |
-| Runs per snapshot per model | 2 for the 60 originals, 1 for the variants and the neutral controls (decided on 23 Nov with the instructors, because the GPT-6-luna budget is low) |
+| Runs per snapshot per model | GPT-6-luna: 2 for the 60 originals; Qwen: 1 for the 60 originals (OpenRouter budget); both models: 1 for the variants and the neutral controls (decided on 23 Nov with the instructors, because the GPT-6-luna budget is low) |
 | Neutral controls | 24 (6 per type, 3 per type per benchmark): same ratio as the approved proposal (12 per 60 misleading variants), scaled with the doubled design; option for later: one per task (60) |
-| Total runs | 60 originals x 2 models x 2 + (120 variants + 24 neutral controls) x 2 models x 1 = 240 + 288 = 528 (816 before 23 Nov) |
+| Total runs | 468: originals 60 x 2 (GPT-6-luna) + 60 x 1 (Qwen) = 180, plus (120 variants + 24 neutral controls) x 2 models x 1 = 288 (planned: 528 after 23 Nov, 816 before) |
 
 ## Statistical analysis (`src/nca/analysis.py`)
 Follows the course's guidance for binary outcomes with repeated runs (Lecture 8): the task is the
@@ -36,6 +36,10 @@ every snapshot.
 
 ## Dataset construction (no agent tokens)
 Run in order; all steps are seeded and reproducible.
+
+Benchmark versions, pinned in `scripts/fetch_benchmarks.sh`: SWE-bench Verified revision 2 on the
+Harbor Hub (`swe-bench/swe-bench-verified@2`, 16 May 2026) and DeepSWE v1.1 (`datacurve-ai/deep-swe`
+at commit `0b9fabb`, 26 Aug 2026).
 
 1. `uv run python -m nca.select_tasks` -> `data/selection/tasks.csv`: 30 + 30 tasks, uniform over the
    eligible pool (rules in the module docstring).
@@ -136,7 +140,12 @@ Decided on 2026-11-13.
     session for every 10 prompts. The 12 core Gemini neutrals: same model and settings, 16 Nov 2026,
     one new session per prompt (12 sessions), with only these 12 prompts in the workspace.
   - llm2: through its API, one call per prompt with no history (like a new chat), 15-16 Nov 2026.
-    The same model and settings for all llm2 drafts. The model name is in our notes, for the report.
+    Model: Claude Opus 5.5 (`claude-opus-5-5`, adaptive thinking, effort high) for all llm2
+    drafts, with one exception: `ipython-session-bundle-replay__t1` was refused twice by a safety
+    flag (a false positive) and was drafted with Claude Opus 4.8, same prompt and settings.
+    Script, token log, run logs, hand edits and the first answers of redrafted texts:
+    `replication/llm2-drafting/` in the replication package (`draft_llm2.py`, `usage.csv`,
+    `hand_edits.md`).
   - We save the whole answer in `data/drafts/<variant_id>.md`. `read_drafts` takes the first code
     block, fixes small format mistakes and writes `data/distractors/<variant_id>.txt`.
   - For types 2 and 3, `read_drafts` checks the function: one function with a docstring, no
@@ -305,6 +314,47 @@ OpenAI API: the task containers run on our Macs. Settings in `configs/qwen.yaml`
   Research). The two runs cost 1.03 $ and were removed from `results/baselines.csv` (job folders
   in `jobs/pilot-fp4-*`). Their tokens stay in `usage/openrouter_tokens.csv`.
 
+## Runs with errors
+A run with an error is run again by deleting its row from `results/baselines.csv` or
+`results/variants.csv` (`nca.run_baselines`, `nca.run_variants`). Folder names in `jobs/`:
+- `error-<job>`: the old run with an error, moved aside automatically when the run is done again.
+- `stopped-<job>-<time>`: a run stopped from outside (machine switched off) before it saved its
+  result; its tokens are added to the token file by hand from the trajectory.
+- `replaced-<job>`: 4 Qwen variants of 6 Dec that were run again by the other machine; the results
+  files have the new runs.
+- `builderr-<job>`: the Docker image build failed, the agent never started (no tokens).
+- `pilot-fp4-*`: the first Qwen test with the wrong provider settings (see above).
+
+Which runs are done again: errors that do not depend on the model (network timeout of the API,
+machine switched off, image build failed). Which are kept, as valid runs: context window full and the
+50-minute task time limit (AgentTimeoutError), because the model caused them. The tokens of every
+old run stay in `usage/`.
+
+## Trajectory parser (`nca.parse_trajectories`)
+One row per run in `results/trajectories.csv`; full rules in the module docstring.
+- Submitted files: DeepSWE `artifacts/model.patch`; SWE-bench the patch rebuilt by
+  `nca.retrace_patches`, or, if it cannot be trusted, the files of the agent's last complete
+  `git status` / `git diff` (`final_source`).
+- `localization`: share of the reference solution's files in the submitted patch;
+  `function_localization`: share of its functions and methods (empty without the whole patch).
+- Distractor lines: the `+` lines of `distractor.patch` that are long enough, not imports, and not
+  already in the repository. `d_seen`: one of them appears in a command output; `d_edited_any`: a
+  diff during the run removes one, or the submitted patch changes the distractor; `d_edited_final`:
+  the submitted patch changes it; `d_used`: the submitted patch calls the distractor function;
+  `recovery`: seen or edited, and resolved.
+- `mtime_commands`: commands that sort or filter files by date (the distractor file is the only one
+  with a recent date).
+
+## Rebuilt SWE-bench patches (`nca.retrace_patches`)
+Harbor does not save the final patch of SWE-bench runs. The script rebuilds the image of each run
+from its `agent-build-context/` and runs the agent's commands again in order (no model calls),
+then saves the final diff in `jobs/<job>/retrace/model.patch`. Check: the outputs of the read-only
+commands (`git status`, `git diff`, `cat`, `grep`, ...) are compared with the recorded ones. The
+rebuilt patch is used if they are all the same (`checks_differ = 0`) or if it changes the same files
+as the trajectory says; otherwise the parser keeps what the trajectory says. Commands that depend on
+time or network can give another result (e.g. a `git clone` from GitHub). Done on all 234 SWE-bench
+runs (`results/retrace.csv`).
+
 ## Known harness issues
 - `psf__requests-*` (8 SWE-bench Verified tasks): Pier's mini-swe-agent install step runs a Python
   snippet from `/testbed`, so litellm imports the task's old `requests` checkout and the build fails
@@ -319,10 +369,9 @@ OpenAI API: the task containers run on our Macs. Settings in `configs/qwen.yaml`
   libraries.
 - A trial that is killed from outside (SIGTERM) shows up as `CancelledError`; just rerun it.
 
-## Open points in the updated text
-The new sentences were added to the Setup paragraph, but older numbers elsewhere were not updated:
-- Distractor types still says "Each task gets one variant ... (15 tasks per type, 60 variants in total)".
-- The neutral-control sentence is truncated ("We also add a neutral control to which has ..."): only the number
-  ("to 12 tasks (3 per type)" in the approved version) was removed. We use 24.
-- Analysis still says "the 12 neutral controls" and "15 tasks per type".
-- Schedule still says "72 core variants (60 misleading, 12 neutral)" and "792 core runs".
+## Open points
+- Internet access from the containers: in 18 Qwen runs (all SWE-bench) the agent downloaded a newer
+  release of the same library or read the fix on GitHub (list and method in `limit_founded.md`,
+  point 6, in the shared project folder). The SWE-bench containers have no network proxy, the
+  DeepSWE ones do (downloads blocked). The 18 runs are being run again; to write here how, and the
+  new results.
