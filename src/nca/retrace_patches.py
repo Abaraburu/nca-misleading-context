@@ -15,6 +15,9 @@ sed -n, nl, head, tail, grep, wc) are compared with the recorded ones (shortened
 shortened them). They depend only on the files, so if one differs the run did not go the same way
 and its patch must not be used (checks_differ in results/retrace.csv).
 
+The runs of data/selection/internet_runs.csv were run again with no internet for the agent
+(nca.run_no_internet), so their container is started with no network too.
+
 Runs already in results/retrace.csv without an error are skipped. The runs of a task (original and
 variants) are done one after the other; then the images made by the script are deleted (images
 that were there before the script started stay).
@@ -39,6 +42,7 @@ RETRACE_CSV = ROOT / "results" / "retrace.csv"
 COLUMNS = ["model", "benchmark", "task_id", "snapshot", "run", "job", "commands", "checks",
            "checks_differ", "patch_files", "minutes", "error"]
 READ_ONLY = re.compile(r"^\s*(cd|cat|nl|head|tail|grep|wc|sed\s+-n)(\s|$)|^\s*" + GIT + r"(status|diff|show)\b")
+INTERNET_RUNS_CSV = ROOT / "data" / "selection" / "internet_runs.csv"
 LONG_OUTPUT = 10000   # mini-swe-agent showed longer outputs as their first and last 5000 characters
 
 
@@ -101,7 +105,12 @@ def retrace(run, trial):
     environment = config["environment"]
     pairs = commands_of(json.loads((trial / "agent" / "trajectory.json").read_text()))
     tag = build_image(trial / "agent-build-context")
-    started = docker("run", "-d", "--platform", "linux/amd64", "--entrypoint", "sleep", tag, "infinity")
+    network = []
+    for internet_run in read_csv(INTERNET_RUNS_CSV):
+        if internet_run["job"] == run["job"]:
+            network = ["--network", "none"]   # the agent had no internet in this run
+    started = docker("run", "-d", "--platform", "linux/amd64", *network, "--entrypoint", "sleep", tag,
+                     "infinity")
     if started.returncode != 0:
         raise RuntimeError("docker run failed: " + started.stderr[-500:])
     container = started.stdout.strip()
