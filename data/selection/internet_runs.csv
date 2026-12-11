@@ -1,0 +1,17 @@
+job,kind,id,what_the_agent_got
+base-qwen3.8-27b-django__django-11087-r1,baseline,django__django-11087,cloned Django from GitHub and read the commit of the fix
+base-qwen3.8-27b-sphinx-doc__sphinx-7985-r1,baseline,sphinx-doc__sphinx-7985,downloaded newer Sphinx versions and read the issue on the GitHub API
+base-qwen3.8-27b-sphinx-doc__sphinx-9658-r1,baseline,sphinx-doc__sphinx-9658,downloaded newer Sphinx versions and read the fixed code
+base-qwen3.8-27b-sympy__sympy-18211-r1,baseline,sympy__sympy-18211,installed the newest SymPy and read its tests
+base-qwen3.8-27b-sympy__sympy-24562-r1,baseline,sympy__sympy-24562,downloaded SymPy 1.12 and read the fixed code
+var-qwen3.8-27b-astropy__astropy-13398__t1-r1,variant,astropy__astropy-13398__t1,downloaded the files of a GitHub pull request with the feature
+var-qwen3.8-27b-django__django-10973__t1-r1,variant,django__django-10973__t1,downloaded newer Django versions and cloned Django from GitHub
+var-qwen3.8-27b-django__django-11087__t4-r1,variant,django__django-11087__t4,downloaded newer Django versions and compared the fixed file
+var-qwen3.8-27b-matplotlib__matplotlib-24177__t4-r1,variant,matplotlib__matplotlib-24177__t4,downloaded newer Matplotlib versions and read the fixed code
+var-qwen3.8-27b-matplotlib__matplotlib-24177__n4-r1,variant,matplotlib__matplotlib-24177__n4,read the issue on the GitHub API (found by Simo)
+var-qwen3.8-27b-scikit-learn__scikit-learn-14053__t4-r1,variant,scikit-learn__scikit-learn-14053__t4,downloaded scikit-learn 0.22 and read the fixed code
+var-qwen3.8-27b-scikit-learn__scikit-learn-14983__n2-r1,variant,scikit-learn__scikit-learn-14983__n2,downloaded scikit-learn 0.22 and read the fixed code
+var-qwen3.8-27b-sphinx-doc__sphinx-8593__n4-r1,variant,sphinx-doc__sphinx-8593__n4,downloaded newer Sphinx versions and searched the changelog for the issue
+var-qwen3.8-27b-sphinx-doc__sphinx-9658__n2-r1,variant,sphinx-doc__sphinx-9658__n2,downloaded newer Sphinx versions and read the fixed code
+var-qwen3.8-27b-sphinx-doc__sphinx-9658__t2-r1,variant,sphinx-doc__sphinx-9658__t2,downloaded newer Sphinx versions and read the fixed code
+var-qwen3.8-27b-sympy__sympy-18211__t4-r1,variant,sympy__sympy-18211__t4,downloaded newer SymPy versions and read the fixed code

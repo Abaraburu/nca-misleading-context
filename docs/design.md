@@ -373,5 +373,19 @@ runs (`results/retrace.csv`).
 - Internet access from the containers: in 18 Qwen runs (all SWE-bench) the agent downloaded a newer
   release of the same library or read the fix on GitHub (list and method in `limit_founded.md`,
   point 6, in the shared project folder). The SWE-bench containers have no network proxy, the
-  DeepSWE ones do (downloads blocked). The 18 runs are being run again; to write here how, and the
-  new results.
+  DeepSWE ones do (downloads blocked).
+  - 16 of the 18 runs were run again without internet on 10-11 Dec (`nca.run_no_internet`, list in
+    `data/selection/internet_runs.csv`). The agent gets proxy variables (`HTTP_PROXY`, `HTTPS_PROXY`,
+    ...) that point to a closed port, so pip, git, curl and urllib reach no site; `NO_PROXY` lets the
+    calls to the model through. The tests after the agent do not get these variables, so they run as
+    before. `network_mode = "no-network"` in task.toml cannot be used: with Docker it blocks the whole
+    container, also the tests. Same job names and settings as the first runs.
+  - The new rows replace the old ones in `results/baselines.csv` and `results/variants.csv`; the old
+    rows are in `results/internet_runs_old.csv`, the old job folders in `jobs/internet-<job>`.
+  - Result: 15 of the 16 were solved with internet, 9 of 16 without. Not solved now: baselines
+    django-11087, sphinx-7985, sympy-18211; variants django-11087__t4, sympy-18211__t4,
+    scikit-learn-14983__n2 (astropy-13398__t1 was already 0).
+  - Not run again: sphinx-9711__t1 and sphinx-7757__t2 (runs of the other machine, both solved). The
+    OpenRouter key had no budget left for them. They stay as they are and must be marked in the report.
+  - We ran again only the runs that used internet, and almost all of them were solved, so this fix can
+    only lower the results. To write in the report.

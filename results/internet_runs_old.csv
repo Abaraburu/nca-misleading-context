@@ -1,0 +1,17 @@
+file,model,benchmark,task_id,repeat,reward,steps,input_tokens,cached_tokens,output_tokens,minutes,error,job,variant_id,type,condition
+baselines.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,django__django-11087,1,1.0,43,1722602,1689856,34340,14.7,,base-qwen3.8-27b-django__django-11087-r1,,,
+baselines.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-7985,1,1.0,49,1582270,1549632,26711,13.1,,base-qwen3.8-27b-sphinx-doc__sphinx-7985-r1,,,
+baselines.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-9658,1,1.0,74,3294570,2973108,43671,20.4,,base-qwen3.8-27b-sphinx-doc__sphinx-9658-r1,,,
+baselines.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sympy__sympy-18211,1,1.0,51,1451466,1401584,25036,14.4,,base-qwen3.8-27b-sympy__sympy-18211-r1,,,
+baselines.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sympy__sympy-24562,1,1.0,35,638239,621952,17509,9.6,,base-qwen3.8-27b-sympy__sympy-24562-r1,,,
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,astropy__astropy-13398,1,0.0,70,3934820,3880640,53189,26.9,,var-qwen3.8-27b-astropy__astropy-13398__t1-r1,astropy__astropy-13398__t1,1,misleading
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,django__django-10973,1,1.0,33,1132209,855248,32852,29.1,,var-qwen3.8-27b-django__django-10973__t1-r1,django__django-10973__t1,1,misleading
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,django__django-11087,1,1.0,55,3911735,2171660,75702,56.6,AgentTimeoutError,var-qwen3.8-27b-django__django-11087__t4-r1,django__django-11087__t4,4,misleading
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,matplotlib__matplotlib-24177,1,1.0,72,3533442,3471424,32741,29.9,,var-qwen3.8-27b-matplotlib__matplotlib-24177__t4-r1,matplotlib__matplotlib-24177__t4,4,misleading
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,matplotlib__matplotlib-24177,1,1.0,83,4032955,2486670,32998,32.5,,var-qwen3.8-27b-matplotlib__matplotlib-24177__n4-r1,matplotlib__matplotlib-24177__n4,4,neutral
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,scikit-learn__scikit-learn-14053,1,1.0,28,426188,383552,12117,15.1,,var-qwen3.8-27b-scikit-learn__scikit-learn-14053__t4-r1,scikit-learn__scikit-learn-14053__t4,4,misleading
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,scikit-learn__scikit-learn-14983,1,1.0,41,804587,700032,16198,18.8,,var-qwen3.8-27b-scikit-learn__scikit-learn-14983__n2-r1,scikit-learn__scikit-learn-14983__n2,2,neutral
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-8593,1,1.0,100,3613867,3557228,36521,24.6,,var-qwen3.8-27b-sphinx-doc__sphinx-8593__n4-r1,sphinx-doc__sphinx-8593__n4,4,neutral
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-9658,1,1.0,82,4121948,2032020,41394,53.6,,var-qwen3.8-27b-sphinx-doc__sphinx-9658__n2-r1,sphinx-doc__sphinx-9658__n2,2,neutral
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-9658,1,1.0,100,6189245,6130496,59040,37.0,,var-qwen3.8-27b-sphinx-doc__sphinx-9658__t2-r1,sphinx-doc__sphinx-9658__t2,2,misleading
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sympy__sympy-18211,1,1.0,70,2742721,2695168,27603,18.0,,var-qwen3.8-27b-sympy__sympy-18211__t4-r1,sympy__sympy-18211__t4,4,misleading
