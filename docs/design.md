@@ -350,8 +350,15 @@ Harbor does not save the final patch of SWE-bench runs. The script rebuilds the 
 from its `agent-build-context/` and runs the agent's commands again in order (no model calls),
 then saves the final diff in `jobs/<job>/retrace/model.patch`. Check: the outputs of the read-only
 commands (`git status`, `git diff`, `cat`, `grep`, ...) are compared with the recorded ones. The
-rebuilt patch is used if they are all the same (`checks_differ = 0`) or if it changes the same files
-as the trajectory says; otherwise the parser keeps what the trajectory says. Commands that depend on
+rebuilt patch is used if they are all the same (`checks_differ = 0`), if it changes the same files
+as the trajectory says, or if the trajectory is not sure (`certain = 0`: no complete git check
+after the last edit, or a later edit to files we cannot read); otherwise the parser keeps what the
+trajectory says. The last case was added on 13 Dec: two runs that were run again without internet
+(Qwen baseline django-11087 and astropy-13398__t1) had only differences from the environment (no
+`/logs` folder, another network error message), and the trajectory was not sure (django-11087) or
+gave the wrong files. Also from 13 Dec: when `git status` and `git diff` are in the same command,
+the files of the status count too, because `git diff --stat` can shorten a long path to
+`.../name.py` (astropy-13398__t1). Only these 2 runs changed. Commands that depend on
 time or network can give another result (e.g. a `git clone` from GitHub). Done on all 234 SWE-bench
 runs (`results/retrace.csv`).
 

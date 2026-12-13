@@ -350,6 +350,10 @@ def swebench_final(pairs, base_files):
         if statuses:
             files |= status_files(pairs[events[statuses[-1]][0]][1])[1]   # new files are not in a diff
             start = statuses[-1]
+            if events[statuses[-1]][0] == command_index:
+                # git status in the same command as the diff: its changed files too (git diff --stat
+                # can shorten a long path to ".../name.py", which we cannot read)
+                files |= status_files(output)[0]
         for i in range(start + 1, snapshot):   # new files written after that status (sure writes only)
             if events[i][1] == "write":
                 files |= {f for f in events[i][2][0] if re.fullmatch(FILE_NAME, f) and f not in base_files}
@@ -575,7 +579,9 @@ def main():
             rebuilt_patch = (job / "retrace" / "model.patch").read_text(errors="replace")
             rebuilt_files = {f for f in patch_sections(rebuilt_patch) if not is_test_path(f)}
             same_files = rebuilt_files == {f for f in final if not is_test_path(f)}
-            if ((rebuilt["checks_differ"] == "0" or same_files)
+            # use the rebuilt patch when the outputs match, when it changes the same files, or when
+            # the trajectory is not sure (no complete git check after the last edit)
+            if ((rebuilt["checks_differ"] == "0" or same_files or not certain)
                     and (not patch or same_changes(patch, rebuilt_patch))):
                 patch = rebuilt_patch
                 sections = patch_sections(patch)
