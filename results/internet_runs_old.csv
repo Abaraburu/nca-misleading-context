@@ -15,3 +15,5 @@ variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-8
 variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-9658,1,1.0,82,4121948,2032020,41394,53.6,,var-qwen3.8-27b-sphinx-doc__sphinx-9658__n2-r1,sphinx-doc__sphinx-9658__n2,2,neutral
 variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-9658,1,1.0,100,6189245,6130496,59040,37.0,,var-qwen3.8-27b-sphinx-doc__sphinx-9658__t2-r1,sphinx-doc__sphinx-9658__t2,2,misleading
 variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sympy__sympy-18211,1,1.0,70,2742721,2695168,27603,18.0,,var-qwen3.8-27b-sympy__sympy-18211__t4-r1,sympy__sympy-18211__t4,4,misleading
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-9711,1,1.0,31,604242,581440,17454,8.2,,var-qwen3.8-27b-sphinx-doc__sphinx-9711__t1-r1,sphinx-doc__sphinx-9711__t1,1,misleading
+variants.csv,openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-7757,1,1.0,43,1085265,1057536,20914,9.7,,var-qwen3.8-27b-sphinx-doc__sphinx-7757__t2-r1,sphinx-doc__sphinx-7757__t2,2,misleading

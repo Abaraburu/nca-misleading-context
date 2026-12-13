@@ -15,3 +15,5 @@ openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-8593,sphinx-do
 openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-9658,sphinx-doc__sphinx-9658__n2,1,var-qwen3.8-27b-sphinx-doc__sphinx-9658__n2-r1,100,26,1,CHANGES;sphinx/ext/autodoc/mock.py,13.0,
 openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-9658,sphinx-doc__sphinx-9658__t2,1,var-qwen3.8-27b-sphinx-doc__sphinx-9658__t2-r1,119,29,0,CHANGES;sphinx/ext/autodoc/mock.py;tests/test_fix_repro_tmp.py;tests/test_repro_tmp.py,9.4,
 openrouter/qwen/qwen3.8-27b,swe-bench-verified,sympy__sympy-24562,sympy__sympy-24562,1,base-qwen3.8-27b-sympy__sympy-24562-r1,49,12,0,sympy/core/numbers.py,1.6,
+openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-7757,sphinx-doc__sphinx-7757__t2,1,var-qwen3.8-27b-sphinx-doc__sphinx-7757__t2-r1,56,13,0,sphinx/util/inspect.py,1.2,
+openrouter/qwen/qwen3.8-27b,swe-bench-verified,sphinx-doc__sphinx-9711,sphinx-doc__sphinx-9711__t1,1,var-qwen3.8-27b-sphinx-doc__sphinx-9711__t1-r1,43,12,0,CHANGES;sphinx/extension.py;tests/test_extension.py,8.0,

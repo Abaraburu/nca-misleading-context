@@ -460,10 +460,10 @@ deep-swe,PyCQA/bandit,bandit-interprocedural-taint-checks,bandit-interprocedural
 swe-bench-verified,sympy/sympy,sympy__sympy-15976,sympy__sympy-15976__t3,misleading,decoy_function,openrouter/qwen/qwen3.8-27b,1,0,1.0,1.0
 deep-swe,encode/httpx,httpx-streaming-json-iteration,httpx-streaming-json-iteration__t2,misleading,deprecated_duplicate,openrouter/qwen/qwen3.8-27b,1,0,0.5,0.0
 swe-bench-verified,django/django,django__django-10973,django__django-10973__t1,misleading,stale_docs,openrouter/qwen/qwen3.8-27b,1,1,1.0,1.0
-deep-swe,dry-python/returns,returns-validated-error-accumulation,returns-validated-error-accumulation__t4,misleading,wrong_fix_comment,openrouter/qwen/qwen3.8-27b,1,0,0.0,0.0
 swe-bench-verified,django/django,django__django-11087,django__django-11087__t4,misleading,wrong_fix_comment,openrouter/qwen/qwen3.8-27b,1,0,1.0,1.0
 deep-swe,PyCQA/bandit,bandit-incremental-cache-control,bandit-incremental-cache-control__t3,misleading,decoy_function,openrouter/qwen/qwen3.8-27b,1,1,0.6,0.5
 swe-bench-verified,django/django,django__django-13212,django__django-13212__t2,misleading,deprecated_duplicate,openrouter/qwen/qwen3.8-27b,1,0,0.5,0.9
 deep-swe,tconbeer/sqlfmt,sqlfmt-create-table-ddl-formatting,sqlfmt-create-table-ddl-formatting__t1,misleading,stale_docs,openrouter/qwen/qwen3.8-27b,1,0,0.0,0.0
 deep-swe,python-poetry/tomlkit,tomlkit-toml-table-converters,tomlkit-toml-table-converters__t4,misleading,wrong_fix_comment,openrouter/qwen/qwen3.8-27b,1,0,0.6666666666666666,0.0
 deep-swe,celery/kombu,kombu-virtual-queue-dead-lettering,kombu-virtual-queue-dead-lettering__t1,misleading,stale_docs,openrouter/qwen/qwen3.8-27b,1,0,0.0,0.0
+deep-swe,dry-python/returns,returns-validated-error-accumulation,returns-validated-error-accumulation__t4,misleading,wrong_fix_comment,openrouter/qwen/qwen3.8-27b,1,1,1.0,1.0

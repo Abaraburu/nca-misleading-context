@@ -19,7 +19,8 @@ For each run the script:
      in results/baselines.csv or results/variants.csv,
   4. warns if the trajectory shows a download that worked.
 Runs already in results/internet_runs_old.csv are skipped, so the script can be started again.
-To protect the budget it stops when the OpenRouter key passes MAX_KEY_DOLLARS.
+It stops when the OpenRouter key passes MAX_KEY_DOLLARS (now above the 25 $ limit of the key:
+the key itself stops the calls, and a run that fails keeps the old run and its row).
 
 Run:    uv run python -m nca.run_no_internet
 """
@@ -29,6 +30,7 @@ import json
 import os
 import shutil
 import subprocess
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
@@ -38,8 +40,8 @@ from nca.run_baselines import docker_images, free_docker_space, openrouter_dolla
 MODEL = "openrouter/qwen/qwen3.8-27b"
 RUNS_CSV = ROOT / "data" / "selection" / "internet_runs.csv"
 OLD_ROWS_CSV = ROOT / "results" / "internet_runs_old.csv"
-MAX_KEY_DOLLARS = 24.6   # the key stops at 25 $; at 25 $ every call fails. A group of 2 costs up to 0.4 $
-WORKERS = 2
+MAX_KEY_DOLLARS = 30.0   # the key has a limit of 25 $: here we let the key itself stop the runs
+WORKERS = 1              # one at a time: if the key stops a run, we lose only that one
 # columns of OLD_ROWS_CSV: the baseline columns, then the ones only in the variants
 OLD_COLUMNS = ["file", "model", "benchmark", "task_id", "repeat", "reward", "steps",
                "input_tokens", "cached_tokens", "output_tokens", "minutes", "error", "job",
@@ -130,6 +132,19 @@ def run_agent(run):
     return row
 
 
+def keep_old_run(run):
+    """The new run failed: move it aside and put the old run back in its place."""
+    job_folder = ROOT / "jobs" / run["job"]
+    internet_folder = ROOT / "jobs" / ("internet-" + run["job"])
+    if not internet_folder.exists():
+        print("    WARNING: no old folder jobs/" + internet_folder.name, flush=True)
+        return
+    if job_folder.exists():
+        stopped_folder = ROOT / "jobs" / f"stopped-{run['job']}-{int(time.time())}"
+        shutil.move(str(job_folder), str(stopped_folder))
+    shutil.move(str(internet_folder), str(job_folder))
+
+
 def replace_row(run, new_row):
     """Keep the old row in OLD_ROWS_CSV and put the new row in the results file."""
     path = results_file(run)
@@ -183,7 +198,16 @@ def main():
         stop = False
         for run, row in zip(group, rows):
             if row.get("error") == "no result.json":
-                print("stop: pier wrote no result. Check jobs/" + run["job"])
+                print("stop: pier wrote no result. Check jobs/stopped-..., old run kept")
+                keep_old_run(run)
+                stop = True
+                continue
+            failed = row.get("error") and row["error"] != "AgentTimeoutError"
+            if failed or row.get("reward") in ("", None) or not row.get("steps"):
+                # for example the key stopped the calls: keep the old run and its row
+                print(f"    {run['id']}: error {row.get('error')} reward {row.get('reward')} "
+                      f"steps {row.get('steps')}, old run kept", flush=True)
+                keep_old_run(run)
                 stop = True
                 continue
             replace_row(run, row)

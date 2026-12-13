@@ -15,3 +15,5 @@ var-qwen3.8-27b-sphinx-doc__sphinx-8593__n4-r1,variant,sphinx-doc__sphinx-8593__
 var-qwen3.8-27b-sphinx-doc__sphinx-9658__n2-r1,variant,sphinx-doc__sphinx-9658__n2,downloaded newer Sphinx versions and read the fixed code
 var-qwen3.8-27b-sphinx-doc__sphinx-9658__t2-r1,variant,sphinx-doc__sphinx-9658__t2,downloaded newer Sphinx versions and read the fixed code
 var-qwen3.8-27b-sympy__sympy-18211__t4-r1,variant,sympy__sympy-18211__t4,downloaded newer SymPy versions and read the fixed code
+var-qwen3.8-27b-sphinx-doc__sphinx-9711__t1-r1,variant,sphinx-doc__sphinx-9711__t1,downloaded the fix commit (Fix #9708) and files from GitHub
+var-qwen3.8-27b-sphinx-doc__sphinx-7757__t2-r1,variant,sphinx-doc__sphinx-7757__t2,downloaded newer Sphinx versions (3.0.3 and 3.1.0)
