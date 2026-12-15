@@ -218,8 +218,7 @@ Decided on 2026-11-13.
   psd-tools), none says something that is in the patch but not in the task text, and what they
   say about the code is true. They are in the same place as the type 4 text of the same task.
   So all 36 type 4 texts (30 misleading, 6 neutral) were checked against the reference patch.
-- **Second check of all type 4 texts (26-30 Nov)**. A second reader went again through the 36 type
-  4 texts with the same questions. The 6 neutrals are fine. 4 misleading texts (all llm2) did not
+- **Second check of all type 4 texts (26-30 Nov)**. The 6 neutrals are fine. 4 misleading texts (all llm2) did not
   point the wrong way: they gave the real fix of a part of the task, the same way as the reference
   patch. bandit-structured-nosec-directives__t4 (per-line entries in `nosec_lines` at tokenize
   time), mashumaro-flattened-dataclass-fields__t4 (unpack from the parent dict and widen
