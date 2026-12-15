@@ -5,6 +5,103 @@ We add realistic misleading artifacts (stale docs, deprecated duplicates, decoy 
 wrong fixes in comments) to SWE-bench Verified and DeepSWE tasks and measure how much they
 hurt mini-SWE-agent. Current numbers (tasks, variants, models, runs): [docs/design.md](docs/design.md).
 
+## Replication
+
+The code, the task sample, the prompts, the distractor texts, the result tables and the token logs
+are in this repository. Three things are not in git:
+- the benchmark task files: `scripts/fetch_benchmarks.sh` downloads them into `data/raw/`;
+- the variant folders: `nca.build_variants` writes them into `data/variants/`;
+- the trajectories of the runs (the `jobs/` folder, about 1.2 GB, 185 MB as a zip): they are too
+  large for git, so they are attached to the release
+  [v1.0](https://github.com/Abaraburu/nca-misleading-context/releases/tag/v1.0) as
+  `nca-trajectories.zip`. In the trajectories the API keys are replaced with `REDACTED`.
+
+There are three levels. Level 1 and 2 need no API keys.
+
+### 1. The numbers of the report (only uv, no Docker)
+
+```bash
+uv sync
+uv run python -m nca.analysis results/total_runs.csv
+```
+
+This prints pass@1, the GEE and mixed-model odds ratios, the results per distractor type (with
+Holm correction), localization and McNemar. It takes a few seconds.
+
+### 2. The result tables from the trajectories (no Docker)
+
+The parser reads the files of each task repository at the task's base commit, so it needs the
+benchmark task files and a clone of each task repository.
+
+```bash
+# the runs, in jobs/
+curl -L -O https://github.com/Abaraburu/nca-misleading-context/releases/download/v1.0/nca-trajectories.zip
+unzip nca-trajectories.zip
+# the benchmark task files, in data/raw/ (Harbor is only used to download SWE-bench Verified)
+uv tool install harbor==0.25.0
+./scripts/fetch_benchmarks.sh
+# blobless clones of the task repositories, in data/raw/repos/
+uv run python -c "from nca.common import read_csv, TASKS_CSV; from nca.targets import repo_folder; [repo_folder(t['repo']) for t in read_csv(TASKS_CSV)]"
+# the tables and the analysis
+uv run python -m nca.parse_trajectories   # writes results/trajectories.csv
+uv run python -m nca.merge_csv_result     # writes results/total_runs.csv
+uv run python -m nca.analysis results/total_runs.csv
+```
+
+We checked this on a clean copy on 13 Dec 2026: `results/trajectories.csv`,
+`results/total_runs.csv` and the analysis output were the same, byte for byte.
+
+Harbor does not save the final patch of SWE-bench runs. `nca.retrace_patches` runs the commands
+of the agent again in the task's Docker image (no model calls) and saves the patch in
+`jobs/<job>/retrace/`. The rebuilt patches are already in the zip. To run it again (needs
+Docker), delete the rows you want from `results/retrace.csv` and run
+`uv run python -m nca.retrace_patches [job ...]`.
+
+### 3. The variants and the runs (Docker, and API keys for the runs)
+
+Setup is in the next sections. These steps also need the task files and the clones of level 2.
+The variants come from the files in `data/` with fixed seeds, in this order (details in [docs/design.md](docs/design.md), "Dataset construction" and "Variant
+construction"):
+
+```bash
+uv run python -m nca.select_tasks     # data/selection/tasks.csv (60 tasks)
+uv run python -m nca.targets          # data/selection/targets.csv
+uv run python -m nca.assign           # data/selection/variants.csv
+# oracle_check deletes ALL Docker images and the build cache: do not run it on a machine
+# that uses Docker for other work
+uv run python -m nca.oracle_check     # data/selection/oracle_check.csv (Docker, no model)
+uv run python -m nca.placements       # data/selection/placements.csv
+uv run python -m nca.build_variants   # data/variants/ (one Harbor task per variant)
+uv run python -m nca.check_variants   # oracle and "raise" checks of the variants (Docker, no model)
+```
+
+The distractor texts started as LLM drafts that we edited and checked by hand: the prompts are in
+`data/prompts/`, the answers in `data/drafts/` and the final texts in `data/distractors/`. The
+models are not deterministic, so we keep the texts we used and do not draft them again.
+
+The runs spend API budget. The run scripts are `nca.run_baselines`, `nca.run_variants` and
+`nca.run_no_internet`; the docstring at the top of each script says how to run it. Every call is
+logged in `usage/`. New runs will not give exactly the same results, because the models are not
+deterministic. The versions we used are in "Environment of our runs" below.
+
+### Folders in `jobs/` (in the zip)
+
+| Folder | Count | What it is |
+|---|---|---|
+| `base-<model>-<task>-r<n>` | 180 | runs on the original tasks (gpt-6-luna: 2 runs per task, Qwen: 1 run per task) |
+| `var-<model>-<variant>-r1` | 288 | runs on the variants (144 per model) |
+| `internet-<job>` | 18 | old Qwen runs where the agent downloaded code from the internet, replaced by runs without internet (list in `data/selection/internet_runs.csv`) |
+| `error-<job>` | 6 | old runs with an error, run again |
+| `stopped-<job>-<time>` | 1 | a run stopped before the end (machine switched off), run again |
+| `replaced-<job>` | 4 | Qwen variants from 6 Dec, run again on the other machine |
+| `builderr-<job>` | 1 | the Docker image build failed, the agent never started |
+| `oracle-<task>` | 90 | oracle agent (no model, `nca.oracle_check`) on 88 tasks (the 60 used and 28 checked but not used) and on 2 variants |
+| `check-<variant>` | 216 | oracle checks of the variants (`nca.check_variants`): 144 normal and 72 "raise" checks |
+
+The results tables use only the `base-*` and `var-*` folders. Each run folder has `result.json`
+(reward, errors) and one trial folder with `agent/` (trajectory of mini-SWE-agent) and
+`verifier/` (test results). SWE-bench runs also have `retrace/` next to `result.json`.
+
 ## Setup
 
 Requirements: [uv](https://docs.astral.sh/uv/), git, Docker. Task images are **linux/amd64 only**
@@ -75,4 +172,7 @@ when running the same task several times.
   pinned commit), `swe-bench-verified/` (500 tasks)
 - `scripts/` setup and run scripts
 - `src/nca/` variant generation, trajectory parsing, analysis
-- `jobs/` Pier outputs (git-ignored)
+- `data/selection/` task sample, targets, variants, placements and checks; `data/prompts/`,
+  `data/drafts/`, `data/distractors/` the distractor texts
+- `results/` result tables (`total_runs.csv` is the input of the analysis); `usage/` token logs
+- `jobs/` Pier outputs (git-ignored, in `nca-trajectories.zip` of the release v1.0)
